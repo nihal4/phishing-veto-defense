@@ -1,0 +1,1221 @@
+protocol,seed,kind,features,clean,fpr,tpr,acc_attack,tpr_attack,certified
+original,0,all 8,-,0.9355033152501507,0.03463203463203463,0.8979591836734694,0.6992163954189271,0.36462585034013606,0.36462585034013606
+original,0,drop,web_traffic,0.9361060880048222,0.030303030303030304,0.8938775510204081,0.6534056660638939,0.25578231292517006,0.25578231292517006
+original,0,drop,page_rank,0.9330922242314648,0.032467532467532464,0.889795918367347,0.6853526220614828,0.3306122448979592,0.3306122448979592
+original,0,drop,google_index,0.9385171790235082,0.027056277056277056,0.8952380952380953,0.6895720313441832,0.3333333333333333,0.3333333333333333
+original,0,drop,dnsrecord,0.9300783604581073,0.03896103896103896,0.891156462585034,0.6811332127787824,0.3292517006802721,0.3292517006802721
+original,0,drop,age_of_domain,0.9349005424954792,0.031385281385281384,0.8925170068027211,0.6943942133815552,0.34965986394557824,0.34965986394557824
+original,0,drop,domain_registration_length,0.9294755877034359,0.03896103896103896,0.889795918367347,0.674502712477396,0.3142857142857143,0.3142857142857143
+original,0,drop,statistical_report,0.9324894514767933,0.04112554112554113,0.8993197278911564,0.6998191681735986,0.3741496598639456,0.3741496598639456
+original,0,drop,links_pointing_to_page,0.9276672694394213,0.04329004329004329,0.891156462585034,0.676913803496082,0.3251700680272109,0.3251700680272109
+original,0,only 2,web_traffic+links_pointing_to_page,0.9300783604581073,0.003246753246753247,0.8462585034013606,0.5551537070524413,0.0,0.0
+original,0,only other 6,page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report,0.9282700421940928,0.03571428571428571,0.8829931972789116,0.6154309825195902,0.17687074829931973,0.17687074829931973
+original,0,curve cheapest first,0,0.9355033152501507,0.03463203463203463,,0.6992163954189271,,0.36462585034013606
+original,0,curve cheapest first,1,0.9300783604581073,0.03896103896103896,,0.6811332127787824,,0.3292517006802721
+original,0,curve cheapest first,2,0.9270644966847499,0.04220779220779221,,0.6606389391199518,,0.2870748299319728
+original,0,curve cheapest first,3,0.9324894514767933,0.032467532467532464,,0.6371308016877637,,0.2217687074829932
+original,0,curve cheapest first,4,0.9324894514767933,0.02922077922077922,,0.6094032549728752,,0.15510204081632653
+original,0,curve cheapest first,5,0.9300783604581073,0.003246753246753247,,0.5551537070524413,,0.0
+original,0,curve cheapest first,6,0.9300783604581073,0.003246753246753247,,0.5551537070524413,,0.0
+original,0,curve cheapest first,7,0.9300783604581073,0.003246753246753247,,0.5551537070524413,,0.0
+original,0,curve cheapest first,8,0.9300783604581073,0.003246753246753247,,0.5551537070524413,,0.0
+original,0,curve worst case,0,0.9355033152501507,0.03463203463203463,,0.6992163954189271,,0.36462585034013606
+original,0,curve worst case,1,0.9361060880048222,0.030303030303030304,,0.6534056660638939,,0.25578231292517006
+original,0,curve worst case,2,0.9288728149487643,0.0367965367965368,,0.6033755274261603,,0.1510204081632653
+original,0,curve worst case,3,0.9318866787221217,0.022727272727272728,,0.569620253164557,,0.05714285714285714
+original,0,curve worst case,4,0.9312839059674503,0.023809523809523808,,0.5629897528631705,,0.04353741496598639
+original,0,curve worst case,5,0.9300783604581073,0.003246753246753247,,0.5551537070524413,,0.0
+original,0,curve worst case,6,0.9300783604581073,0.003246753246753247,,0.5551537070524413,,0.0
+original,0,curve worst case,7,0.9300783604581073,0.003246753246753247,,0.5551537070524413,,0.0
+original,0,curve worst case,8,0.9300783604581073,0.003246753246753247,,0.5551537070524413,,0.0
+original,0,tamper 1,web_traffic,,,,0.567209162145871,,0.06666666666666667
+original,0,tamper 1,page_rank,,,,0.5864978902953587,,0.11020408163265306
+original,0,tamper 1,google_index,,,,0.6365280289330922,,0.22312925170068026
+original,0,tamper 1,dnsrecord,,,,0.6003616636528029,,0.1414965986394558
+original,0,tamper 1,age_of_domain,,,,0.6244725738396625,,0.19591836734693877
+original,0,tamper 1,domain_registration_length,,,,0.6467751657625075,,0.24625850340136055
+original,0,tamper 1,statistical_report,,,,0.6738999397227246,,0.3074829931972789
+original,0,tamper 1,links_pointing_to_page,,,,0.6088004822182037,,0.16054421768707483
+original,0,tamper 2,web_traffic+page_rank,,,,0.5376732971669681,,0.0
+original,0,tamper 2,web_traffic+google_index,,,,0.5575647980711271,,0.044897959183673466
+original,0,tamper 2,web_traffic+dnsrecord,,,,0.5382760699216396,,0.0013605442176870747
+original,0,tamper 2,web_traffic+age_of_domain,,,,0.5376732971669681,,0.0
+original,0,tamper 2,web_traffic+domain_registration_length,,,,0.5497287522603979,,0.027210884353741496
+original,0,tamper 2,web_traffic+statistical_report,,,,0.5376732971669681,,0.0
+original,0,tamper 2,web_traffic+links_pointing_to_page,,,,0.5382760699216396,,0.0013605442176870747
+original,0,tamper 2,page_rank+google_index,,,,0.5473176612417119,,0.021768707482993196
+original,0,tamper 2,page_rank+dnsrecord,,,,0.5623869801084991,,0.055782312925170066
+original,0,tamper 2,page_rank+age_of_domain,,,,0.5376732971669681,,0.0
+original,0,tamper 2,page_rank+domain_registration_length,,,,0.5587703435804702,,0.047619047619047616
+original,0,tamper 2,page_rank+statistical_report,,,,0.5527426160337553,,0.034013605442176874
+original,0,tamper 2,page_rank+links_pointing_to_page,,,,0.5455093429776974,,0.017687074829931974
+original,0,tamper 2,google_index+dnsrecord,,,,0.5479204339963833,,0.02312925170068027
+original,0,tamper 2,google_index+age_of_domain,,,,0.5907172995780591,,0.11972789115646258
+original,0,tamper 2,google_index+domain_registration_length,,,,0.595539481615431,,0.1306122448979592
+original,0,tamper 2,google_index+statistical_report,,,,0.6136226642555757,,0.17142857142857143
+original,0,tamper 2,google_index+links_pointing_to_page,,,,0.5816757082579868,,0.09931972789115646
+original,0,tamper 2,dnsrecord+age_of_domain,,,,0.5449065702230259,,0.0163265306122449
+original,0,tamper 2,dnsrecord+domain_registration_length,,,,0.5635925256178421,,0.058503401360544216
+original,0,tamper 2,dnsrecord+statistical_report,,,,0.5732368896925859,,0.08027210884353742
+original,0,tamper 2,dnsrecord+links_pointing_to_page,,,,0.5473176612417119,,0.021768707482993196
+original,0,tamper 2,age_of_domain+domain_registration_length,,,,0.6075949367088608,,0.15782312925170067
+original,0,tamper 2,age_of_domain+statistical_report,,,,0.6039783001808319,,0.14965986394557823
+original,0,tamper 2,age_of_domain+links_pointing_to_page,,,,0.5587703435804702,,0.047619047619047616
+original,0,tamper 2,domain_registration_length+statistical_report,,,,0.6130198915009042,,0.17006802721088435
+original,0,tamper 2,domain_registration_length+links_pointing_to_page,,,,0.5804701627486437,,0.09659863945578231
+original,0,tamper 2,statistical_report+links_pointing_to_page,,,,0.5877034358047016,,0.11292517006802721
+original,0,tamper 3,web_traffic+page_rank+google_index,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+page_rank+dnsrecord,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+page_rank+age_of_domain,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+page_rank+domain_registration_length,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+page_rank+statistical_report,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+page_rank+links_pointing_to_page,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+google_index+dnsrecord,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+google_index+age_of_domain,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+google_index+domain_registration_length,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+google_index+statistical_report,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+google_index+links_pointing_to_page,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+dnsrecord+age_of_domain,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+dnsrecord+domain_registration_length,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+dnsrecord+statistical_report,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+dnsrecord+links_pointing_to_page,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+age_of_domain+domain_registration_length,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+age_of_domain+statistical_report,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+age_of_domain+links_pointing_to_page,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+domain_registration_length+statistical_report,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+domain_registration_length+links_pointing_to_page,,,,0.5376732971669681,,0.0
+original,0,tamper 3,web_traffic+statistical_report+links_pointing_to_page,,,,0.5376732971669681,,0.0
+original,0,tamper 3,page_rank+google_index+dnsrecord,,,,0.5376732971669681,,0.0
+original,0,tamper 3,page_rank+google_index+age_of_domain,,,,0.5376732971669681,,0.0
+original,0,tamper 3,page_rank+google_index+domain_registration_length,,,,0.5376732971669681,,0.0
+original,0,tamper 3,page_rank+google_index+statistical_report,,,,0.5376732971669681,,0.0
+original,0,tamper 3,page_rank+google_index+links_pointing_to_page,,,,0.5376732971669681,,0.0
+original,0,tamper 3,page_rank+dnsrecord+age_of_domain,,,,0.5376732971669681,,0.0
+original,0,tamper 3,page_rank+dnsrecord+domain_registration_length,,,,0.5376732971669681,,0.0
+original,0,tamper 3,page_rank+dnsrecord+statistical_report,,,,0.5376732971669681,,0.0
+original,0,tamper 3,page_rank+dnsrecord+links_pointing_to_page,,,,0.5376732971669681,,0.0
+original,0,tamper 3,page_rank+age_of_domain+domain_registration_length,,,,0.5376732971669681,,0.0
+original,0,tamper 3,page_rank+age_of_domain+statistical_report,,,,0.5376732971669681,,0.0
+original,0,tamper 3,page_rank+age_of_domain+links_pointing_to_page,,,,0.5376732971669681,,0.0
+original,0,tamper 3,page_rank+domain_registration_length+statistical_report,,,,0.546112115732369,,0.01904761904761905
+original,0,tamper 3,page_rank+domain_registration_length+links_pointing_to_page,,,,0.5376732971669681,,0.0
+original,0,tamper 3,page_rank+statistical_report+links_pointing_to_page,,,,0.5449065702230259,,0.0163265306122449
+original,0,tamper 3,google_index+dnsrecord+age_of_domain,,,,0.5376732971669681,,0.0
+original,0,tamper 3,google_index+dnsrecord+domain_registration_length,,,,0.5376732971669681,,0.0
+original,0,tamper 3,google_index+dnsrecord+statistical_report,,,,0.5376732971669681,,0.0
+original,0,tamper 3,google_index+dnsrecord+links_pointing_to_page,,,,0.5376732971669681,,0.0
+original,0,tamper 3,google_index+age_of_domain+domain_registration_length,,,,0.5708257986738999,,0.07482993197278912
+original,0,tamper 3,google_index+age_of_domain+statistical_report,,,,0.5678119349005425,,0.06802721088435375
+original,0,tamper 3,google_index+age_of_domain+links_pointing_to_page,,,,0.5467148884870404,,0.02040816326530612
+original,0,tamper 3,google_index+domain_registration_length+statistical_report,,,,0.5889089813140446,,0.11564625850340136
+original,0,tamper 3,google_index+domain_registration_length+links_pointing_to_page,,,,0.5467148884870404,,0.02040816326530612
+original,0,tamper 3,google_index+statistical_report+links_pointing_to_page,,,,0.5714285714285714,,0.0761904761904762
+original,0,tamper 3,dnsrecord+age_of_domain+domain_registration_length,,,,0.5382760699216396,,0.0013605442176870747
+original,0,tamper 3,dnsrecord+age_of_domain+statistical_report,,,,0.5443037974683544,,0.014965986394557823
+original,0,tamper 3,dnsrecord+age_of_domain+links_pointing_to_page,,,,0.5376732971669681,,0.0
+original,0,tamper 3,dnsrecord+domain_registration_length+statistical_report,,,,0.5455093429776974,,0.017687074829931974
+original,0,tamper 3,dnsrecord+domain_registration_length+links_pointing_to_page,,,,0.5376732971669681,,0.0
+original,0,tamper 3,dnsrecord+statistical_report+links_pointing_to_page,,,,0.5449065702230259,,0.0163265306122449
+original,0,tamper 3,age_of_domain+domain_registration_length+statistical_report,,,,0.5804701627486437,,0.09659863945578231
+original,0,tamper 3,age_of_domain+domain_registration_length+links_pointing_to_page,,,,0.5479204339963833,,0.02312925170068027
+original,0,tamper 3,age_of_domain+statistical_report+links_pointing_to_page,,,,0.5491259795057264,,0.02585034013605442
+original,0,tamper 3,domain_registration_length+statistical_report+links_pointing_to_page,,,,0.5503315250150693,,0.02857142857142857
+original,0,tamper 8,web_traffic+page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report+links_pointing_to_page,,,,0.5376732971669681,,0.0
+original,1,all 8,-,0.9336949969861362,0.06601731601731602,0.9333333333333333,0.6919831223628692,0.3877551020408163,0.3877551020408163
+original,1,drop,web_traffic,0.9276672694394213,0.05194805194805195,0.9020408163265307,0.6473779385171791,0.2693877551020408,0.2693877551020408
+original,1,drop,page_rank,0.9379144062688366,0.05519480519480519,0.9292517006802721,0.6799276672694394,0.3469387755102041,0.3469387755102041
+original,1,drop,google_index,0.9361060880048222,0.06168831168831169,0.9333333333333333,0.6889692585895117,0.37551020408163266,0.37551020408163266
+original,1,drop,dnsrecord,0.9342977697408077,0.06385281385281386,0.9319727891156463,0.6690777576853526,0.3333333333333333,0.3333333333333333
+original,1,drop,age_of_domain,0.9312839059674503,0.06926406926406926,0.9319727891156463,0.67209162145871,0.3469387755102041,0.3469387755102041
+original,1,drop,domain_registration_length,0.9409282700421941,0.05411255411255411,0.9346938775510204,0.6708860759493671,0.3251700680272109,0.3251700680272109
+original,1,drop,statistical_report,0.9330922242314648,0.06493506493506493,0.9306122448979591,0.6901748040988547,0.38231292517006804,0.38231292517006804
+original,1,drop,links_pointing_to_page,0.9342977697408077,0.05844155844155844,0.9251700680272109,0.6552139843279083,0.29523809523809524,0.29523809523809524
+original,1,only 2,web_traffic+links_pointing_to_page,0.9409282700421941,0.004329004329004329,0.8721088435374149,0.5545509342977697,0.0,0.0
+original,1,only other 6,page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report,0.9312839059674503,0.05952380952380952,0.9197278911564626,0.6045810729355033,0.18231292517006803,0.18231292517006803
+original,1,curve cheapest first,0,0.9336949969861362,0.06601731601731602,,0.6919831223628692,,0.3877551020408163
+original,1,curve cheapest first,1,0.9342977697408077,0.06385281385281386,,0.6690777576853526,,0.3333333333333333
+original,1,curve cheapest first,2,0.9415310427968656,0.050865800865800864,,0.6515973477998794,,0.27755102040816326
+original,1,curve cheapest first,3,0.9379144062688366,0.05303030303030303,,0.6371308016877637,,0.24761904761904763
+original,1,curve cheapest first,4,0.9264617239300783,0.04220779220779221,,0.5991561181434599,,0.14829931972789115
+original,1,curve cheapest first,5,0.9409282700421941,0.004329004329004329,,0.5545509342977697,,0.0
+original,1,curve cheapest first,6,0.9409282700421941,0.004329004329004329,,0.5545509342977697,,0.0
+original,1,curve cheapest first,7,0.9409282700421941,0.004329004329004329,,0.5545509342977697,,0.0
+original,1,curve cheapest first,8,0.9409282700421941,0.004329004329004329,,0.5545509342977697,,0.0
+original,1,curve worst case,0,0.9336949969861362,0.06601731601731602,,0.6919831223628692,,0.3877551020408163
+original,1,curve worst case,1,0.9276672694394213,0.05194805194805195,,0.6473779385171791,,0.2693877551020408
+original,1,curve worst case,2,0.9324894514767933,0.06601731601731602,,0.6027727546714888,,0.18639455782312925
+original,1,curve worst case,3,0.919831223628692,0.0854978354978355,,0.5877034358047016,,0.17687074829931973
+original,1,curve worst case,4,0.9421338155515371,0.04220779220779221,,0.5629897528631705,,0.06666666666666667
+original,1,curve worst case,5,0.9409282700421941,0.004329004329004329,,0.5545509342977697,,0.0
+original,1,curve worst case,6,0.9409282700421941,0.004329004329004329,,0.5545509342977697,,0.0
+original,1,curve worst case,7,0.9409282700421941,0.004329004329004329,,0.5545509342977697,,0.0
+original,1,curve worst case,8,0.9409282700421941,0.004329004329004329,,0.5545509342977697,,0.0
+original,1,tamper 1,web_traffic,,,,0.5430982519590114,,0.05170068027210884
+original,1,tamper 1,page_rank,,,,0.6069921639541893,,0.19591836734693877
+original,1,tamper 1,google_index,,,,0.6594333936106088,,0.3142857142857143
+original,1,tamper 1,dnsrecord,,,,0.6130198915009042,,0.20952380952380953
+original,1,tamper 1,age_of_domain,,,,0.620253164556962,,0.22585034013605443
+original,1,tamper 1,domain_registration_length,,,,0.6413502109704642,,0.27346938775510204
+original,1,tamper 1,statistical_report,,,,0.6636528028933092,,0.3238095238095238
+original,1,tamper 1,links_pointing_to_page,,,,0.5973477998794454,,0.17414965986394557
+original,1,tamper 2,web_traffic+page_rank,,,,0.5201928872814949,,0.0
+original,1,tamper 2,web_traffic+google_index,,,,0.5358649789029536,,0.03537414965986395
+original,1,tamper 2,web_traffic+dnsrecord,,,,0.5201928872814949,,0.0
+original,1,tamper 2,web_traffic+age_of_domain,,,,0.5207956600361664,,0.0013605442176870747
+original,1,tamper 2,web_traffic+domain_registration_length,,,,0.5262206148282098,,0.013605442176870748
+original,1,tamper 2,web_traffic+statistical_report,,,,0.5220012055455093,,0.004081632653061225
+original,1,tamper 2,web_traffic+links_pointing_to_page,,,,0.5232067510548524,,0.006802721088435374
+original,1,tamper 2,page_rank+google_index,,,,0.5744424352019288,,0.12244897959183673
+original,1,tamper 2,page_rank+dnsrecord,,,,0.5678119349005425,,0.10748299319727891
+original,1,tamper 2,page_rank+age_of_domain,,,,0.538878842676311,,0.04217687074829932
+original,1,tamper 2,page_rank+domain_registration_length,,,,0.5599758890898131,,0.08979591836734693
+original,1,tamper 2,page_rank+statistical_report,,,,0.5720313441832429,,0.11700680272108843
+original,1,tamper 2,page_rank+links_pointing_to_page,,,,0.541289933694997,,0.047619047619047616
+original,1,tamper 2,google_index+dnsrecord,,,,0.591922845087402,,0.1619047619047619
+original,1,tamper 2,google_index+age_of_domain,,,,0.6015672091621459,,0.1836734693877551
+original,1,tamper 2,google_index+domain_registration_length,,,,0.6051838456901748,,0.19183673469387755
+original,1,tamper 2,google_index+statistical_report,,,,0.6407474382157926,,0.272108843537415
+original,1,tamper 2,google_index+links_pointing_to_page,,,,0.5720313441832429,,0.11700680272108843
+original,1,tamper 2,dnsrecord+age_of_domain,,,,0.5503315250150693,,0.06802721088435375
+original,1,tamper 2,dnsrecord+domain_registration_length,,,,0.5551537070524413,,0.07891156462585033
+original,1,tamper 2,dnsrecord+statistical_report,,,,0.5846895720313442,,0.145578231292517
+original,1,tamper 2,dnsrecord+links_pointing_to_page,,,,0.5304400241109102,,0.02312925170068027
+original,1,tamper 2,age_of_domain+domain_registration_length,,,,0.595539481615431,,0.17006802721088435
+original,1,tamper 2,age_of_domain+statistical_report,,,,0.6021699819168174,,0.18503401360544217
+original,1,tamper 2,age_of_domain+links_pointing_to_page,,,,0.5545509342977697,,0.07755102040816327
+original,1,tamper 2,domain_registration_length+statistical_report,,,,0.6015672091621459,,0.1836734693877551
+original,1,tamper 2,domain_registration_length+links_pointing_to_page,,,,0.5840867992766727,,0.14421768707482993
+original,1,tamper 2,statistical_report+links_pointing_to_page,,,,0.5858951175406871,,0.14829931972789115
+original,1,tamper 3,web_traffic+page_rank+google_index,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+page_rank+dnsrecord,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+page_rank+age_of_domain,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+page_rank+domain_registration_length,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+page_rank+statistical_report,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+page_rank+links_pointing_to_page,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+google_index+dnsrecord,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+google_index+age_of_domain,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+google_index+domain_registration_length,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+google_index+statistical_report,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+google_index+links_pointing_to_page,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+dnsrecord+age_of_domain,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+dnsrecord+domain_registration_length,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+dnsrecord+statistical_report,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+dnsrecord+links_pointing_to_page,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+age_of_domain+domain_registration_length,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+age_of_domain+statistical_report,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+age_of_domain+links_pointing_to_page,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+domain_registration_length+statistical_report,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+domain_registration_length+links_pointing_to_page,,,,0.5201928872814949,,0.0
+original,1,tamper 3,web_traffic+statistical_report+links_pointing_to_page,,,,0.5201928872814949,,0.0
+original,1,tamper 3,page_rank+google_index+dnsrecord,,,,0.5430982519590114,,0.05170068027210884
+original,1,tamper 3,page_rank+google_index+age_of_domain,,,,0.5220012055455093,,0.004081632653061225
+original,1,tamper 3,page_rank+google_index+domain_registration_length,,,,0.5497287522603979,,0.06666666666666667
+original,1,tamper 3,page_rank+google_index+statistical_report,,,,0.5521398432790838,,0.07210884353741497
+original,1,tamper 3,page_rank+google_index+links_pointing_to_page,,,,0.5328511151295962,,0.02857142857142857
+original,1,tamper 3,page_rank+dnsrecord+age_of_domain,,,,0.5201928872814949,,0.0
+original,1,tamper 3,page_rank+dnsrecord+domain_registration_length,,,,0.5207956600361664,,0.0013605442176870747
+original,1,tamper 3,page_rank+dnsrecord+statistical_report,,,,0.538878842676311,,0.04217687074829932
+original,1,tamper 3,page_rank+dnsrecord+links_pointing_to_page,,,,0.5201928872814949,,0.0
+original,1,tamper 3,page_rank+age_of_domain+domain_registration_length,,,,0.5201928872814949,,0.0
+original,1,tamper 3,page_rank+age_of_domain+statistical_report,,,,0.5376732971669681,,0.03945578231292517
+original,1,tamper 3,page_rank+age_of_domain+links_pointing_to_page,,,,0.5201928872814949,,0.0
+original,1,tamper 3,page_rank+domain_registration_length+statistical_report,,,,0.5382760699216396,,0.04081632653061224
+original,1,tamper 3,page_rank+domain_registration_length+links_pointing_to_page,,,,0.5316455696202531,,0.02585034013605442
+original,1,tamper 3,page_rank+statistical_report+links_pointing_to_page,,,,0.5316455696202531,,0.02585034013605442
+original,1,tamper 3,google_index+dnsrecord+age_of_domain,,,,0.5455093429776974,,0.05714285714285714
+original,1,tamper 3,google_index+dnsrecord+domain_registration_length,,,,0.5250150693188668,,0.010884353741496598
+original,1,tamper 3,google_index+dnsrecord+statistical_report,,,,0.5738396624472574,,0.12108843537414966
+original,1,tamper 3,google_index+dnsrecord+links_pointing_to_page,,,,0.5220012055455093,,0.004081632653061225
+original,1,tamper 3,google_index+age_of_domain+domain_registration_length,,,,0.5810729355033153,,0.13741496598639455
+original,1,tamper 3,google_index+age_of_domain+statistical_report,,,,0.5816757082579868,,0.13877551020408163
+original,1,tamper 3,google_index+age_of_domain+links_pointing_to_page,,,,0.5370705244122965,,0.0380952380952381
+original,1,tamper 3,google_index+domain_registration_length+statistical_report,,,,0.5834840265220012,,0.14285714285714285
+original,1,tamper 3,google_index+domain_registration_length+links_pointing_to_page,,,,0.5599758890898131,,0.08979591836734693
+original,1,tamper 3,google_index+statistical_report+links_pointing_to_page,,,,0.5599758890898131,,0.08979591836734693
+original,1,tamper 3,dnsrecord+age_of_domain+domain_registration_length,,,,0.5232067510548524,,0.006802721088435374
+original,1,tamper 3,dnsrecord+age_of_domain+statistical_report,,,,0.5274261603375527,,0.0163265306122449
+original,1,tamper 3,dnsrecord+age_of_domain+links_pointing_to_page,,,,0.5220012055455093,,0.004081632653061225
+original,1,tamper 3,dnsrecord+domain_registration_length+statistical_report,,,,0.5280289330922242,,0.017687074829931974
+original,1,tamper 3,dnsrecord+domain_registration_length+links_pointing_to_page,,,,0.5201928872814949,,0.0
+original,1,tamper 3,dnsrecord+statistical_report+links_pointing_to_page,,,,0.5262206148282098,,0.013605442176870748
+original,1,tamper 3,age_of_domain+domain_registration_length+statistical_report,,,,0.564798071127185,,0.10068027210884353
+original,1,tamper 3,age_of_domain+domain_registration_length+links_pointing_to_page,,,,0.5479204339963833,,0.06258503401360545
+original,1,tamper 3,age_of_domain+statistical_report+links_pointing_to_page,,,,0.538878842676311,,0.04217687074829932
+original,1,tamper 3,domain_registration_length+statistical_report+links_pointing_to_page,,,,0.5774562989752863,,0.1292517006802721
+original,1,tamper 8,web_traffic+page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report+links_pointing_to_page,,,,0.5201928872814949,,0.0
+original,2,all 8,-,0.9487643158529234,0.04112554112554113,0.9360544217687075,0.6883664858348403,0.34829931972789113,0.34829931972789113
+original,2,drop,web_traffic,0.946955997588909,0.044372294372294376,0.9360544217687075,0.6407474382157926,0.24489795918367346,0.24489795918367346
+original,2,drop,page_rank,0.944544906570223,0.045454545454545456,0.9319727891156463,0.6853526220614828,0.3469387755102041,0.3469387755102041
+original,2,drop,google_index,0.9529837251356239,0.031385281385281384,0.9333333333333333,0.6841470765521398,0.32653061224489793,0.32653061224489793
+original,2,drop,dnsrecord,0.94333936106088,0.049783549783549784,0.9346938775510204,0.6865581675708258,0.3551020408163265,0.3551020408163265
+original,2,drop,age_of_domain,0.946955997588909,0.04329004329004329,0.9346938775510204,0.6865581675708258,0.3469387755102041,0.3469387755102041
+original,2,drop,domain_registration_length,0.9421338155515371,0.050865800865800864,0.9333333333333333,0.6919831223628692,0.3687074829931973,0.3687074829931973
+original,2,drop,statistical_report,0.9463532248342374,0.04112554112554113,0.9306122448979591,0.675708257986739,0.3197278911564626,0.3197278911564626
+original,2,drop,links_pointing_to_page,0.9475587703435805,0.044372294372294376,0.9374149659863945,0.6805304400241109,0.3346938775510204,0.3346938775510204
+original,2,only 2,web_traffic+links_pointing_to_page,0.9427365883062085,0.0,0.8707482993197279,0.5569620253164557,0.0,0.0
+original,2,only other 6,page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report,0.9415310427968656,0.02813852813852814,0.9034013605442177,0.6045810729355033,0.14285714285714285,0.14285714285714285
+original,2,curve cheapest first,0,0.9487643158529234,0.04112554112554113,,0.6883664858348403,,0.34829931972789113
+original,2,curve cheapest first,1,0.94333936106088,0.049783549783549784,,0.6865581675708258,,0.3551020408163265
+original,2,curve cheapest first,2,0.9409282700421941,0.05194805194805195,,0.6576250753465943,,0.2925170068027211
+original,2,curve cheapest first,3,0.9439421338155516,0.045454545454545456,,0.6455696202531646,,0.2571428571428571
+original,2,curve cheapest first,4,0.944544906570223,0.024891774891774892,,0.6094032549728752,,0.14965986394557823
+original,2,curve cheapest first,5,0.9288728149487643,0.07142857142857142,,0.5864978902953587,,0.1564625850340136
+original,2,curve cheapest first,6,0.9427365883062085,0.0,,0.5569620253164557,,0.0
+original,2,curve cheapest first,7,0.9427365883062085,0.0,,0.5569620253164557,,0.0
+original,2,curve cheapest first,8,0.9427365883062085,0.0,,0.5569620253164557,,0.0
+original,2,curve worst case,0,0.9487643158529234,0.04112554112554113,,0.6883664858348403,,0.34829931972789113
+original,2,curve worst case,1,0.946955997588909,0.044372294372294376,,0.6407474382157926,,0.24489795918367346
+original,2,curve worst case,2,0.9415310427968656,0.02813852813852814,,0.6045810729355033,,0.14285714285714285
+original,2,curve worst case,3,0.9403254972875226,0.004329004329004329,,0.5587703435804702,,0.009523809523809525
+original,2,curve worst case,4,0.9403254972875226,0.004329004329004329,,0.5593731163351416,,0.010884353741496598
+original,2,curve worst case,5,0.9427365883062085,0.0,,0.5569620253164557,,0.0
+original,2,curve worst case,6,0.9427365883062085,0.0,,0.5569620253164557,,0.0
+original,2,curve worst case,7,0.9427365883062085,0.0,,0.5569620253164557,,0.0
+original,2,curve worst case,8,0.9427365883062085,0.0,,0.5569620253164557,,0.0
+original,2,tamper 1,web_traffic,,,,0.5635925256178421,,0.06666666666666667
+original,2,tamper 1,page_rank,,,,0.5991561181434599,,0.1469387755102041
+original,2,tamper 1,google_index,,,,0.6515973477998794,,0.2653061224489796
+original,2,tamper 1,dnsrecord,,,,0.6166365280289331,,0.18639455782312925
+original,2,tamper 1,age_of_domain,,,,0.625075346594334,,0.2054421768707483
+original,2,tamper 1,domain_registration_length,,,,0.6383363471971067,,0.23537414965986395
+original,2,tamper 1,statistical_report,,,,0.6648583484026522,,0.29523809523809524
+original,2,tamper 1,links_pointing_to_page,,,,0.5852923447860157,,0.11564625850340136
+original,2,tamper 2,web_traffic+page_rank,,,,0.5340566606389391,,0.0
+original,2,tamper 2,web_traffic+google_index,,,,0.5473176612417119,,0.029931972789115645
+original,2,tamper 2,web_traffic+dnsrecord,,,,0.5340566606389391,,0.0
+original,2,tamper 2,web_traffic+age_of_domain,,,,0.5340566606389391,,0.0
+original,2,tamper 2,web_traffic+domain_registration_length,,,,0.541289933694997,,0.0163265306122449
+original,2,tamper 2,web_traffic+statistical_report,,,,0.5418927064496685,,0.017687074829931974
+original,2,tamper 2,web_traffic+links_pointing_to_page,,,,0.5346594333936107,,0.0013605442176870747
+original,2,tamper 2,page_rank+google_index,,,,0.5774562989752863,,0.09795918367346938
+original,2,tamper 2,page_rank+dnsrecord,,,,0.5557564798071127,,0.04897959183673469
+original,2,tamper 2,page_rank+age_of_domain,,,,0.5346594333936107,,0.0013605442176870747
+original,2,tamper 2,page_rank+domain_registration_length,,,,0.5575647980711271,,0.053061224489795916
+original,2,tamper 2,page_rank+statistical_report,,,,0.5780590717299579,,0.09931972789115646
+original,2,tamper 2,page_rank+links_pointing_to_page,,,,0.538878842676311,,0.010884353741496598
+original,2,tamper 2,google_index+dnsrecord,,,,0.5925256178420736,,0.13197278911564625
+original,2,tamper 2,google_index+age_of_domain,,,,0.5973477998794454,,0.14285714285714285
+original,2,tamper 2,google_index+domain_registration_length,,,,0.6051838456901748,,0.16054421768707483
+original,2,tamper 2,google_index+statistical_report,,,,0.6329113924050633,,0.22312925170068026
+original,2,tamper 2,google_index+links_pointing_to_page,,,,0.5545509342977697,,0.04625850340136054
+original,2,tamper 2,dnsrecord+age_of_domain,,,,0.566003616636528,,0.07210884353741497
+original,2,tamper 2,dnsrecord+domain_registration_length,,,,0.5611814345991561,,0.061224489795918366
+original,2,tamper 2,dnsrecord+statistical_report,,,,0.5828812537673297,,0.11020408163265306
+original,2,tamper 2,dnsrecord+links_pointing_to_page,,,,0.538878842676311,,0.010884353741496598
+original,2,tamper 2,age_of_domain+domain_registration_length,,,,0.5961422543701025,,0.1401360544217687
+original,2,tamper 2,age_of_domain+statistical_report,,,,0.6039783001808319,,0.15782312925170067
+original,2,tamper 2,age_of_domain+links_pointing_to_page,,,,0.5503315250150693,,0.036734693877551024
+original,2,tamper 2,domain_registration_length+statistical_report,,,,0.6106088004822182,,0.1727891156462585
+original,2,tamper 2,domain_registration_length+links_pointing_to_page,,,,0.5702230259192285,,0.08163265306122448
+original,2,tamper 2,statistical_report+links_pointing_to_page,,,,0.5611814345991561,,0.061224489795918366
+original,2,tamper 3,web_traffic+page_rank+google_index,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+page_rank+dnsrecord,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+page_rank+age_of_domain,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+page_rank+domain_registration_length,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+page_rank+statistical_report,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+page_rank+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+google_index+dnsrecord,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+google_index+age_of_domain,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+google_index+domain_registration_length,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+google_index+statistical_report,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+google_index+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+dnsrecord+age_of_domain,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+dnsrecord+domain_registration_length,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+dnsrecord+statistical_report,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+dnsrecord+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+age_of_domain+domain_registration_length,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+age_of_domain+statistical_report,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+age_of_domain+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+domain_registration_length+statistical_report,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+domain_registration_length+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,2,tamper 3,web_traffic+statistical_report+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,2,tamper 3,page_rank+google_index+dnsrecord,,,,0.5545509342977697,,0.04625850340136054
+original,2,tamper 3,page_rank+google_index+age_of_domain,,,,0.5340566606389391,,0.0
+original,2,tamper 3,page_rank+google_index+domain_registration_length,,,,0.5364677516576251,,0.005442176870748299
+original,2,tamper 3,page_rank+google_index+statistical_report,,,,0.5678119349005425,,0.0761904761904762
+original,2,tamper 3,page_rank+google_index+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,2,tamper 3,page_rank+dnsrecord+age_of_domain,,,,0.5340566606389391,,0.0
+original,2,tamper 3,page_rank+dnsrecord+domain_registration_length,,,,0.5340566606389391,,0.0
+original,2,tamper 3,page_rank+dnsrecord+statistical_report,,,,0.5364677516576251,,0.005442176870748299
+original,2,tamper 3,page_rank+dnsrecord+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,2,tamper 3,page_rank+age_of_domain+domain_registration_length,,,,0.5340566606389391,,0.0
+original,2,tamper 3,page_rank+age_of_domain+statistical_report,,,,0.5340566606389391,,0.0
+original,2,tamper 3,page_rank+age_of_domain+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,2,tamper 3,page_rank+domain_registration_length+statistical_report,,,,0.5340566606389391,,0.0
+original,2,tamper 3,page_rank+domain_registration_length+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,2,tamper 3,page_rank+statistical_report+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,2,tamper 3,google_index+dnsrecord+age_of_domain,,,,0.5593731163351416,,0.05714285714285714
+original,2,tamper 3,google_index+dnsrecord+domain_registration_length,,,,0.5382760699216396,,0.009523809523809525
+original,2,tamper 3,google_index+dnsrecord+statistical_report,,,,0.5762507534659433,,0.09523809523809523
+original,2,tamper 3,google_index+dnsrecord+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,2,tamper 3,google_index+age_of_domain+domain_registration_length,,,,0.5635925256178421,,0.06666666666666667
+original,2,tamper 3,google_index+age_of_domain+statistical_report,,,,0.5804701627486437,,0.10476190476190476
+original,2,tamper 3,google_index+age_of_domain+links_pointing_to_page,,,,0.5382760699216396,,0.009523809523809525
+original,2,tamper 3,google_index+domain_registration_length+statistical_report,,,,0.5913200723327305,,0.1292517006802721
+original,2,tamper 3,google_index+domain_registration_length+links_pointing_to_page,,,,0.5406871609403255,,0.014965986394557823
+original,2,tamper 3,google_index+statistical_report+links_pointing_to_page,,,,0.5467148884870404,,0.02857142857142857
+original,2,tamper 3,dnsrecord+age_of_domain+domain_registration_length,,,,0.5364677516576251,,0.005442176870748299
+original,2,tamper 3,dnsrecord+age_of_domain+statistical_report,,,,0.5418927064496685,,0.017687074829931974
+original,2,tamper 3,dnsrecord+age_of_domain+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,2,tamper 3,dnsrecord+domain_registration_length+statistical_report,,,,0.5340566606389391,,0.0
+original,2,tamper 3,dnsrecord+domain_registration_length+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,2,tamper 3,dnsrecord+statistical_report+links_pointing_to_page,,,,0.5382760699216396,,0.009523809523809525
+original,2,tamper 3,age_of_domain+domain_registration_length+statistical_report,,,,0.5702230259192285,,0.08163265306122448
+original,2,tamper 3,age_of_domain+domain_registration_length+links_pointing_to_page,,,,0.5382760699216396,,0.009523809523809525
+original,2,tamper 3,age_of_domain+statistical_report+links_pointing_to_page,,,,0.5424954792043399,,0.01904761904761905
+original,2,tamper 3,domain_registration_length+statistical_report+links_pointing_to_page,,,,0.5430982519590114,,0.02040816326530612
+original,2,tamper 8,web_traffic+page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report+links_pointing_to_page,,,,0.5340566606389391,,0.0
+original,3,all 8,-,0.9228450874020494,0.05735930735930736,0.8979591836734694,0.6895720313441832,0.37142857142857144,0.37142857142857144
+original,3,drop,web_traffic,0.9409282700421941,0.048701298701298704,0.927891156462585,0.6413502109704642,0.25170068027210885,0.25170068027210885
+original,3,drop,page_rank,0.9222423146473779,0.05735930735930736,0.8965986394557823,0.6937914406268837,0.38095238095238093,0.38095238095238093
+original,3,drop,google_index,0.9264617239300783,0.05194805194805195,0.8993197278911564,0.6901748040988547,0.3659863945578231,0.3659863945578231
+original,3,drop,dnsrecord,0.9282700421940928,0.0670995670995671,0.9224489795918367,0.6642555756479807,0.32653061224489793,0.32653061224489793
+original,3,drop,age_of_domain,0.9324894514767933,0.04220779220779221,0.9006802721088435,0.6907775768535263,0.3551020408163265,0.3551020408163265
+original,3,drop,domain_registration_length,0.9222423146473779,0.05844155844155844,0.8979591836734694,0.6889692585895117,0.37142857142857144,0.37142857142857144
+original,3,drop,statistical_report,0.9234478601567209,0.050865800865800864,0.891156462585034,0.679324894514768,0.3401360544217687,0.3401360544217687
+original,3,drop,links_pointing_to_page,0.9264617239300783,0.046536796536796536,0.8925170068027211,0.6636528028933092,0.29931972789115646,0.29931972789115646
+original,3,only 2,web_traffic+links_pointing_to_page,0.9391199517781796,0.0010822510822510823,0.8639455782312925,0.5563592525617842,0.0,0.0
+original,3,only other 6,page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report,0.9294755877034359,0.0670995670995671,0.9251700680272109,0.6124171187462327,0.20952380952380953,0.20952380952380953
+original,3,curve cheapest first,0,0.9228450874020494,0.05735930735930736,,0.6895720313441832,,0.37142857142857144
+original,3,curve cheapest first,1,0.9282700421940928,0.0670995670995671,,0.6642555756479807,,0.32653061224489793
+original,3,curve cheapest first,2,0.9294755877034359,0.04220779220779221,,0.650994575045208,,0.2653061224489796
+original,3,curve cheapest first,3,0.9324894514767933,0.03571428571428571,,0.6286919831223629,,0.20680272108843537
+original,3,curve cheapest first,4,0.9264617239300783,0.03463203463203463,,0.6057866184448463,,0.15374149659863945
+original,3,curve cheapest first,5,0.9391199517781796,0.0010822510822510823,,0.5563592525617842,,0.0
+original,3,curve cheapest first,6,0.9391199517781796,0.0010822510822510823,,0.5563592525617842,,0.0
+original,3,curve cheapest first,7,0.9391199517781796,0.0010822510822510823,,0.5563592525617842,,0.0
+original,3,curve cheapest first,8,0.9391199517781796,0.0010822510822510823,,0.5563592525617842,,0.0
+original,3,curve worst case,0,0.9228450874020494,0.05735930735930736,,0.6895720313441832,,0.37142857142857144
+original,3,curve worst case,1,0.9409282700421941,0.048701298701298704,,0.6413502109704642,,0.25170068027210885
+original,3,curve worst case,2,0.9294755877034359,0.025974025974025976,,0.6003616636528029,,0.1306122448979592
+original,3,curve worst case,3,0.9379144062688366,0.01948051948051948,,0.5780590717299579,,0.07210884353741497
+original,3,curve worst case,4,0.9306811332127788,0.0183982683982684,,0.568414707655214,,0.04897959183673469
+original,3,curve worst case,5,0.9349005424954792,0.022727272727272728,,0.5617842073538276,,0.03945578231292517
+original,3,curve worst case,6,0.9391199517781796,0.0010822510822510823,,0.5563592525617842,,0.0
+original,3,curve worst case,7,0.9391199517781796,0.0010822510822510823,,0.5563592525617842,,0.0
+original,3,curve worst case,8,0.9391199517781796,0.0010822510822510823,,0.5563592525617842,,0.0
+original,3,tamper 1,web_traffic,,,,0.5334538878842676,,0.01904761904761905
+original,3,tamper 1,page_rank,,,,0.5864978902953587,,0.13877551020408163
+original,3,tamper 1,google_index,,,,0.6546112115732369,,0.2925170068027211
+original,3,tamper 1,dnsrecord,,,,0.6009644364074744,,0.17142857142857143
+original,3,tamper 1,age_of_domain,,,,0.6100060277275468,,0.19183673469387755
+original,3,tamper 1,domain_registration_length,,,,0.6431585292344786,,0.26666666666666666
+original,3,tamper 1,statistical_report,,,,0.6576250753465943,,0.29931972789115646
+original,3,tamper 1,links_pointing_to_page,,,,0.5979505726341169,,0.16462585034013605
+original,3,tamper 2,web_traffic+page_rank,,,,0.5250150693188668,,0.0
+original,3,tamper 2,web_traffic+google_index,,,,0.5250150693188668,,0.0
+original,3,tamper 2,web_traffic+dnsrecord,,,,0.5250150693188668,,0.0
+original,3,tamper 2,web_traffic+age_of_domain,,,,0.5286317058468957,,0.00816326530612245
+original,3,tamper 2,web_traffic+domain_registration_length,,,,0.5298372513562387,,0.010884353741496598
+original,3,tamper 2,web_traffic+statistical_report,,,,0.5250150693188668,,0.0
+original,3,tamper 2,web_traffic+links_pointing_to_page,,,,0.5280289330922242,,0.006802721088435374
+original,3,tamper 2,page_rank+google_index,,,,0.5623869801084991,,0.08435374149659863
+original,3,tamper 2,page_rank+dnsrecord,,,,0.5430982519590114,,0.04081632653061224
+original,3,tamper 2,page_rank+age_of_domain,,,,0.5262206148282098,,0.0027210884353741495
+original,3,tamper 2,page_rank+domain_registration_length,,,,0.543701024713683,,0.04217687074829932
+original,3,tamper 2,page_rank+statistical_report,,,,0.5316455696202531,,0.014965986394557823
+original,3,tamper 2,page_rank+links_pointing_to_page,,,,0.5268233875828813,,0.004081632653061225
+original,3,tamper 2,google_index+dnsrecord,,,,0.5690174804098854,,0.09931972789115646
+original,3,tamper 2,google_index+age_of_domain,,,,0.5864978902953587,,0.13877551020408163
+original,3,tamper 2,google_index+domain_registration_length,,,,0.6045810729355033,,0.17959183673469387
+original,3,tamper 2,google_index+statistical_report,,,,0.6256781193490054,,0.2272108843537415
+original,3,tamper 2,google_index+links_pointing_to_page,,,,0.5810729355033153,,0.12653061224489795
+original,3,tamper 2,dnsrecord+age_of_domain,,,,0.5430982519590114,,0.04081632653061224
+original,3,tamper 2,dnsrecord+domain_registration_length,,,,0.5557564798071127,,0.06938775510204082
+original,3,tamper 2,dnsrecord+statistical_report,,,,0.5599758890898131,,0.07891156462585033
+original,3,tamper 2,dnsrecord+links_pointing_to_page,,,,0.5346594333936107,,0.021768707482993196
+original,3,tamper 2,age_of_domain+domain_registration_length,,,,0.5816757082579868,,0.12789115646258503
+original,3,tamper 2,age_of_domain+statistical_report,,,,0.5810729355033153,,0.12653061224489795
+original,3,tamper 2,age_of_domain+links_pointing_to_page,,,,0.5509342977697408,,0.058503401360544216
+original,3,tamper 2,domain_registration_length+statistical_report,,,,0.6190476190476191,,0.21224489795918366
+original,3,tamper 2,domain_registration_length+links_pointing_to_page,,,,0.5828812537673297,,0.1306122448979592
+original,3,tamper 2,statistical_report+links_pointing_to_page,,,,0.5744424352019288,,0.11156462585034013
+original,3,tamper 3,web_traffic+page_rank+google_index,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+page_rank+dnsrecord,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+page_rank+age_of_domain,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+page_rank+domain_registration_length,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+page_rank+statistical_report,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+page_rank+links_pointing_to_page,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+google_index+dnsrecord,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+google_index+age_of_domain,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+google_index+domain_registration_length,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+google_index+statistical_report,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+google_index+links_pointing_to_page,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+dnsrecord+age_of_domain,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+dnsrecord+domain_registration_length,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+dnsrecord+statistical_report,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+dnsrecord+links_pointing_to_page,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+age_of_domain+domain_registration_length,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+age_of_domain+statistical_report,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+age_of_domain+links_pointing_to_page,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+domain_registration_length+statistical_report,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+domain_registration_length+links_pointing_to_page,,,,0.5250150693188668,,0.0
+original,3,tamper 3,web_traffic+statistical_report+links_pointing_to_page,,,,0.5250150693188668,,0.0
+original,3,tamper 3,page_rank+google_index+dnsrecord,,,,0.5250150693188668,,0.0
+original,3,tamper 3,page_rank+google_index+age_of_domain,,,,0.5250150693188668,,0.0
+original,3,tamper 3,page_rank+google_index+domain_registration_length,,,,0.5310427968655816,,0.013605442176870748
+original,3,tamper 3,page_rank+google_index+statistical_report,,,,0.5250150693188668,,0.0
+original,3,tamper 3,page_rank+google_index+links_pointing_to_page,,,,0.5250150693188668,,0.0
+original,3,tamper 3,page_rank+dnsrecord+age_of_domain,,,,0.5250150693188668,,0.0
+original,3,tamper 3,page_rank+dnsrecord+domain_registration_length,,,,0.5250150693188668,,0.0
+original,3,tamper 3,page_rank+dnsrecord+statistical_report,,,,0.5250150693188668,,0.0
+original,3,tamper 3,page_rank+dnsrecord+links_pointing_to_page,,,,0.5250150693188668,,0.0
+original,3,tamper 3,page_rank+age_of_domain+domain_registration_length,,,,0.5250150693188668,,0.0
+original,3,tamper 3,page_rank+age_of_domain+statistical_report,,,,0.5250150693188668,,0.0
+original,3,tamper 3,page_rank+age_of_domain+links_pointing_to_page,,,,0.5250150693188668,,0.0
+original,3,tamper 3,page_rank+domain_registration_length+statistical_report,,,,0.5250150693188668,,0.0
+original,3,tamper 3,page_rank+domain_registration_length+links_pointing_to_page,,,,0.5250150693188668,,0.0
+original,3,tamper 3,page_rank+statistical_report+links_pointing_to_page,,,,0.5250150693188668,,0.0
+original,3,tamper 3,google_index+dnsrecord+age_of_domain,,,,0.5334538878842676,,0.01904761904761905
+original,3,tamper 3,google_index+dnsrecord+domain_registration_length,,,,0.5304400241109102,,0.012244897959183673
+original,3,tamper 3,google_index+dnsrecord+statistical_report,,,,0.5430982519590114,,0.04081632653061224
+original,3,tamper 3,google_index+dnsrecord+links_pointing_to_page,,,,0.5334538878842676,,0.01904761904761905
+original,3,tamper 3,google_index+age_of_domain+domain_registration_length,,,,0.5780590717299579,,0.11972789115646258
+original,3,tamper 3,google_index+age_of_domain+statistical_report,,,,0.5623869801084991,,0.08435374149659863
+original,3,tamper 3,google_index+age_of_domain+links_pointing_to_page,,,,0.5394816154309825,,0.0326530612244898
+original,3,tamper 3,google_index+domain_registration_length+statistical_report,,,,0.5864978902953587,,0.13877551020408163
+original,3,tamper 3,google_index+domain_registration_length+links_pointing_to_page,,,,0.5599758890898131,,0.07891156462585033
+original,3,tamper 3,google_index+statistical_report+links_pointing_to_page,,,,0.5702230259192285,,0.10204081632653061
+original,3,tamper 3,dnsrecord+age_of_domain+domain_registration_length,,,,0.5274261603375527,,0.005442176870748299
+original,3,tamper 3,dnsrecord+age_of_domain+statistical_report,,,,0.5334538878842676,,0.01904761904761905
+original,3,tamper 3,dnsrecord+age_of_domain+links_pointing_to_page,,,,0.5334538878842676,,0.01904761904761905
+original,3,tamper 3,dnsrecord+domain_registration_length+statistical_report,,,,0.5334538878842676,,0.01904761904761905
+original,3,tamper 3,dnsrecord+domain_registration_length+links_pointing_to_page,,,,0.5250150693188668,,0.0
+original,3,tamper 3,dnsrecord+statistical_report+links_pointing_to_page,,,,0.5250150693188668,,0.0
+original,3,tamper 3,age_of_domain+domain_registration_length+statistical_report,,,,0.5563592525617842,,0.0707482993197279
+original,3,tamper 3,age_of_domain+domain_registration_length+links_pointing_to_page,,,,0.5292344786015672,,0.009523809523809525
+original,3,tamper 3,age_of_domain+statistical_report+links_pointing_to_page,,,,0.5382760699216396,,0.029931972789115645
+original,3,tamper 3,domain_registration_length+statistical_report+links_pointing_to_page,,,,0.5599758890898131,,0.07891156462585033
+original,3,tamper 8,web_traffic+page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report+links_pointing_to_page,,,,0.5250150693188668,,0.0
+original,4,all 8,-,0.9222423146473779,0.05194805194805195,0.889795918367347,0.6937914406268837,0.3741496598639456,0.3741496598639456
+original,4,drop,web_traffic,0.9095840867992767,0.06818181818181818,0.8816326530612245,0.6244725738396625,0.23809523809523808,0.23809523809523808
+original,4,drop,page_rank,0.9222423146473779,0.049783549783549784,0.8870748299319728,0.6931886678722122,0.37006802721088433,0.37006802721088433
+original,4,drop,google_index,0.9270644966847499,0.04329004329004329,0.889795918367347,0.6823387582881254,0.33741496598639453,0.33741496598639453
+original,4,drop,dnsrecord,0.919831223628692,0.05411255411255411,0.8870748299319728,0.6805304400241109,0.3469387755102041,0.3469387755102041
+original,4,drop,age_of_domain,0.9222423146473779,0.05411255411255411,0.8925170068027211,0.6835443037974683,0.35374149659863946,0.35374149659863946
+original,4,drop,domain_registration_length,0.918625678119349,0.05844155844155844,0.889795918367347,0.6901748040988547,0.3741496598639456,0.3741496598639456
+original,4,drop,statistical_report,0.9240506329113924,0.049783549783549784,0.891156462585034,0.6931886678722122,0.37006802721088433,0.37006802721088433
+original,4,drop,links_pointing_to_page,0.9264617239300783,0.03896103896103896,0.8829931972789116,0.6606389391199518,0.2829931972789116,0.2829931972789116
+original,4,only 2,web_traffic+links_pointing_to_page,0.9391199517781796,0.003246753246753247,0.8666666666666667,0.5551537070524413,0.0,0.0
+original,4,only other 6,page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report,0.9192284508740205,0.045454545454545456,0.8748299319727891,0.5997588908981314,0.15374149659863945,0.15374149659863945
+original,4,curve cheapest first,0,0.9222423146473779,0.05194805194805195,,0.6937914406268837,,0.3741496598639456
+original,4,curve cheapest first,1,0.919831223628692,0.05411255411255411,,0.6805304400241109,,0.3469387755102041
+original,4,curve cheapest first,2,0.9107896323086196,0.06493506493506493,,0.6479807112718505,,0.2870748299319728
+original,4,curve cheapest first,3,0.9156118143459916,0.05519480519480519,,0.6365280289330922,,0.24897959183673468
+original,4,curve cheapest first,4,0.9228450874020494,0.044372294372294376,,0.6021699819168174,,0.15782312925170067
+original,4,curve cheapest first,5,0.9391199517781796,0.003246753246753247,,0.5551537070524413,,0.0
+original,4,curve cheapest first,6,0.9391199517781796,0.003246753246753247,,0.5551537070524413,,0.0
+original,4,curve cheapest first,7,0.9391199517781796,0.003246753246753247,,0.5551537070524413,,0.0
+original,4,curve cheapest first,8,0.9391199517781796,0.003246753246753247,,0.5551537070524413,,0.0
+original,4,curve worst case,0,0.9222423146473779,0.05194805194805195,,0.6937914406268837,,0.3741496598639456
+original,4,curve worst case,1,0.9095840867992767,0.06818181818181818,,0.6244725738396625,,0.23809523809523808
+original,4,curve worst case,2,0.9113924050632911,0.06168831168831169,,0.5961422543701025,,0.16598639455782313
+original,4,curve worst case,3,0.9294755877034359,0.022727272727272728,,0.5666063893911996,,0.050340136054421766
+original,4,curve worst case,4,0.9312839059674503,0.0183982683982684,,0.5617842073538276,,0.034013605442176874
+original,4,curve worst case,5,0.9379144062688366,0.005411255411255411,,0.5563592525617842,,0.005442176870748299
+original,4,curve worst case,6,0.9391199517781796,0.003246753246753247,,0.5551537070524413,,0.0
+original,4,curve worst case,7,0.9391199517781796,0.003246753246753247,,0.5551537070524413,,0.0
+original,4,curve worst case,8,0.9391199517781796,0.003246753246753247,,0.5551537070524413,,0.0
+original,4,tamper 1,web_traffic,,,,0.5533453887884268,,0.05714285714285714
+original,4,tamper 1,page_rank,,,,0.5834840265220012,,0.1251700680272109
+original,4,tamper 1,google_index,,,,0.6624472573839663,,0.3034013605442177
+original,4,tamper 1,dnsrecord,,,,0.6172393007836046,,0.20136054421768707
+original,4,tamper 1,age_of_domain,,,,0.6359252561784208,,0.24353741496598638
+original,4,tamper 1,domain_registration_length,,,,0.6534056660638939,,0.2829931972789116
+original,4,tamper 1,statistical_report,,,,0.6714888487040386,,0.3238095238095238
+original,4,tamper 1,links_pointing_to_page,,,,0.617842073538276,,0.20272108843537415
+original,4,tamper 2,web_traffic+page_rank,,,,0.5298372513562387,,0.004081632653061225
+original,4,tamper 2,web_traffic+google_index,,,,0.5455093429776974,,0.03945578231292517
+original,4,tamper 2,web_traffic+dnsrecord,,,,0.5286317058468957,,0.0013605442176870747
+original,4,tamper 2,web_traffic+age_of_domain,,,,0.5304400241109102,,0.005442176870748299
+original,4,tamper 2,web_traffic+domain_registration_length,,,,0.538878842676311,,0.024489795918367346
+original,4,tamper 2,web_traffic+statistical_report,,,,0.5340566606389391,,0.013605442176870748
+original,4,tamper 2,web_traffic+links_pointing_to_page,,,,0.5280289330922242,,0.0
+original,4,tamper 2,page_rank+google_index,,,,0.5641952983725136,,0.08163265306122448
+original,4,tamper 2,page_rank+dnsrecord,,,,0.5364677516576251,,0.01904761904761905
+original,4,tamper 2,page_rank+age_of_domain,,,,0.5286317058468957,,0.0013605442176870747
+original,4,tamper 2,page_rank+domain_registration_length,,,,0.5515370705244123,,0.053061224489795916
+original,4,tamper 2,page_rank+statistical_report,,,,0.5599758890898131,,0.07210884353741497
+original,4,tamper 2,page_rank+links_pointing_to_page,,,,0.5370705244122965,,0.02040816326530612
+original,4,tamper 2,google_index+dnsrecord,,,,0.5804701627486437,,0.11836734693877551
+original,4,tamper 2,google_index+age_of_domain,,,,0.6148282097649186,,0.19591836734693877
+original,4,tamper 2,google_index+domain_registration_length,,,,0.6118143459915611,,0.1891156462585034
+original,4,tamper 2,google_index+statistical_report,,,,0.6455696202531646,,0.2653061224489796
+original,4,tamper 2,google_index+links_pointing_to_page,,,,0.5895117540687161,,0.13877551020408163
+original,4,tamper 2,dnsrecord+age_of_domain,,,,0.5780590717299579,,0.11292517006802721
+original,4,tamper 2,dnsrecord+domain_registration_length,,,,0.5750452079566004,,0.10612244897959183
+original,4,tamper 2,dnsrecord+statistical_report,,,,0.5828812537673297,,0.12380952380952381
+original,4,tamper 2,dnsrecord+links_pointing_to_page,,,,0.5521398432790838,,0.05442176870748299
+original,4,tamper 2,age_of_domain+domain_registration_length,,,,0.6081977094635322,,0.18095238095238095
+original,4,tamper 2,age_of_domain+statistical_report,,,,0.6220614828209765,,0.21224489795918366
+original,4,tamper 2,age_of_domain+links_pointing_to_page,,,,0.564798071127185,,0.08299319727891157
+original,4,tamper 2,domain_registration_length+statistical_report,,,,0.6244725738396625,,0.21768707482993196
+original,4,tamper 2,domain_registration_length+links_pointing_to_page,,,,0.5991561181434599,,0.16054421768707483
+original,4,tamper 2,statistical_report+links_pointing_to_page,,,,0.6033755274261603,,0.17006802721088435
+original,4,tamper 3,web_traffic+page_rank+google_index,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+page_rank+dnsrecord,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+page_rank+age_of_domain,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+page_rank+domain_registration_length,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+page_rank+statistical_report,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+page_rank+links_pointing_to_page,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+google_index+dnsrecord,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+google_index+age_of_domain,,,,0.5304400241109102,,0.005442176870748299
+original,4,tamper 3,web_traffic+google_index+domain_registration_length,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+google_index+statistical_report,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+google_index+links_pointing_to_page,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+dnsrecord+age_of_domain,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+dnsrecord+domain_registration_length,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+dnsrecord+statistical_report,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+dnsrecord+links_pointing_to_page,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+age_of_domain+domain_registration_length,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+age_of_domain+statistical_report,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+age_of_domain+links_pointing_to_page,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+domain_registration_length+statistical_report,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+domain_registration_length+links_pointing_to_page,,,,0.5280289330922242,,0.0
+original,4,tamper 3,web_traffic+statistical_report+links_pointing_to_page,,,,0.5280289330922242,,0.0
+original,4,tamper 3,page_rank+google_index+dnsrecord,,,,0.5322483423749247,,0.009523809523809525
+original,4,tamper 3,page_rank+google_index+age_of_domain,,,,0.5280289330922242,,0.0
+original,4,tamper 3,page_rank+google_index+domain_registration_length,,,,0.5328511151295962,,0.010884353741496598
+original,4,tamper 3,page_rank+google_index+statistical_report,,,,0.5515370705244123,,0.053061224489795916
+original,4,tamper 3,page_rank+google_index+links_pointing_to_page,,,,0.5298372513562387,,0.004081632653061225
+original,4,tamper 3,page_rank+dnsrecord+age_of_domain,,,,0.5280289330922242,,0.0
+original,4,tamper 3,page_rank+dnsrecord+domain_registration_length,,,,0.5280289330922242,,0.0
+original,4,tamper 3,page_rank+dnsrecord+statistical_report,,,,0.5280289330922242,,0.0
+original,4,tamper 3,page_rank+dnsrecord+links_pointing_to_page,,,,0.5280289330922242,,0.0
+original,4,tamper 3,page_rank+age_of_domain+domain_registration_length,,,,0.5280289330922242,,0.0
+original,4,tamper 3,page_rank+age_of_domain+statistical_report,,,,0.5280289330922242,,0.0
+original,4,tamper 3,page_rank+age_of_domain+links_pointing_to_page,,,,0.5280289330922242,,0.0
+original,4,tamper 3,page_rank+domain_registration_length+statistical_report,,,,0.5280289330922242,,0.0
+original,4,tamper 3,page_rank+domain_registration_length+links_pointing_to_page,,,,0.5280289330922242,,0.0
+original,4,tamper 3,page_rank+statistical_report+links_pointing_to_page,,,,0.5280289330922242,,0.0
+original,4,tamper 3,google_index+dnsrecord+age_of_domain,,,,0.5587703435804702,,0.06938775510204082
+original,4,tamper 3,google_index+dnsrecord+domain_registration_length,,,,0.5376732971669681,,0.021768707482993196
+original,4,tamper 3,google_index+dnsrecord+statistical_report,,,,0.5539481615430982,,0.058503401360544216
+original,4,tamper 3,google_index+dnsrecord+links_pointing_to_page,,,,0.540084388185654,,0.027210884353741496
+original,4,tamper 3,google_index+age_of_domain+domain_registration_length,,,,0.5840867992766727,,0.12653061224489795
+original,4,tamper 3,google_index+age_of_domain+statistical_report,,,,0.5997588908981314,,0.1619047619047619
+original,4,tamper 3,google_index+age_of_domain+links_pointing_to_page,,,,0.541289933694997,,0.029931972789115645
+original,4,tamper 3,google_index+domain_registration_length+statistical_report,,,,0.594333936106088,,0.14965986394557823
+original,4,tamper 3,google_index+domain_registration_length+links_pointing_to_page,,,,0.5750452079566004,,0.10612244897959183
+original,4,tamper 3,google_index+statistical_report+links_pointing_to_page,,,,0.5750452079566004,,0.10612244897959183
+original,4,tamper 3,dnsrecord+age_of_domain+domain_registration_length,,,,0.5479204339963833,,0.044897959183673466
+original,4,tamper 3,dnsrecord+age_of_domain+statistical_report,,,,0.5515370705244123,,0.053061224489795916
+original,4,tamper 3,dnsrecord+age_of_domain+links_pointing_to_page,,,,0.5328511151295962,,0.010884353741496598
+original,4,tamper 3,dnsrecord+domain_registration_length+statistical_report,,,,0.5527426160337553,,0.055782312925170066
+original,4,tamper 3,dnsrecord+domain_registration_length+links_pointing_to_page,,,,0.5334538878842676,,0.012244897959183673
+original,4,tamper 3,dnsrecord+statistical_report+links_pointing_to_page,,,,0.5364677516576251,,0.01904761904761905
+original,4,tamper 3,age_of_domain+domain_registration_length+statistical_report,,,,0.5864978902953587,,0.13197278911564625
+original,4,tamper 3,age_of_domain+domain_registration_length+links_pointing_to_page,,,,0.5581675708257987,,0.06802721088435375
+original,4,tamper 3,age_of_domain+statistical_report+links_pointing_to_page,,,,0.5509342977697408,,0.05170068027210884
+original,4,tamper 3,domain_registration_length+statistical_report+links_pointing_to_page,,,,0.5913200723327305,,0.14285714285714285
+original,4,tamper 8,web_traffic+page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report+links_pointing_to_page,,,,0.5280289330922242,,0.0
+dedup,0,all 8,-,0.9225512528473804,0.04941176470588235,0.8962472406181016,0.6355353075170843,0.33995584988962474,0.33995584988962474
+dedup,0,drop,web_traffic,0.929384965831435,0.021176470588235293,0.8830022075055187,0.541002277904328,0.13024282560706402,0.13024282560706402
+dedup,0,drop,page_rank,0.9271070615034168,0.03529411764705882,0.891832229580574,0.623006833712984,0.30242825607064017,0.30242825607064017
+dedup,0,drop,google_index,0.9134396355353075,0.0611764705882353,0.8896247240618101,0.623006833712984,0.32671081677704195,0.32671081677704195
+dedup,0,drop,dnsrecord,0.9259681093394078,0.03058823529411765,0.8852097130242825,0.5888382687927107,0.23178807947019867,0.23178807947019867
+dedup,0,drop,age_of_domain,0.9328018223234624,0.02588235294117647,0.8940397350993378,0.6013667425968109,0.25165562913907286,0.25165562913907286
+dedup,0,drop,domain_registration_length,0.9214123006833713,0.03529411764705882,0.8807947019867549,0.5945330296127562,0.24724061810154527,0.24724061810154527
+dedup,0,drop,statistical_report,0.9316628701594533,0.03764705882352941,0.9028697571743929,0.6173120728929385,0.293598233995585,0.293598233995585
+dedup,0,drop,links_pointing_to_page,0.9407744874715261,0.021176470588235293,0.9050772626931567,0.5899772209567198,0.2251655629139073,0.2251655629139073
+dedup,0,only 2,web_traffic+links_pointing_to_page,0.9248291571753986,0.01411764705882353,0.8675496688741722,0.4772209567198178,0.0,0.0
+dedup,0,only other 6,page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report,0.928246013667426,0.021176470588235293,0.8807947019867549,0.5148063781321185,0.07947019867549669,0.07947019867549669
+dedup,0,curve cheapest first,0,0.9225512528473804,0.04941176470588235,,0.6355353075170843,,0.33995584988962474
+dedup,0,curve cheapest first,1,0.9259681093394078,0.03058823529411765,,0.5888382687927107,,0.23178807947019867
+dedup,0,curve cheapest first,2,0.929384965831435,0.05176470588235294,,0.5615034168564921,,0.1986754966887417
+dedup,0,curve cheapest first,3,0.929384965831435,0.02588235294117647,,0.5387243735763098,,0.13024282560706402
+dedup,0,curve cheapest first,4,0.9259681093394078,0.01411764705882353,,0.49430523917995445,,0.033112582781456956
+dedup,0,curve cheapest first,5,0.9259681093394078,0.03058823529411765,,0.5091116173120729,,0.0772626931567329
+dedup,0,curve cheapest first,6,0.9248291571753986,0.01411764705882353,,0.4772209567198178,,0.0
+dedup,0,curve cheapest first,7,0.9248291571753986,0.01411764705882353,,0.4772209567198178,,0.0
+dedup,0,curve cheapest first,8,0.9248291571753986,0.01411764705882353,,0.4772209567198178,,0.0
+dedup,0,curve worst case,0,0.9225512528473804,0.04941176470588235,,0.6355353075170843,,0.33995584988962474
+dedup,0,curve worst case,1,0.929384965831435,0.021176470588235293,,0.541002277904328,,0.13024282560706402
+dedup,0,curve worst case,2,0.928246013667426,0.021176470588235293,,0.5148063781321185,,0.07947019867549669
+dedup,0,curve worst case,3,0.929384965831435,0.02823529411764706,,0.5056947608200456,,0.0684326710816777
+dedup,0,curve worst case,4,0.9214123006833713,0.021176470588235293,,0.48519362186788156,,0.02207505518763797
+dedup,0,curve worst case,5,0.9214123006833713,0.021176470588235293,,0.4806378132118451,,0.013245033112582781
+dedup,0,curve worst case,6,0.9248291571753986,0.01411764705882353,,0.4772209567198178,,0.0
+dedup,0,curve worst case,7,0.9248291571753986,0.01411764705882353,,0.4772209567198178,,0.0
+dedup,0,curve worst case,8,0.9248291571753986,0.01411764705882353,,0.4772209567198178,,0.0
+dedup,0,tamper 1,web_traffic,,,,0.4874715261958998,,0.052980132450331126
+dedup,0,tamper 1,page_rank,,,,0.5022779043280182,,0.08167770419426049
+dedup,0,tamper 1,google_index,,,,0.5615034168564921,,0.19646799116997793
+dedup,0,tamper 1,dnsrecord,,,,0.5216400911161732,,0.11920529801324503
+dedup,0,tamper 1,age_of_domain,,,,0.5364464692482915,,0.1479028697571744
+dedup,0,tamper 1,domain_registration_length,,,,0.5535307517084282,,0.18101545253863136
+dedup,0,tamper 1,statistical_report,,,,0.6036446469248291,,0.2781456953642384
+dedup,0,tamper 1,links_pointing_to_page,,,,0.5398633257403189,,0.1545253863134658
+dedup,0,tamper 2,web_traffic+page_rank,,,,0.4601366742596811,,0.0
+dedup,0,tamper 2,web_traffic+google_index,,,,0.47494305239179957,,0.02869757174392936
+dedup,0,tamper 2,web_traffic+dnsrecord,,,,0.46583143507972663,,0.011037527593818985
+dedup,0,tamper 2,web_traffic+age_of_domain,,,,0.4601366742596811,,0.0
+dedup,0,tamper 2,web_traffic+domain_registration_length,,,,0.46924829157175396,,0.017660044150110375
+dedup,0,tamper 2,web_traffic+statistical_report,,,,0.4646924829157175,,0.008830022075055188
+dedup,0,tamper 2,web_traffic+links_pointing_to_page,,,,0.46810933940774485,,0.01545253863134658
+dedup,0,tamper 2,page_rank+google_index,,,,0.4874715261958998,,0.052980132450331126
+dedup,0,tamper 2,page_rank+dnsrecord,,,,0.46924829157175396,,0.017660044150110375
+dedup,0,tamper 2,page_rank+age_of_domain,,,,0.4760820045558087,,0.03090507726269316
+dedup,0,tamper 2,page_rank+domain_registration_length,,,,0.4772209567198178,,0.033112582781456956
+dedup,0,tamper 2,page_rank+statistical_report,,,,0.46924829157175396,,0.017660044150110375
+dedup,0,tamper 2,page_rank+links_pointing_to_page,,,,0.4635535307517084,,0.006622516556291391
+dedup,0,tamper 2,google_index+dnsrecord,,,,0.5,,0.0772626931567329
+dedup,0,tamper 2,google_index+age_of_domain,,,,0.5159453302961275,,0.10816777041942605
+dedup,0,tamper 2,google_index+domain_registration_length,,,,0.5125284738041003,,0.10154525386313466
+dedup,0,tamper 2,google_index+statistical_report,,,,0.5193621867881549,,0.11479028697571744
+dedup,0,tamper 2,google_index+links_pointing_to_page,,,,0.49316628701594534,,0.0640176600441501
+dedup,0,tamper 2,dnsrecord+age_of_domain,,,,0.4863325740318907,,0.05077262693156733
+dedup,0,tamper 2,dnsrecord+domain_registration_length,,,,0.47266514806378135,,0.024282560706401765
+dedup,0,tamper 2,dnsrecord+statistical_report,,,,0.49430523917995445,,0.06622516556291391
+dedup,0,tamper 2,dnsrecord+links_pointing_to_page,,,,0.4715261958997722,,0.02207505518763797
+dedup,0,tamper 2,age_of_domain+domain_registration_length,,,,0.5056947608200456,,0.08830022075055188
+dedup,0,tamper 2,age_of_domain+statistical_report,,,,0.5068337129840547,,0.09050772626931568
+dedup,0,tamper 2,age_of_domain+links_pointing_to_page,,,,0.48405466970387245,,0.046357615894039736
+dedup,0,tamper 2,domain_registration_length+statistical_report,,,,0.5079726651480638,,0.09271523178807947
+dedup,0,tamper 2,domain_registration_length+links_pointing_to_page,,,,0.48291571753986334,,0.04415011037527594
+dedup,0,tamper 2,statistical_report+links_pointing_to_page,,,,0.5182232346241458,,0.11258278145695365
+dedup,0,tamper 3,web_traffic+page_rank+google_index,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+page_rank+dnsrecord,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+page_rank+age_of_domain,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+page_rank+domain_registration_length,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+page_rank+statistical_report,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+page_rank+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+google_index+dnsrecord,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+google_index+age_of_domain,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+google_index+domain_registration_length,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+google_index+statistical_report,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+google_index+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+dnsrecord+age_of_domain,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+dnsrecord+domain_registration_length,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+dnsrecord+statistical_report,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+dnsrecord+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+age_of_domain+domain_registration_length,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+age_of_domain+statistical_report,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+age_of_domain+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+domain_registration_length+statistical_report,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+domain_registration_length+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,web_traffic+statistical_report+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,page_rank+google_index+dnsrecord,,,,0.46583143507972663,,0.011037527593818985
+dedup,0,tamper 3,page_rank+google_index+age_of_domain,,,,0.47380410022779046,,0.026490066225165563
+dedup,0,tamper 3,page_rank+google_index+domain_registration_length,,,,0.47380410022779046,,0.026490066225165563
+dedup,0,tamper 3,page_rank+google_index+statistical_report,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,page_rank+google_index+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,page_rank+dnsrecord+age_of_domain,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,page_rank+dnsrecord+domain_registration_length,,,,0.4635535307517084,,0.006622516556291391
+dedup,0,tamper 3,page_rank+dnsrecord+statistical_report,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,page_rank+dnsrecord+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,page_rank+age_of_domain+domain_registration_length,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,page_rank+age_of_domain+statistical_report,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,page_rank+age_of_domain+links_pointing_to_page,,,,0.4624145785876993,,0.004415011037527594
+dedup,0,tamper 3,page_rank+domain_registration_length+statistical_report,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,page_rank+domain_registration_length+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,page_rank+statistical_report+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,google_index+dnsrecord+age_of_domain,,,,0.47494305239179957,,0.02869757174392936
+dedup,0,tamper 3,google_index+dnsrecord+domain_registration_length,,,,0.46810933940774485,,0.01545253863134658
+dedup,0,tamper 3,google_index+dnsrecord+statistical_report,,,,0.4783599088838269,,0.03532008830022075
+dedup,0,tamper 3,google_index+dnsrecord+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,google_index+age_of_domain+domain_registration_length,,,,0.4863325740318907,,0.05077262693156733
+dedup,0,tamper 3,google_index+age_of_domain+statistical_report,,,,0.4806378132118451,,0.039735099337748346
+dedup,0,tamper 3,google_index+age_of_domain+links_pointing_to_page,,,,0.46583143507972663,,0.011037527593818985
+dedup,0,tamper 3,google_index+domain_registration_length+statistical_report,,,,0.4886104783599089,,0.05518763796909492
+dedup,0,tamper 3,google_index+domain_registration_length+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,google_index+statistical_report+links_pointing_to_page,,,,0.47494305239179957,,0.02869757174392936
+dedup,0,tamper 3,dnsrecord+age_of_domain+domain_registration_length,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,dnsrecord+age_of_domain+statistical_report,,,,0.46697038724373574,,0.013245033112582781
+dedup,0,tamper 3,dnsrecord+age_of_domain+links_pointing_to_page,,,,0.46810933940774485,,0.01545253863134658
+dedup,0,tamper 3,dnsrecord+domain_registration_length+statistical_report,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,dnsrecord+domain_registration_length+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,dnsrecord+statistical_report+links_pointing_to_page,,,,0.46583143507972663,,0.011037527593818985
+dedup,0,tamper 3,age_of_domain+domain_registration_length+statistical_report,,,,0.4874715261958998,,0.052980132450331126
+dedup,0,tamper 3,age_of_domain+domain_registration_length+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,0,tamper 3,age_of_domain+statistical_report+links_pointing_to_page,,,,0.479498861047836,,0.037527593818984545
+dedup,0,tamper 3,domain_registration_length+statistical_report+links_pointing_to_page,,,,0.48291571753986334,,0.04415011037527594
+dedup,0,tamper 8,web_traffic+page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report+links_pointing_to_page,,,,0.4601366742596811,,0.0
+dedup,1,all 8,-,0.9100227790432802,0.05176470588235294,0.8741721854304636,0.5979498861047836,0.2693156732891832,0.2693156732891832
+dedup,1,drop,web_traffic,0.9054669703872438,0.05647058823529412,0.869757174392936,0.5671981776765376,0.2141280353200883,0.2141280353200883
+dedup,1,drop,page_rank,0.9054669703872438,0.05647058823529412,0.869757174392936,0.5865603644646925,0.25165562913907286,0.25165562913907286
+dedup,1,drop,google_index,0.9111617312072893,0.047058823529411764,0.8719646799116998,0.6047835990888383,0.2781456953642384,0.2781456953642384
+dedup,1,drop,dnsrecord,0.907744874715262,0.04470588235294118,0.8631346578366446,0.5660592255125285,0.20088300220750552,0.20088300220750552
+dedup,1,drop,age_of_domain,0.9100227790432802,0.05411764705882353,0.8763796909492274,0.592255125284738,0.26048565121412803,0.26048565121412803
+dedup,1,drop,domain_registration_length,0.9066059225512528,0.058823529411764705,0.8741721854304636,0.591116173120729,0.26269315673289184,0.26269315673289184
+dedup,1,drop,statistical_report,0.9157175398633257,0.04470588235294118,0.8785871964679912,0.6104783599088838,0.2869757174392936,0.2869757174392936
+dedup,1,drop,links_pointing_to_page,0.9043280182232346,0.05647058823529412,0.8675496688741722,0.5808656036446469,0.24061810154525387,0.24061810154525387
+dedup,1,only 2,web_traffic+links_pointing_to_page,0.9145785876993167,0.01647058823529412,0.8498896247240618,0.4760820045558087,0.0,0.0
+dedup,1,only other 6,page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report,0.89749430523918,0.06823529411764706,0.8653421633554084,0.5250569476082004,0.1434878587196468,0.1434878587196468
+dedup,1,curve cheapest first,0,0.9100227790432802,0.05176470588235294,,0.5979498861047836,,0.2693156732891832
+dedup,1,curve cheapest first,1,0.907744874715262,0.04470588235294118,,0.5660592255125285,,0.20088300220750552
+dedup,1,curve cheapest first,2,0.9009111617312073,0.05647058823529412,,0.5671981776765376,,0.2141280353200883
+dedup,1,curve cheapest first,3,0.907744874715262,0.03764705882352941,,0.5284738041002278,,0.12141280353200883
+dedup,1,curve cheapest first,4,0.908883826879271,0.03294117647058824,,0.5079726651480638,,0.0772626931567329
+dedup,1,curve cheapest first,5,0.9031890660592256,0.04470588235294118,,0.4920273348519362,,0.05739514348785872
+dedup,1,curve cheapest first,6,0.9145785876993167,0.01647058823529412,,0.4760820045558087,,0.0
+dedup,1,curve cheapest first,7,0.9145785876993167,0.01647058823529412,,0.4760820045558087,,0.0
+dedup,1,curve cheapest first,8,0.9145785876993167,0.01647058823529412,,0.4760820045558087,,0.0
+dedup,1,curve worst case,0,0.9100227790432802,0.05176470588235294,,0.5979498861047836,,0.2693156732891832
+dedup,1,curve worst case,1,0.907744874715262,0.04470588235294118,,0.5660592255125285,,0.20088300220750552
+dedup,1,curve worst case,2,0.9020501138952164,0.06352941176470588,,0.541002277904328,,0.16997792494481237
+dedup,1,curve worst case,3,0.8883826879271071,0.08,,0.5113895216400911,,0.1280353200883002
+dedup,1,curve worst case,4,0.9145785876993167,0.01647058823529412,,0.4760820045558087,,0.0
+dedup,1,curve worst case,5,0.9145785876993167,0.01647058823529412,,0.4760820045558087,,0.0
+dedup,1,curve worst case,6,0.9145785876993167,0.01647058823529412,,0.4760820045558087,,0.0
+dedup,1,curve worst case,7,0.9145785876993167,0.01647058823529412,,0.4760820045558087,,0.0
+dedup,1,curve worst case,8,0.9145785876993167,0.01647058823529412,,0.4760820045558087,,0.0
+dedup,1,tamper 1,web_traffic,,,,0.46583143507972663,,0.013245033112582781
+dedup,1,tamper 1,page_rank,,,,0.5045558086560364,,0.08830022075055188
+dedup,1,tamper 1,google_index,,,,0.5353075170842825,,0.1479028697571744
+dedup,1,tamper 1,dnsrecord,,,,0.5364464692482915,,0.15011037527593818
+dedup,1,tamper 1,age_of_domain,,,,0.5193621867881549,,0.11699779249448124
+dedup,1,tamper 1,domain_registration_length,,,,0.5546697038724373,,0.18543046357615894
+dedup,1,tamper 1,statistical_report,,,,0.5592255125284739,,0.19426048565121412
+dedup,1,tamper 1,links_pointing_to_page,,,,0.489749430523918,,0.059602649006622516
+dedup,1,tamper 2,web_traffic+page_rank,,,,0.45899772209567197,,0.0
+dedup,1,tamper 2,web_traffic+google_index,,,,0.45899772209567197,,0.0
+dedup,1,tamper 2,web_traffic+dnsrecord,,,,0.45899772209567197,,0.0
+dedup,1,tamper 2,web_traffic+age_of_domain,,,,0.45899772209567197,,0.0
+dedup,1,tamper 2,web_traffic+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,1,tamper 2,web_traffic+statistical_report,,,,0.45899772209567197,,0.0
+dedup,1,tamper 2,web_traffic+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 2,page_rank+google_index,,,,0.48177676537585423,,0.04415011037527594
+dedup,1,tamper 2,page_rank+dnsrecord,,,,0.48177676537585423,,0.04415011037527594
+dedup,1,tamper 2,page_rank+age_of_domain,,,,0.45899772209567197,,0.0
+dedup,1,tamper 2,page_rank+domain_registration_length,,,,0.4886104783599089,,0.05739514348785872
+dedup,1,tamper 2,page_rank+statistical_report,,,,0.47380410022779046,,0.02869757174392936
+dedup,1,tamper 2,page_rank+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 2,google_index+dnsrecord,,,,0.48177676537585423,,0.04415011037527594
+dedup,1,tamper 2,google_index+age_of_domain,,,,0.49430523917995445,,0.0684326710816777
+dedup,1,tamper 2,google_index+domain_registration_length,,,,0.5034168564920274,,0.08609271523178808
+dedup,1,tamper 2,google_index+statistical_report,,,,0.5011389521640092,,0.08167770419426049
+dedup,1,tamper 2,google_index+links_pointing_to_page,,,,0.47266514806378135,,0.026490066225165563
+dedup,1,tamper 2,dnsrecord+age_of_domain,,,,0.4874715261958998,,0.05518763796909492
+dedup,1,tamper 2,dnsrecord+domain_registration_length,,,,0.49544419134396356,,0.0706401766004415
+dedup,1,tamper 2,dnsrecord+statistical_report,,,,0.4874715261958998,,0.05518763796909492
+dedup,1,tamper 2,dnsrecord+links_pointing_to_page,,,,0.46810933940774485,,0.017660044150110375
+dedup,1,tamper 2,age_of_domain+domain_registration_length,,,,0.48291571753986334,,0.046357615894039736
+dedup,1,tamper 2,age_of_domain+statistical_report,,,,0.49430523917995445,,0.0684326710816777
+dedup,1,tamper 2,age_of_domain+links_pointing_to_page,,,,0.4715261958997722,,0.024282560706401765
+dedup,1,tamper 2,domain_registration_length+statistical_report,,,,0.5227790432801822,,0.12362030905077263
+dedup,1,tamper 2,domain_registration_length+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 2,statistical_report+links_pointing_to_page,,,,0.47038724373576307,,0.02207505518763797
+dedup,1,tamper 3,web_traffic+page_rank+google_index,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+page_rank+dnsrecord,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+page_rank+age_of_domain,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+page_rank+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+page_rank+statistical_report,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+page_rank+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+google_index+dnsrecord,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+google_index+age_of_domain,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+google_index+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+google_index+statistical_report,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+google_index+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+dnsrecord+age_of_domain,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+dnsrecord+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+dnsrecord+statistical_report,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+dnsrecord+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+age_of_domain+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+age_of_domain+statistical_report,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+age_of_domain+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+domain_registration_length+statistical_report,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+domain_registration_length+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,web_traffic+statistical_report+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,page_rank+google_index+dnsrecord,,,,0.4646924829157175,,0.011037527593818985
+dedup,1,tamper 3,page_rank+google_index+age_of_domain,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,page_rank+google_index+domain_registration_length,,,,0.4612756264236902,,0.004415011037527594
+dedup,1,tamper 3,page_rank+google_index+statistical_report,,,,0.47038724373576307,,0.02207505518763797
+dedup,1,tamper 3,page_rank+google_index+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,page_rank+dnsrecord+age_of_domain,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,page_rank+dnsrecord+domain_registration_length,,,,0.46810933940774485,,0.017660044150110375
+dedup,1,tamper 3,page_rank+dnsrecord+statistical_report,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,page_rank+dnsrecord+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,page_rank+age_of_domain+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,page_rank+age_of_domain+statistical_report,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,page_rank+age_of_domain+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,page_rank+domain_registration_length+statistical_report,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,page_rank+domain_registration_length+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,page_rank+statistical_report+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,google_index+dnsrecord+age_of_domain,,,,0.47380410022779046,,0.02869757174392936
+dedup,1,tamper 3,google_index+dnsrecord+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,google_index+dnsrecord+statistical_report,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,google_index+dnsrecord+links_pointing_to_page,,,,0.46810933940774485,,0.017660044150110375
+dedup,1,tamper 3,google_index+age_of_domain+domain_registration_length,,,,0.4646924829157175,,0.011037527593818985
+dedup,1,tamper 3,google_index+age_of_domain+statistical_report,,,,0.47494305239179957,,0.03090507726269316
+dedup,1,tamper 3,google_index+age_of_domain+links_pointing_to_page,,,,0.4635535307517084,,0.008830022075055188
+dedup,1,tamper 3,google_index+domain_registration_length+statistical_report,,,,0.4886104783599089,,0.05739514348785872
+dedup,1,tamper 3,google_index+domain_registration_length+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,google_index+statistical_report+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,dnsrecord+age_of_domain+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,dnsrecord+age_of_domain+statistical_report,,,,0.46810933940774485,,0.017660044150110375
+dedup,1,tamper 3,dnsrecord+age_of_domain+links_pointing_to_page,,,,0.4612756264236902,,0.004415011037527594
+dedup,1,tamper 3,dnsrecord+domain_registration_length+statistical_report,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,dnsrecord+domain_registration_length+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,dnsrecord+statistical_report+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,age_of_domain+domain_registration_length+statistical_report,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,age_of_domain+domain_registration_length+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 3,age_of_domain+statistical_report+links_pointing_to_page,,,,0.4624145785876993,,0.006622516556291391
+dedup,1,tamper 3,domain_registration_length+statistical_report+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,1,tamper 8,web_traffic+page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,2,all 8,-,0.9145785876993167,0.06823529411764706,0.8984547461368654,0.5933940774487472,0.27593818984547464,0.27593818984547464
+dedup,2,drop,web_traffic,0.9145785876993167,0.08470588235294117,0.9139072847682119,0.5649202733485194,0.23620309050772628,0.23620309050772628
+dedup,2,drop,page_rank,0.9134396355353075,0.07058823529411765,0.8984547461368654,0.5785876993166287,0.24944812362030905,0.24944812362030905
+dedup,2,drop,google_index,0.9111617312072893,0.07294117647058823,0.8962472406181016,0.5876993166287016,0.2693156732891832,0.2693156732891832
+dedup,2,drop,dnsrecord,0.9111617312072893,0.07058823529411765,0.8940397350993378,0.5740318906605922,0.24061810154525387,0.24061810154525387
+dedup,2,drop,age_of_domain,0.9236902050113895,0.05411764705882353,0.9028697571743929,0.5763097949886105,0.22958057395143489,0.22958057395143489
+dedup,2,drop,domain_registration_length,0.9145785876993167,0.07058823529411765,0.9006622516556292,0.5694760820045558,0.23178807947019867,0.23178807947019867
+dedup,2,drop,statistical_report,0.9157175398633257,0.06588235294117648,0.8984547461368654,0.5740318906605922,0.23620309050772628,0.23620309050772628
+dedup,2,drop,links_pointing_to_page,0.908883826879271,0.08705882352941176,0.9050772626931567,0.5956719817767654,0.2980132450331126,0.2980132450331126
+dedup,2,only 2,web_traffic+links_pointing_to_page,0.9328018223234624,0.018823529411764704,0.8874172185430463,0.47494305239179957,0.0,0.0
+dedup,2,only other 6,page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report,0.9202733485193622,0.058823529411764705,0.9006622516556292,0.5387243735763098,0.16114790286975716,0.16114790286975716
+dedup,2,curve cheapest first,0,0.9145785876993167,0.06823529411764706,,0.5933940774487472,,0.27593818984547464
+dedup,2,curve cheapest first,1,0.9111617312072893,0.07058823529411765,,0.5740318906605922,,0.24061810154525387
+dedup,2,curve cheapest first,2,0.908883826879271,0.07764705882352942,,0.5694760820045558,,0.23841059602649006
+dedup,2,curve cheapest first,3,0.9145785876993167,0.06823529411764706,,0.5558086560364465,,0.20309050772626933
+dedup,2,curve cheapest first,4,0.9236902050113895,0.05411764705882353,,0.5364464692482915,,0.152317880794702
+dedup,2,curve cheapest first,5,0.9271070615034168,0.03294117647058824,,0.5022779043280182,,0.06622516556291391
+dedup,2,curve cheapest first,6,0.9328018223234624,0.018823529411764704,,0.47494305239179957,,0.0
+dedup,2,curve cheapest first,7,0.9328018223234624,0.018823529411764704,,0.47494305239179957,,0.0
+dedup,2,curve cheapest first,8,0.9328018223234624,0.018823529411764704,,0.47494305239179957,,0.0
+dedup,2,curve worst case,0,0.9145785876993167,0.06823529411764706,,0.5933940774487472,,0.27593818984547464
+dedup,2,curve worst case,1,0.9145785876993167,0.08470588235294117,,0.5649202733485194,,0.23620309050772628
+dedup,2,curve worst case,2,0.908883826879271,0.07294117647058823,,0.5375854214123007,,0.17218543046357615
+dedup,2,curve worst case,3,0.9054669703872438,0.09176470588235294,,0.5022779043280182,,0.12141280353200883
+dedup,2,curve worst case,4,0.9191343963553531,0.047058823529411764,,0.4863325740318907,,0.04856512141280353
+dedup,2,curve worst case,5,0.9328018223234624,0.018823529411764704,,0.47494305239179957,,0.0
+dedup,2,curve worst case,6,0.9328018223234624,0.018823529411764704,,0.47494305239179957,,0.0
+dedup,2,curve worst case,7,0.9328018223234624,0.018823529411764704,,0.47494305239179957,,0.0
+dedup,2,curve worst case,8,0.9328018223234624,0.018823529411764704,,0.47494305239179957,,0.0
+dedup,2,tamper 1,web_traffic,,,,0.46583143507972663,,0.02869757174392936
+dedup,2,tamper 1,page_rank,,,,0.48291571753986334,,0.06181015452538632
+dedup,2,tamper 1,google_index,,,,0.530751708428246,,0.1545253863134658
+dedup,2,tamper 1,dnsrecord,,,,0.5113895216400911,,0.11699779249448124
+dedup,2,tamper 1,age_of_domain,,,,0.5136674259681093,,0.12141280353200883
+dedup,2,tamper 1,domain_registration_length,,,,0.5353075170842825,,0.16335540838852097
+dedup,2,tamper 1,statistical_report,,,,0.5615034168564921,,0.2141280353200883
+dedup,2,tamper 1,links_pointing_to_page,,,,0.48177676537585423,,0.059602649006622516
+dedup,2,tamper 2,web_traffic+page_rank,,,,0.4510250569476082,,0.0
+dedup,2,tamper 2,web_traffic+google_index,,,,0.46583143507972663,,0.02869757174392936
+dedup,2,tamper 2,web_traffic+dnsrecord,,,,0.4510250569476082,,0.0
+dedup,2,tamper 2,web_traffic+age_of_domain,,,,0.4510250569476082,,0.0
+dedup,2,tamper 2,web_traffic+domain_registration_length,,,,0.4510250569476082,,0.0
+dedup,2,tamper 2,web_traffic+statistical_report,,,,0.4510250569476082,,0.0
+dedup,2,tamper 2,web_traffic+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 2,page_rank+google_index,,,,0.4635535307517084,,0.024282560706401765
+dedup,2,tamper 2,page_rank+dnsrecord,,,,0.46697038724373574,,0.03090507726269316
+dedup,2,tamper 2,page_rank+age_of_domain,,,,0.4510250569476082,,0.0
+dedup,2,tamper 2,page_rank+domain_registration_length,,,,0.4612756264236902,,0.019867549668874173
+dedup,2,tamper 2,page_rank+statistical_report,,,,0.4612756264236902,,0.019867549668874173
+dedup,2,tamper 2,page_rank+links_pointing_to_page,,,,0.45671981776765375,,0.011037527593818985
+dedup,2,tamper 2,google_index+dnsrecord,,,,0.48291571753986334,,0.06181015452538632
+dedup,2,tamper 2,google_index+age_of_domain,,,,0.4863325740318907,,0.0684326710816777
+dedup,2,tamper 2,google_index+domain_registration_length,,,,0.489749430523918,,0.07505518763796909
+dedup,2,tamper 2,google_index+statistical_report,,,,0.5148063781321185,,0.12362030905077263
+dedup,2,tamper 2,google_index+links_pointing_to_page,,,,0.4624145785876993,,0.02207505518763797
+dedup,2,tamper 2,dnsrecord+age_of_domain,,,,0.46583143507972663,,0.02869757174392936
+dedup,2,tamper 2,dnsrecord+domain_registration_length,,,,0.45671981776765375,,0.011037527593818985
+dedup,2,tamper 2,dnsrecord+statistical_report,,,,0.4908883826879271,,0.0772626931567329
+dedup,2,tamper 2,dnsrecord+links_pointing_to_page,,,,0.45558086560364464,,0.008830022075055188
+dedup,2,tamper 2,age_of_domain+domain_registration_length,,,,0.489749430523918,,0.07505518763796909
+dedup,2,tamper 2,age_of_domain+statistical_report,,,,0.4908883826879271,,0.0772626931567329
+dedup,2,tamper 2,age_of_domain+links_pointing_to_page,,,,0.46810933940774485,,0.033112582781456956
+dedup,2,tamper 2,domain_registration_length+statistical_report,,,,0.5136674259681093,,0.12141280353200883
+dedup,2,tamper 2,domain_registration_length+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 2,statistical_report+links_pointing_to_page,,,,0.4635535307517084,,0.024282560706401765
+dedup,2,tamper 3,web_traffic+page_rank+google_index,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+page_rank+dnsrecord,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+page_rank+age_of_domain,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+page_rank+domain_registration_length,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+page_rank+statistical_report,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+page_rank+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+google_index+dnsrecord,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+google_index+age_of_domain,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+google_index+domain_registration_length,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+google_index+statistical_report,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+google_index+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+dnsrecord+age_of_domain,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+dnsrecord+domain_registration_length,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+dnsrecord+statistical_report,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+dnsrecord+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+age_of_domain+domain_registration_length,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+age_of_domain+statistical_report,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+age_of_domain+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+domain_registration_length+statistical_report,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+domain_registration_length+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,web_traffic+statistical_report+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,page_rank+google_index+dnsrecord,,,,0.4533029612756264,,0.004415011037527594
+dedup,2,tamper 3,page_rank+google_index+age_of_domain,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,page_rank+google_index+domain_registration_length,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,page_rank+google_index+statistical_report,,,,0.4612756264236902,,0.019867549668874173
+dedup,2,tamper 3,page_rank+google_index+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,page_rank+dnsrecord+age_of_domain,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,page_rank+dnsrecord+domain_registration_length,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,page_rank+dnsrecord+statistical_report,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,page_rank+dnsrecord+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,page_rank+age_of_domain+domain_registration_length,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,page_rank+age_of_domain+statistical_report,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,page_rank+age_of_domain+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,page_rank+domain_registration_length+statistical_report,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,page_rank+domain_registration_length+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,page_rank+statistical_report+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,google_index+dnsrecord+age_of_domain,,,,0.45899772209567197,,0.01545253863134658
+dedup,2,tamper 3,google_index+dnsrecord+domain_registration_length,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,google_index+dnsrecord+statistical_report,,,,0.4783599088838269,,0.052980132450331126
+dedup,2,tamper 3,google_index+dnsrecord+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,google_index+age_of_domain+domain_registration_length,,,,0.4635535307517084,,0.024282560706401765
+dedup,2,tamper 3,google_index+age_of_domain+statistical_report,,,,0.4715261958997722,,0.039735099337748346
+dedup,2,tamper 3,google_index+age_of_domain+links_pointing_to_page,,,,0.45671981776765375,,0.011037527593818985
+dedup,2,tamper 3,google_index+domain_registration_length+statistical_report,,,,0.48405466970387245,,0.0640176600441501
+dedup,2,tamper 3,google_index+domain_registration_length+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,google_index+statistical_report+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,dnsrecord+age_of_domain+domain_registration_length,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,dnsrecord+age_of_domain+statistical_report,,,,0.45899772209567197,,0.01545253863134658
+dedup,2,tamper 3,dnsrecord+age_of_domain+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,dnsrecord+domain_registration_length+statistical_report,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,dnsrecord+domain_registration_length+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,dnsrecord+statistical_report+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,age_of_domain+domain_registration_length+statistical_report,,,,0.46583143507972663,,0.02869757174392936
+dedup,2,tamper 3,age_of_domain+domain_registration_length+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 3,age_of_domain+statistical_report+links_pointing_to_page,,,,0.45558086560364464,,0.008830022075055188
+dedup,2,tamper 3,domain_registration_length+statistical_report+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,2,tamper 8,web_traffic+page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report+links_pointing_to_page,,,,0.4510250569476082,,0.0
+dedup,3,all 8,-,0.9225512528473804,0.0611764705882353,0.9072847682119205,0.6070615034168565,0.2958057395143488,0.2958057395143488
+dedup,3,drop,web_traffic,0.9214123006833713,0.06588235294117648,0.9094922737306843,0.5261958997722096,0.1434878587196468,0.1434878587196468
+dedup,3,drop,page_rank,0.9202733485193622,0.06588235294117648,0.9072847682119205,0.6036446469248291,0.293598233995585,0.293598233995585
+dedup,3,drop,google_index,0.928246013667426,0.04941176470588235,0.9072847682119205,0.5831435079726651,0.23841059602649006,0.23841059602649006
+dedup,3,drop,dnsrecord,0.928246013667426,0.05411764705882353,0.9116997792494481,0.5546697038724373,0.18763796909492272,0.18763796909492272
+dedup,3,drop,age_of_domain,0.9236902050113895,0.058823529411764705,0.9072847682119205,0.6070615034168565,0.293598233995585,0.293598233995585
+dedup,3,drop,domain_registration_length,0.9271070615034168,0.06352941176470588,0.9183222958057395,0.6013667425968109,0.2869757174392936,0.2869757174392936
+dedup,3,drop,statistical_report,0.9168564920273349,0.07764705882352942,0.9116997792494481,0.623006833712984,0.34216335540838855,0.34216335540838855
+dedup,3,drop,links_pointing_to_page,0.9259681093394078,0.05647058823529412,0.9094922737306843,0.5683371298405467,0.2163355408388521,0.2163355408388521
+dedup,3,only 2,web_traffic+links_pointing_to_page,0.9407744874715261,0.021176470588235293,0.9050772626931567,0.47380410022779046,0.0,0.0
+dedup,3,only other 6,page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report,0.9248291571753986,0.058823529411764705,0.9094922737306843,0.5079726651480638,0.10154525386313466,0.10154525386313466
+dedup,3,curve cheapest first,0,0.9225512528473804,0.0611764705882353,,0.6070615034168565,,0.2958057395143488
+dedup,3,curve cheapest first,1,0.928246013667426,0.05411764705882353,,0.5546697038724373,,0.18763796909492272
+dedup,3,curve cheapest first,2,0.9328018223234624,0.04470588235294118,,0.5341685649202733,,0.1390728476821192
+dedup,3,curve cheapest first,3,0.9305239179954442,0.05176470588235294,,0.5239179954441914,,0.12582781456953643
+dedup,3,curve cheapest first,4,0.928246013667426,0.058823529411764705,,0.4977220956719818,,0.08167770419426049
+dedup,3,curve cheapest first,5,0.9305239179954442,0.042352941176470586,,0.4908883826879271,,0.052980132450331126
+dedup,3,curve cheapest first,6,0.9407744874715261,0.021176470588235293,,0.47380410022779046,,0.0
+dedup,3,curve cheapest first,7,0.9407744874715261,0.021176470588235293,,0.47380410022779046,,0.0
+dedup,3,curve cheapest first,8,0.9407744874715261,0.021176470588235293,,0.47380410022779046,,0.0
+dedup,3,curve worst case,0,0.9225512528473804,0.0611764705882353,,0.6070615034168565,,0.2958057395143488
+dedup,3,curve worst case,1,0.9214123006833713,0.06588235294117648,,0.5261958997722096,,0.1434878587196468
+dedup,3,curve worst case,2,0.9214123006833713,0.06823529411764706,,0.4988610478359909,,0.09271523178807947
+dedup,3,curve worst case,3,0.9225512528473804,0.0611764705882353,,0.48291571753986334,,0.05518763796909492
+dedup,3,curve worst case,4,0.9407744874715261,0.021176470588235293,,0.47380410022779046,,0.0
+dedup,3,curve worst case,5,0.9407744874715261,0.021176470588235293,,0.47380410022779046,,0.0
+dedup,3,curve worst case,6,0.9407744874715261,0.021176470588235293,,0.47380410022779046,,0.0
+dedup,3,curve worst case,7,0.9407744874715261,0.021176470588235293,,0.47380410022779046,,0.0
+dedup,3,curve worst case,8,0.9407744874715261,0.021176470588235293,,0.47380410022779046,,0.0
+dedup,3,tamper 1,web_traffic,,,,0.479498861047836,,0.04856512141280353
+dedup,3,tamper 1,page_rank,,,,0.4920273348519362,,0.0728476821192053
+dedup,3,tamper 1,google_index,,,,0.5649202733485194,,0.2141280353200883
+dedup,3,tamper 1,dnsrecord,,,,0.5125284738041003,,0.11258278145695365
+dedup,3,tamper 1,age_of_domain,,,,0.520501138952164,,0.1280353200883002
+dedup,3,tamper 1,domain_registration_length,,,,0.5296127562642369,,0.1456953642384106
+dedup,3,tamper 1,statistical_report,,,,0.5785876993166287,,0.24061810154525387
+dedup,3,tamper 1,links_pointing_to_page,,,,0.5227790432801822,,0.13245033112582782
+dedup,3,tamper 2,web_traffic+page_rank,,,,0.4544419134396355,,0.0
+dedup,3,tamper 2,web_traffic+google_index,,,,0.47380410022779046,,0.037527593818984545
+dedup,3,tamper 2,web_traffic+dnsrecord,,,,0.4544419134396355,,0.0
+dedup,3,tamper 2,web_traffic+age_of_domain,,,,0.4544419134396355,,0.0
+dedup,3,tamper 2,web_traffic+domain_registration_length,,,,0.46583143507972663,,0.02207505518763797
+dedup,3,tamper 2,web_traffic+statistical_report,,,,0.4544419134396355,,0.0
+dedup,3,tamper 2,web_traffic+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 2,page_rank+google_index,,,,0.4806378132118451,,0.05077262693156733
+dedup,3,tamper 2,page_rank+dnsrecord,,,,0.4646924829157175,,0.019867549668874173
+dedup,3,tamper 2,page_rank+age_of_domain,,,,0.46697038724373574,,0.024282560706401765
+dedup,3,tamper 2,page_rank+domain_registration_length,,,,0.4646924829157175,,0.019867549668874173
+dedup,3,tamper 2,page_rank+statistical_report,,,,0.46810933940774485,,0.026490066225165563
+dedup,3,tamper 2,page_rank+links_pointing_to_page,,,,0.45899772209567197,,0.008830022075055188
+dedup,3,tamper 2,google_index+dnsrecord,,,,0.4874715261958998,,0.0640176600441501
+dedup,3,tamper 2,google_index+age_of_domain,,,,0.49430523917995445,,0.0772626931567329
+dedup,3,tamper 2,google_index+domain_registration_length,,,,0.49430523917995445,,0.0772626931567329
+dedup,3,tamper 2,google_index+statistical_report,,,,0.5501138952164009,,0.18543046357615894
+dedup,3,tamper 2,google_index+links_pointing_to_page,,,,0.4908883826879271,,0.0706401766004415
+dedup,3,tamper 2,dnsrecord+age_of_domain,,,,0.4760820045558087,,0.04194260485651214
+dedup,3,tamper 2,dnsrecord+domain_registration_length,,,,0.4601366742596811,,0.011037527593818985
+dedup,3,tamper 2,dnsrecord+statistical_report,,,,0.4863325740318907,,0.06181015452538632
+dedup,3,tamper 2,dnsrecord+links_pointing_to_page,,,,0.46810933940774485,,0.026490066225165563
+dedup,3,tamper 2,age_of_domain+domain_registration_length,,,,0.47494305239179957,,0.039735099337748346
+dedup,3,tamper 2,age_of_domain+statistical_report,,,,0.49316628701594534,,0.07505518763796909
+dedup,3,tamper 2,age_of_domain+links_pointing_to_page,,,,0.4874715261958998,,0.0640176600441501
+dedup,3,tamper 2,domain_registration_length+statistical_report,,,,0.5,,0.08830022075055188
+dedup,3,tamper 2,domain_registration_length+links_pointing_to_page,,,,0.47494305239179957,,0.039735099337748346
+dedup,3,tamper 2,statistical_report+links_pointing_to_page,,,,0.5011389521640092,,0.09050772626931568
+dedup,3,tamper 3,web_traffic+page_rank+google_index,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+page_rank+dnsrecord,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+page_rank+age_of_domain,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+page_rank+domain_registration_length,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+page_rank+statistical_report,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+page_rank+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+google_index+dnsrecord,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+google_index+age_of_domain,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+google_index+domain_registration_length,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+google_index+statistical_report,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+google_index+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+dnsrecord+age_of_domain,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+dnsrecord+domain_registration_length,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+dnsrecord+statistical_report,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+dnsrecord+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+age_of_domain+domain_registration_length,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+age_of_domain+statistical_report,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+age_of_domain+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+domain_registration_length+statistical_report,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+domain_registration_length+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,web_traffic+statistical_report+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,page_rank+google_index+dnsrecord,,,,0.4646924829157175,,0.019867549668874173
+dedup,3,tamper 3,page_rank+google_index+age_of_domain,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,page_rank+google_index+domain_registration_length,,,,0.4601366742596811,,0.011037527593818985
+dedup,3,tamper 3,page_rank+google_index+statistical_report,,,,0.46583143507972663,,0.02207505518763797
+dedup,3,tamper 3,page_rank+google_index+links_pointing_to_page,,,,0.45899772209567197,,0.008830022075055188
+dedup,3,tamper 3,page_rank+dnsrecord+age_of_domain,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,page_rank+dnsrecord+domain_registration_length,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,page_rank+dnsrecord+statistical_report,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,page_rank+dnsrecord+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,page_rank+age_of_domain+domain_registration_length,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,page_rank+age_of_domain+statistical_report,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,page_rank+age_of_domain+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,page_rank+domain_registration_length+statistical_report,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,page_rank+domain_registration_length+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,page_rank+statistical_report+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,google_index+dnsrecord+age_of_domain,,,,0.46810933940774485,,0.026490066225165563
+dedup,3,tamper 3,google_index+dnsrecord+domain_registration_length,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,google_index+dnsrecord+statistical_report,,,,0.4760820045558087,,0.04194260485651214
+dedup,3,tamper 3,google_index+dnsrecord+links_pointing_to_page,,,,0.46810933940774485,,0.026490066225165563
+dedup,3,tamper 3,google_index+age_of_domain+domain_registration_length,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,google_index+age_of_domain+statistical_report,,,,0.479498861047836,,0.04856512141280353
+dedup,3,tamper 3,google_index+age_of_domain+links_pointing_to_page,,,,0.47494305239179957,,0.039735099337748346
+dedup,3,tamper 3,google_index+domain_registration_length+statistical_report,,,,0.4908883826879271,,0.0706401766004415
+dedup,3,tamper 3,google_index+domain_registration_length+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,google_index+statistical_report+links_pointing_to_page,,,,0.46924829157175396,,0.02869757174392936
+dedup,3,tamper 3,dnsrecord+age_of_domain+domain_registration_length,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,dnsrecord+age_of_domain+statistical_report,,,,0.4612756264236902,,0.013245033112582781
+dedup,3,tamper 3,dnsrecord+age_of_domain+links_pointing_to_page,,,,0.46810933940774485,,0.026490066225165563
+dedup,3,tamper 3,dnsrecord+domain_registration_length+statistical_report,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,dnsrecord+domain_registration_length+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,dnsrecord+statistical_report+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,age_of_domain+domain_registration_length+statistical_report,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,age_of_domain+domain_registration_length+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,3,tamper 3,age_of_domain+statistical_report+links_pointing_to_page,,,,0.46810933940774485,,0.026490066225165563
+dedup,3,tamper 3,domain_registration_length+statistical_report+links_pointing_to_page,,,,0.4715261958997722,,0.033112582781456956
+dedup,3,tamper 8,web_traffic+page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report+links_pointing_to_page,,,,0.4544419134396355,,0.0
+dedup,4,all 8,-,0.9009111617312073,0.05176470588235294,0.8565121412803532,0.5990888382687927,0.271523178807947,0.271523178807947
+dedup,4,drop,web_traffic,0.8929384965831435,0.06823529411764706,0.8565121412803532,0.5626423690205011,0.2163355408388521,0.2163355408388521
+dedup,4,drop,page_rank,0.8940774487471527,0.06588235294117648,0.8565121412803532,0.6093394077448747,0.304635761589404,0.304635761589404
+dedup,4,drop,google_index,0.9020501138952164,0.047058823529411764,0.8543046357615894,0.5865603644646925,0.24282560706401765,0.24282560706401765
+dedup,4,drop,dnsrecord,0.8815489749430524,0.08705882352941176,0.8520971302428256,0.591116173120729,0.2891832229580574,0.2891832229580574
+dedup,4,drop,age_of_domain,0.89749430523918,0.0611764705882353,0.8587196467991169,0.5945330296127562,0.271523178807947,0.271523178807947
+dedup,4,drop,domain_registration_length,0.89749430523918,0.058823529411764705,0.8565121412803532,0.5820045558086561,0.24503311258278146,0.24503311258278146
+dedup,4,drop,statistical_report,0.9009111617312073,0.04941176470588235,0.8543046357615894,0.5979498861047836,0.2671081677704194,0.2671081677704194
+dedup,4,drop,links_pointing_to_page,0.89749430523918,0.05647058823529412,0.8543046357615894,0.5990888382687927,0.27593818984547464,0.27593818984547464
+dedup,4,only 2,web_traffic+links_pointing_to_page,0.9031890660592256,0.009411764705882352,0.8211920529801324,0.479498861047836,0.0,0.0
+dedup,4,only other 6,page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report,0.8997722095671982,0.03764705882352941,0.8410596026490066,0.5546697038724373,0.17218543046357615,0.17218543046357615
+dedup,4,curve cheapest first,0,0.9009111617312073,0.05176470588235294,,0.5990888382687927,,0.271523178807947
+dedup,4,curve cheapest first,1,0.8815489749430524,0.08705882352941176,,0.591116173120729,,0.2891832229580574
+dedup,4,curve cheapest first,2,0.8986332574031891,0.042352941176470586,,0.5432801822323462,,0.1545253863134658
+dedup,4,curve cheapest first,3,0.8883826879271071,0.06352941176470588,,0.530751708428246,,0.15011037527593818
+dedup,4,curve cheapest first,4,0.8906605922551253,0.06823529411764706,,0.5535307517084282,,0.1986754966887417
+dedup,4,curve cheapest first,5,0.9054669703872438,0.023529411764705882,,0.5022779043280182,,0.05739514348785872
+dedup,4,curve cheapest first,6,0.9031890660592256,0.009411764705882352,,0.479498861047836,,0.0
+dedup,4,curve cheapest first,7,0.9031890660592256,0.009411764705882352,,0.479498861047836,,0.0
+dedup,4,curve cheapest first,8,0.9031890660592256,0.009411764705882352,,0.479498861047836,,0.0
+dedup,4,curve worst case,0,0.9009111617312073,0.05176470588235294,,0.5990888382687927,,0.271523178807947
+dedup,4,curve worst case,1,0.8929384965831435,0.06823529411764706,,0.5626423690205011,,0.2163355408388521
+dedup,4,curve worst case,2,0.8940774487471527,0.04,,0.5341685649202733,,0.1346578366445916
+dedup,4,curve worst case,3,0.907744874715262,0.02588235294117647,,0.5148063781321185,,0.08388520971302428
+dedup,4,curve worst case,4,0.9031890660592256,0.009411764705882352,,0.479498861047836,,0.0
+dedup,4,curve worst case,5,0.9031890660592256,0.009411764705882352,,0.479498861047836,,0.0
+dedup,4,curve worst case,6,0.9031890660592256,0.009411764705882352,,0.479498861047836,,0.0
+dedup,4,curve worst case,7,0.9031890660592256,0.009411764705882352,,0.479498861047836,,0.0
+dedup,4,curve worst case,8,0.9031890660592256,0.009411764705882352,,0.479498861047836,,0.0
+dedup,4,tamper 1,web_traffic,,,,0.4635535307517084,,0.008830022075055188
+dedup,4,tamper 1,page_rank,,,,0.46810933940774485,,0.017660044150110375
+dedup,4,tamper 1,google_index,,,,0.541002277904328,,0.15894039735099338
+dedup,4,tamper 1,dnsrecord,,,,0.5,,0.07947019867549669
+dedup,4,tamper 1,age_of_domain,,,,0.5353075170842825,,0.1479028697571744
+dedup,4,tamper 1,domain_registration_length,,,,0.5432801822323462,,0.16335540838852097
+dedup,4,tamper 1,statistical_report,,,,0.5854214123006833,,0.24503311258278146
+dedup,4,tamper 1,links_pointing_to_page,,,,0.49544419134396356,,0.0706401766004415
+dedup,4,tamper 2,web_traffic+page_rank,,,,0.45899772209567197,,0.0
+dedup,4,tamper 2,web_traffic+google_index,,,,0.45899772209567197,,0.0
+dedup,4,tamper 2,web_traffic+dnsrecord,,,,0.45899772209567197,,0.0
+dedup,4,tamper 2,web_traffic+age_of_domain,,,,0.45899772209567197,,0.0
+dedup,4,tamper 2,web_traffic+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,4,tamper 2,web_traffic+statistical_report,,,,0.45899772209567197,,0.0
+dedup,4,tamper 2,web_traffic+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 2,page_rank+google_index,,,,0.4601366742596811,,0.002207505518763797
+dedup,4,tamper 2,page_rank+dnsrecord,,,,0.45899772209567197,,0.0
+dedup,4,tamper 2,page_rank+age_of_domain,,,,0.45899772209567197,,0.0
+dedup,4,tamper 2,page_rank+domain_registration_length,,,,0.4624145785876993,,0.006622516556291391
+dedup,4,tamper 2,page_rank+statistical_report,,,,0.45899772209567197,,0.0
+dedup,4,tamper 2,page_rank+links_pointing_to_page,,,,0.4624145785876993,,0.006622516556291391
+dedup,4,tamper 2,google_index+dnsrecord,,,,0.4886104783599089,,0.05739514348785872
+dedup,4,tamper 2,google_index+age_of_domain,,,,0.5239179954441914,,0.12582781456953643
+dedup,4,tamper 2,google_index+domain_registration_length,,,,0.5193621867881549,,0.11699779249448124
+dedup,4,tamper 2,google_index+statistical_report,,,,0.530751708428246,,0.1390728476821192
+dedup,4,tamper 2,google_index+links_pointing_to_page,,,,0.4715261958997722,,0.024282560706401765
+dedup,4,tamper 2,dnsrecord+age_of_domain,,,,0.4772209567198178,,0.03532008830022075
+dedup,4,tamper 2,dnsrecord+domain_registration_length,,,,0.4612756264236902,,0.004415011037527594
+dedup,4,tamper 2,dnsrecord+statistical_report,,,,0.4863325740318907,,0.052980132450331126
+dedup,4,tamper 2,dnsrecord+links_pointing_to_page,,,,0.46697038724373574,,0.01545253863134658
+dedup,4,tamper 2,age_of_domain+domain_registration_length,,,,0.5250569476082004,,0.1280353200883002
+dedup,4,tamper 2,age_of_domain+statistical_report,,,,0.5296127562642369,,0.1368653421633554
+dedup,4,tamper 2,age_of_domain+links_pointing_to_page,,,,0.47380410022779046,,0.02869757174392936
+dedup,4,tamper 2,domain_registration_length+statistical_report,,,,0.5273348519362187,,0.13245033112582782
+dedup,4,tamper 2,domain_registration_length+links_pointing_to_page,,,,0.48291571753986334,,0.046357615894039736
+dedup,4,tamper 2,statistical_report+links_pointing_to_page,,,,0.48177676537585423,,0.04415011037527594
+dedup,4,tamper 3,web_traffic+page_rank+google_index,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+page_rank+dnsrecord,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+page_rank+age_of_domain,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+page_rank+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+page_rank+statistical_report,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+page_rank+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+google_index+dnsrecord,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+google_index+age_of_domain,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+google_index+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+google_index+statistical_report,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+google_index+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+dnsrecord+age_of_domain,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+dnsrecord+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+dnsrecord+statistical_report,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+dnsrecord+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+age_of_domain+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+age_of_domain+statistical_report,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+age_of_domain+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+domain_registration_length+statistical_report,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+domain_registration_length+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,web_traffic+statistical_report+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+google_index+dnsrecord,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+google_index+age_of_domain,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+google_index+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+google_index+statistical_report,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+google_index+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+dnsrecord+age_of_domain,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+dnsrecord+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+dnsrecord+statistical_report,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+dnsrecord+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+age_of_domain+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+age_of_domain+statistical_report,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+age_of_domain+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+domain_registration_length+statistical_report,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+domain_registration_length+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,page_rank+statistical_report+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,google_index+dnsrecord+age_of_domain,,,,0.46697038724373574,,0.01545253863134658
+dedup,4,tamper 3,google_index+dnsrecord+domain_registration_length,,,,0.4612756264236902,,0.004415011037527594
+dedup,4,tamper 3,google_index+dnsrecord+statistical_report,,,,0.48291571753986334,,0.046357615894039736
+dedup,4,tamper 3,google_index+dnsrecord+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,google_index+age_of_domain+domain_registration_length,,,,0.5159453302961275,,0.11037527593818984
+dedup,4,tamper 3,google_index+age_of_domain+statistical_report,,,,0.5148063781321185,,0.10816777041942605
+dedup,4,tamper 3,google_index+age_of_domain+links_pointing_to_page,,,,0.46583143507972663,,0.013245033112582781
+dedup,4,tamper 3,google_index+domain_registration_length+statistical_report,,,,0.5148063781321185,,0.10816777041942605
+dedup,4,tamper 3,google_index+domain_registration_length+links_pointing_to_page,,,,0.4646924829157175,,0.011037527593818985
+dedup,4,tamper 3,google_index+statistical_report+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,dnsrecord+age_of_domain+domain_registration_length,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,dnsrecord+age_of_domain+statistical_report,,,,0.47038724373576307,,0.02207505518763797
+dedup,4,tamper 3,dnsrecord+age_of_domain+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,dnsrecord+domain_registration_length+statistical_report,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,dnsrecord+domain_registration_length+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,dnsrecord+statistical_report+links_pointing_to_page,,,,0.45899772209567197,,0.0
+dedup,4,tamper 3,age_of_domain+domain_registration_length+statistical_report,,,,0.5227790432801822,,0.12362030905077263
+dedup,4,tamper 3,age_of_domain+domain_registration_length+links_pointing_to_page,,,,0.4624145785876993,,0.006622516556291391
+dedup,4,tamper 3,age_of_domain+statistical_report+links_pointing_to_page,,,,0.46697038724373574,,0.01545253863134658
+dedup,4,tamper 3,domain_registration_length+statistical_report+links_pointing_to_page,,,,0.479498861047836,,0.039735099337748346
+dedup,4,tamper 8,web_traffic+page_rank+google_index+dnsrecord+age_of_domain+domain_registration_length+statistical_report+links_pointing_to_page,,,,0.45899772209567197,,0.0

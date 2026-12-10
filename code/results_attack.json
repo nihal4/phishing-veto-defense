@@ -1,0 +1,65 @@
+{
+  "selected_features": [
+    "url_length",
+    "having_sub_domain",
+    "sslfinal_state",
+    "url_of_anchor",
+    "links_in_tags",
+    "web_traffic",
+    "links_pointing_to_page"
+  ],
+  "mutable_features": [
+    "url_length",
+    "having_sub_domain",
+    "sslfinal_state",
+    "url_of_anchor",
+    "links_in_tags"
+  ],
+  "clean_accuracy": {
+    "RF": 0.9427365883062085,
+    "SVM": 0.9276672694394213,
+    "DT": 0.94333936106088
+  },
+  "naive_random_attack_accuracy": {
+    "RF": 0.9258589511754068,
+    "SVM": 0.917420132610006,
+    "DT": 0.9228450874020494
+  },
+  "adaptive_pgd_attack_accuracy": {
+    "RF": 0.8143459915611815,
+    "SVM": 0.7022302591922845,
+    "DT": 0.8107293550331525
+  },
+  "clean_minus_naive_pp": {
+    "RF": 1.6877637130801704,
+    "SVM": 1.024713682941536,
+    "DT": 2.049427365883061
+  },
+  "clean_minus_adaptive_pp": {
+    "RF": 12.839059674502707,
+    "SVM": 22.54370102471368,
+    "DT": 13.261000602772754
+  },
+  "most_flipped_features_pgd": [
+    {
+      "feature": "url_of_anchor",
+      "times_flipped": 712
+    },
+    {
+      "feature": "sslfinal_state",
+      "times_flipped": 631
+    },
+    {
+      "feature": "links_in_tags",
+      "times_flipped": 588
+    },
+    {
+      "feature": "having_sub_domain",
+      "times_flipped": 492
+    },
+    {
+      "feature": "url_length",
+      "times_flipped": 396
+    }
+  ]
+}

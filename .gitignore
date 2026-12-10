@@ -1,0 +1,15 @@
+# push code only: ignore everything, then allow code and small result tables
+*
+!.gitignore
+!README.md
+!run_all.sh
+!code/
+!code/*.py
+!code/requirements.txt
+!code/results_*.csv
+!code/results_*.json
+!code/results_*.txt
+!code/uci_*.csv
+__pycache__/
+*.pyc
+*.joblib

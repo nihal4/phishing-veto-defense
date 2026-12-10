@@ -1,0 +1,31 @@
+{
+  "augmented_features": [
+    "url_length",
+    "having_sub_domain",
+    "sslfinal_state",
+    "url_of_anchor",
+    "links_in_tags",
+    "web_traffic",
+    "links_pointing_to_page",
+    "age_of_domain",
+    "dnsrecord",
+    "domain_registration_length",
+    "google_index"
+  ],
+  "graph_cols": [
+    "web_traffic",
+    "links_pointing_to_page"
+  ],
+  "clean": {
+    "accuracy": 0.9132007233273056,
+    "f1": 0.905511811023622,
+    "mcc": 0.8272048275402386
+  },
+  "false_positive_rate": 0.10714285714285714,
+  "robust": {
+    "evasion_rate": 0.75,
+    "accuracy_under_attack": 0.25,
+    "attack_subset_size": 300
+  },
+  "timing_sec": 4.448517799377441
+}

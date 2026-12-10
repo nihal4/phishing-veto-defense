@@ -1,0 +1,12 @@
+# Versions final_experiment.py was run with (Python 3.14.6). On these, train_baseline.py's GWO
+# picks 9 features, not the reported 7; final_experiment.py pins the 7 itself.
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+joblib==1.6.0
+torch==2.15.0
+ucimlrepo==0.0.7
+matplotlib
+shap==0.54.1

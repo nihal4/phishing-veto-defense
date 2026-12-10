@@ -1,0 +1,94 @@
+
+=== original: mean ± 95% CI over 5 splits (%)
+                              clean      fpr       tpr acc_attack tpr_attack certified  feasible_splits
+cap     model                                                                                          
+0.01    all30 veto off     93.8±0.8  0.2±0.2  86.2±1.8   55.6±0.1    0.0±0.0   0.0±0.0                5
+        all30 veto on      93.7±0.8  0.8±0.4  86.7±1.9   62.9±1.7   17.3±3.6  17.3±3.6                5
+        gwo7 veto off      91.5±1.5  0.9±0.8  82.0±3.7   55.2±0.5    0.0±0.0   0.0±0.0                5
+        gwo7 veto on       91.2±1.4  1.0±0.6  81.4±3.3   59.9±4.3   10.7±9.5  10.7±9.5                5
+0.02    all30 veto off     93.8±0.8  0.2±0.2  86.2±1.8   55.6±0.1    0.0±0.0   0.0±0.0                5
+        all30 veto on      93.5±1.0  1.8±0.7  87.6±1.9   65.5±0.4   24.3±1.7  24.3±1.7                5
+        gwo7 veto off      92.3±1.0  1.4±0.8  84.3±2.6   54.9±0.5    0.0±0.0   0.0±0.0                5
+        gwo7 veto on       92.5±1.3  1.9±0.9  85.5±2.3   62.1±2.1   16.9±4.4  16.9±4.4                5
+0.05    all30 veto off     93.8±0.6  0.2±0.2  86.4±1.3   55.6±0.1    0.0±0.0   0.0±0.0                5
+        all30 veto on      93.3±1.4  5.0±1.6  91.1±2.7   69.3±0.5   36.9±1.8  36.9±1.8                5
+        gwo7 veto off      92.6±1.0  1.6±0.5  85.3±2.2   54.8±0.3    0.0±0.0   0.0±0.0                5
+        gwo7 veto on       92.6±2.2  4.6±2.4  89.2±3.9   65.5±0.9   27.9±4.2  27.9±4.2                5
+0.08    all30 veto off     93.8±0.6  0.2±0.2  86.4±1.3   55.6±0.1    0.0±0.0   0.0±0.0                5
+        all30 veto on      92.9±0.9  7.7±1.7  93.6±2.5   71.7±0.8   45.8±1.5  45.8±1.5                5
+        gwo7 veto off      92.6±1.0  1.6±0.5  85.3±2.2   54.8±0.3    0.0±0.0   0.0±0.0                5
+        gwo7 veto on       92.4±2.0  6.1±1.6  90.4±3.7   66.1±1.2   31.0±3.6  31.0±3.6                5
+default paper (published)  93.7±0.6  5.6±1.0  92.7±1.9   52.6±0.6    0.0±0.0   0.0±0.0                5
+
+Cascade (all30 veto on) gain in accuracy under attack, pp
+ cap vs_published vs_tuned_gwo7
+0.01     10.3±1.9       7.7±1.3
+0.02     12.9±0.7      10.5±0.5
+0.05     16.7±0.4      14.4±0.5
+0.08     19.1±0.5      16.9±0.7
+
+TPR at 1% FPR (threshold picked for clean TPR on validation)
+                    fpr       tpr tpr_attack
+model                                       
+all30 veto off  1.0±0.5  93.1±2.3    0.0±0.0
+all30 veto on   1.1±0.5  93.1±2.3    0.2±0.7
+gwo7 veto on    1.1±0.8  83.2±2.3    4.8±8.9
+paper RF        1.1±0.9  82.7±3.7    0.0±0.0
+
+Accuracy under attack by edit budget (5% FPR cap)
+budget                             1     2     3     4     5     6
+model                                                             
+all30 veto off                  55.6  55.6  55.6  55.6  55.6  55.6
+all30 veto on                   69.3  69.3  69.3  69.3  69.3  69.3
+all30 veto on, all-budget rule  78.7  67.8  66.3  66.3  66.3  66.3
+gwo7 veto off                   68.9  54.8  54.8  54.8  54.8  54.8
+gwo7 veto on                    74.9  65.5  65.5  65.5  65.5  65.5
+paper (published)               74.4  52.6  52.6  52.6  52.6  52.6
+all-budget rule: clean 94.9±1.3, FPR 5.6±0.8 (5 feasible splits)
+
+=== dedup: mean ± 95% CI over 5 splits (%)
+                              clean      fpr       tpr acc_attack tpr_attack certified  feasible_splits
+cap     model                                                                                          
+0.01    all30 veto off     90.2±2.0  0.9±0.8  81.8±4.5   48.0±0.4    0.0±0.0   0.0±0.0                5
+        all30 veto on      89.7±2.6  1.4±1.7  81.4±6.2   53.6±2.0   11.4±4.0  11.4±4.0                5
+        gwo7 veto off      88.5±1.4  1.0±1.3  78.6±2.7   47.9±0.6    0.0±0.0   0.0±0.0                5
+        gwo7 veto on       88.9±1.4  1.4±1.1  79.7±2.5   52.8±3.3    9.8±5.5   9.8±5.5                5
+0.02    all30 veto off     91.1±1.8  1.0±0.7  83.6±3.9   47.9±0.4    0.0±0.0   0.0±0.0                5
+        all30 veto on      90.9±1.4  2.5±1.0  84.8±2.9   55.5±1.9   16.1±3.2  16.1±3.2                5
+        gwo7 veto off      89.7±2.2  1.5±1.0  81.5±4.1   47.7±0.5    0.0±0.0   0.0±0.0                5
+        gwo7 veto on       89.9±2.3  2.2±1.1  82.6±4.0   54.6±1.1   14.0±1.6  14.0±1.6                5
+0.05    all30 veto off     92.3±1.8  1.6±0.6  86.6±4.0   47.6±0.3    0.0±0.0   0.0±0.0                5
+        all30 veto on      91.4±1.1  5.6±1.0  88.7±2.6   60.7±2.1   29.1±3.7  29.1±3.7                5
+        gwo7 veto off      91.9±1.7  3.8±1.4  87.8±3.2   46.6±0.7    0.0±0.0   0.0±0.0                5
+        gwo7 veto on       91.5±1.9  5.9±2.2  89.0±4.2   55.8±2.7   19.9±6.6  19.9±6.6                5
+0.08    all30 veto off     92.3±1.8  1.6±0.6  86.6±4.0   47.6±0.3    0.0±0.0   0.0±0.0                5
+        all30 veto on      90.5±1.7  9.2±3.6  90.2±2.0   62.9±2.7   36.7±5.2  36.7±5.2                5
+        gwo7 veto off      91.9±1.7  3.8±1.4  87.8±3.2   46.6±0.7    0.0±0.0   0.0±0.0                5
+        gwo7 veto on       91.3±1.4  8.9±2.9  91.4±1.9   60.2±3.5   31.2±8.2  31.2±8.2                5
+default paper (published)  92.6±1.0  6.9±0.5  92.2±1.7   45.1±0.3    0.0±0.0   0.0±0.0                5
+
+Cascade (all30 veto on) gain in accuracy under attack, pp
+ cap vs_published vs_tuned_gwo7
+0.01      8.5±2.2       5.7±2.1
+0.02     10.4±2.1       7.8±2.1
+0.05     15.6±2.2      14.1±2.0
+0.08     17.8±2.7      16.3±3.2
+
+TPR at 1% FPR (threshold picked for clean TPR on validation)
+                    fpr       tpr tpr_attack
+model                                       
+all30 veto off  1.8±1.6  85.9±3.7    0.0±0.0
+all30 veto on   1.9±1.5  86.3±3.7    3.1±3.6
+gwo7 veto on    1.3±1.2  80.0±3.3    4.9±3.0
+paper RF        1.0±1.3  79.2±3.4    0.0±0.0
+
+Accuracy under attack by edit budget (5% FPR cap)
+budget                             1     2     3     4     5     6
+model                                                             
+all30 veto off                  47.6  47.6  47.6  47.6  47.6  47.6
+all30 veto on                   60.7  60.7  60.7  60.7  60.7  60.7
+all30 veto on, all-budget rule  60.7  60.7  60.7  60.7  60.7  60.7
+gwo7 veto off                   64.5  46.6  46.6  46.6  46.6  46.6
+gwo7 veto on                    68.3  55.8  55.8  55.8  55.8  55.8
+paper (published)               70.0  45.1  45.1  45.1  45.1  45.1
+all-budget rule: clean 91.4±1.1, FPR 5.6±1.0 (5 feasible splits)

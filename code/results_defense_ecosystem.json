@@ -1,0 +1,24 @@
+{
+  "augmented_features": [
+    "url_length",
+    "having_sub_domain",
+    "sslfinal_state",
+    "url_of_anchor",
+    "links_in_tags",
+    "web_traffic",
+    "links_pointing_to_page",
+    "age_of_domain",
+    "dnsrecord",
+    "domain_registration_length",
+    "google_index"
+  ],
+  "clean": {
+    "accuracy": 0.9505726341169379,
+    "f1": 0.9439124487004104,
+    "mcc": 0.8997768294559665
+  },
+  "robust": {
+    "evasion_rate": 0.9972789115646259,
+    "accuracy_under_attack": 0.5358649789029536
+  }
+}
