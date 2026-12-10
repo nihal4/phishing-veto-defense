@@ -1,0 +1,7 @@
+data,seed,cap,F,size,tamper_lower,tamper_upper,drop_certified,drop_upper,single_F_mutable,f0_certified
+hannousse-age+rank,0,5%,domain_age,1,0.0,0.0,0.395,0.395,0.0,0.525
+hannousse-age+rank,0,2%,domain_age,1,0.0,0.0,0.0,0.0,0.0,0.485
+hannousse-age+rank,0,5%,page_rank,1,0.0,0.0,0.04,0.04,0.0,0.525
+hannousse-age+rank,0,2%,page_rank,1,0.0,0.0,0.04,0.04,0.0,0.485
+hannousse-age+rank,0,5%,domain_age+page_rank,2,0.0,0.0,0.0,0.0,0.0,0.525
+hannousse-age+rank,0,2%,domain_age+page_rank,2,0.0,0.0,0.0,0.0,0.0,0.485

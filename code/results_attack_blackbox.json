@@ -1,0 +1,21 @@
+{
+  "clean_accuracy": {
+    "RF": 0.9427365883062085,
+    "SVM": 0.9276672694394213,
+    "DT": 0.94333936106088
+  },
+  "blackbox_rf_evasion_rate": 0.9823129251700681,
+  "avg_queries_per_sample": 16.262585034013604,
+  "transfer_accuracy": {
+    "RF": 0.5370705244122965,
+    "SVM": 0.5991561181434599,
+    "DT": 0.5455093429776974
+  },
+  "mutable_features": [
+    "url_length",
+    "having_sub_domain",
+    "sslfinal_state",
+    "url_of_anchor",
+    "links_in_tags"
+  ]
+}

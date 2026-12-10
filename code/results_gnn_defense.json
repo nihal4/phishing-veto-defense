@@ -1,0 +1,40 @@
+{
+  "augmented_features": [
+    "url_length",
+    "having_sub_domain",
+    "sslfinal_state",
+    "url_of_anchor",
+    "links_in_tags",
+    "web_traffic",
+    "links_pointing_to_page",
+    "age_of_domain",
+    "dnsrecord",
+    "domain_registration_length",
+    "google_index"
+  ],
+  "GNN_graph_on_all_6_immutable_cols (first attempt)": {
+    "clean": {
+      "accuracy": 0.9403254972875226,
+      "f1": 0.931958762886598,
+      "mcc": 0.8789768720608714
+    },
+    "robust": {
+      "evasion_rate": 1.0,
+      "accuracy_under_attack": 0.0,
+      "attack_subset_size": 300
+    }
+  },
+  "GNN_graph_on_2_verified_discriminative_cols_only (fix)": {
+    "clean": {
+      "accuracy": 0.9409282700421941,
+      "f1": 0.9333333333333333,
+      "mcc": 0.8803030303030303
+    },
+    "robust": {
+      "evasion_rate": 1.0,
+      "accuracy_under_attack": 0.0,
+      "attack_subset_size": 300
+    }
+  },
+  "timing_sec": 12.361653089523315
+}

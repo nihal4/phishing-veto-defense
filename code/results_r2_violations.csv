@@ -1,0 +1,61 @@
+data,alpha,model,violations,seeds
+hannousse-age+rank,0.01,all (split budget),2,20
+hannousse-age+rank,0.01,all + veto (split budget),0,20
+hannousse-age+rank,0.01,gwo (split budget),1,20
+hannousse-age+rank,0.02,all (split budget),3,20
+hannousse-age+rank,0.02,all + veto (split budget),0,20
+hannousse-age+rank,0.02,gwo (split budget),6,20
+hannousse-age+rank,0.05,all (split budget),3,20
+hannousse-age+rank,0.05,all + veto (split budget),0,20
+hannousse-age+rank,0.05,gwo (split budget),4,20
+hannousse-age+rank+index,0.01,all (split budget),2,20
+hannousse-age+rank+index,0.01,all + veto (split budget),0,20
+hannousse-age+rank+index,0.01,gwo (split budget),1,20
+hannousse-age+rank+index,0.02,all (split budget),3,20
+hannousse-age+rank+index,0.02,all + veto (split budget),1,20
+hannousse-age+rank+index,0.02,gwo (split budget),6,20
+hannousse-age+rank+index,0.05,all (split budget),3,20
+hannousse-age+rank+index,0.05,all + veto (split budget),0,20
+hannousse-age+rank+index,0.05,gwo (split budget),4,20
+uci,0.01,all (split budget),2,20
+uci,0.01,all + veto (split budget),0,20
+uci,0.01,gwo (split budget),3,20
+uci,0.02,all (split budget),0,20
+uci,0.02,all + veto (split budget),0,20
+uci,0.02,gwo (split budget),3,20
+uci,0.05,all (split budget),2,20
+uci,0.05,all + veto (split budget),0,20
+uci,0.05,gwo (split budget),2,20
+ucidedup,0.01,all (split budget),3,20
+ucidedup,0.01,all + veto (split budget),0,20
+ucidedup,0.01,gwo (split budget),0,20
+ucidedup,0.02,all (split budget),2,20
+ucidedup,0.02,all + veto (split budget),2,20
+ucidedup,0.02,gwo (split budget),2,20
+ucidedup,0.05,all (split budget),4,20
+ucidedup,0.05,all + veto (split budget),0,20
+ucidedup,0.05,gwo (split budget),2,20
+hannousse-age+rank,0.01,all,2,20
+hannousse-age+rank,0.01,all + veto (joint),0,20
+hannousse-age+rank,0.02,all,3,20
+hannousse-age+rank,0.02,all + veto (joint),0,20
+hannousse-age+rank,0.05,all,2,20
+hannousse-age+rank,0.05,all + veto (joint),4,20
+hannousse-age+rank+index,0.01,all,2,20
+hannousse-age+rank+index,0.01,all + veto (joint),1,20
+hannousse-age+rank+index,0.02,all,3,20
+hannousse-age+rank+index,0.02,all + veto (joint),1,20
+hannousse-age+rank+index,0.05,all,2,20
+hannousse-age+rank+index,0.05,all + veto (joint),3,20
+uci,0.01,all,2,20
+uci,0.01,all + veto (joint),3,20
+uci,0.02,all,0,20
+uci,0.02,all + veto (joint),2,20
+uci,0.05,all,2,20
+uci,0.05,all + veto (joint),3,20
+ucidedup,0.01,all,3,20
+ucidedup,0.01,all + veto (joint),1,20
+ucidedup,0.02,all,2,20
+ucidedup,0.02,all + veto (joint),3,20
+ucidedup,0.05,all,4,20
+ucidedup,0.05,all + veto (joint),2,20

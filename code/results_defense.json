@@ -1,0 +1,57 @@
+{
+  "baseline_RF (original, no defense)": {
+    "clean": {
+      "accuracy": 0.9427365883062085,
+      "f1": 0.9352419904567144,
+      "mcc": 0.8839247052379242
+    },
+    "robust": {
+      "evasion_rate": 0.9823129251700681,
+      "accuracy_under_attack": 0.5370705244122965
+    }
+  },
+  "adversarially_trained_RF": {
+    "clean": {
+      "accuracy": 0.9234478601567209,
+      "f1": 0.9152768512341561,
+      "mcc": 0.8460325494296379
+    },
+    "robust": {
+      "evasion_rate": 0.9564625850340136,
+      "accuracy_under_attack": 0.5292344786015672
+    }
+  },
+  "robust_feature_subset_RF": {
+    "clean": {
+      "accuracy": 0.7462326702833032,
+      "f1": 0.6846441947565544,
+      "mcc": 0.4828133352227494
+    },
+    "robust": {
+      "evasion_rate": 1.0,
+      "accuracy_under_attack": 0.4707655213984328
+    }
+  },
+  "combined_defense_RF (adv-train + robust subset)": {
+    "clean": {
+      "accuracy": 0.6877637130801688,
+      "f1": 0.6670951156812339,
+      "mcc": 0.3768330731100563
+    },
+    "robust": {
+      "evasion_rate": 0.6761904761904762,
+      "accuracy_under_attack": 0.5183845690174804
+    }
+  },
+  "most_exploited_features_dropped_for_robust_subset": [
+    "url_of_anchor",
+    "sslfinal_state",
+    "links_in_tags"
+  ],
+  "robust_feature_names": [
+    "url_length",
+    "having_sub_domain",
+    "web_traffic",
+    "links_pointing_to_page"
+  ]
+}
