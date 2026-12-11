@@ -10,3 +10,4 @@ torch==2.15.0
 ucimlrepo==0.0.7
 matplotlib
 shap==0.54.1
+xgboost==3.4.1

@@ -14,6 +14,7 @@ from imblearn.over_sampling import SMOTE
 from sklearn.model_selection import StratifiedGroupKFold
 
 import final_experiment as fe
+import hsplit
 from data import feature_value_sets, load_raw, split_data
 from final_hannousse import DATA, VETOES
 from np_threshold import jitter, np_threshold
@@ -52,11 +53,12 @@ def ctx(name, seed):
     else:
         d = pd.read_csv(DATA)
         y = (d.status == "phishing").astype(int).values
-        domain = d.url.map(lambda u: ".".join((urlsplit(u).hostname or u).split(".")[-2:]))
+        domain = hsplit.domain_of(d.url)
         groups = pd.factorize(domain)[0]
         frame = d.drop(columns=["url", "status", "web_traffic"])
         names, A = list(frame.columns), frame.values.astype(float)
-        folds = [t for _, t in StratifiedGroupKFold(20, shuffle=True, random_state=seed).split(A, y, groups)]
+        A = hsplit.coarsen(names, A)
+        folds = hsplit.folds(A, y, groups, seed)
         te2, va2, tr = np.concatenate(folds[:3]), np.concatenate(folds[3:6]), np.concatenate(folds[6:])
         ytr = y[tr]
         Xbal, ybal = SMOTE(random_state=seed).fit_resample(A[tr], y[tr])

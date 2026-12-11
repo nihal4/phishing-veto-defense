@@ -15,6 +15,7 @@ from scipy.stats import binomtest
 from sklearn.model_selection import StratifiedGroupKFold
 
 import final_experiment as fe
+import hsplit
 from data import load_raw, split_data
 from final_hannousse import DATA, VETOES
 from np_threshold import jitter, np_threshold
@@ -39,10 +40,11 @@ def datasets(seed):
         yield name, A, y, tr, bases, [names.index(f) for f in HARD], np.arange(len(y))
     d = pd.read_csv(DATA)
     y = (d.status == "phishing").astype(int).values
-    groups = pd.factorize(d.url.map(lambda u: ".".join((urlsplit(u).hostname or u).split(".")[-2:])))[0]
+    groups = pd.factorize(hsplit.domain_of(d.url))[0]
     frame = d.drop(columns=["url", "status", "web_traffic"])
     names, A = list(frame.columns), frame.values.astype(float)
-    folds = [te for _, te in StratifiedGroupKFold(20, shuffle=True, random_state=seed).split(A, y, groups)]
+    A = hsplit.coarsen(names, A)
+    folds = hsplit.folds(A, y, groups, seed)
     tr = np.concatenate(folds[6:])
     for veto_name, cols in VETOES.items():
         name = f"hannousse-{veto_name}"

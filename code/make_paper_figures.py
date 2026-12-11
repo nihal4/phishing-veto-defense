@@ -3,6 +3,7 @@ Result figures for the paper, as vector PDFs in ../paper/figures/ (caps.pdf, cei
 
     python3 make_paper_figures.py
 """
+import os
 from pathlib import Path
 
 import matplotlib
@@ -13,6 +14,9 @@ import pandas as pd
 from scipy.stats import t as student_t
 
 OUT = Path(__file__).resolve().parent.parent / "paper" / "figures"
+CODE = Path(__file__).resolve().parent
+H = Path(os.environ.get("HEADLINE", CODE / "v3")).resolve()
+os.chdir(os.environ.get("SECONDARY", CODE / "v2"))
 RATIO = 0.15 / 0.70
 ACCENT, GREY, DARK = "#C1440E", "#8a8a8a", "#222222"
 plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "cm", "font.size": 8, "axes.linewidth": 0.6,
@@ -21,7 +25,9 @@ plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "cm", "font.siz
 NAME = {"uci": "UCI", "ucidedup": "UCI dedup", "hannousse-age+rank": "Hannousse (age, rank)",
         "hannousse-age+rank+index": "Hannousse (age, rank, index)"}
 ALPHAS = [0.01, 0.02, 0.05]
-jt, cfr, xai, ceil = (pd.read_csv(f) for f in ("results_joint.csv", "results_cfr.csv", "results_xai.csv", "results_ceiling.csv"))
+jt, cfr = (pd.read_csv(H / f) for f in ("results_joint.csv", "results_cfr.csv"))
+r3b = pd.read_csv(H / "results_r3_beta.csv")
+xai, ceil = pd.read_csv("results_xai.csv"), pd.read_csv(H / "results_ceiling.csv")
 
 
 def ci(x):
@@ -60,7 +66,7 @@ fig, axes = plt.subplots(1, 4, figsize=(7.2, 2.0), sharey=False)
 for ax, d in zip(axes, NAME):
     x = np.arange(3)
     series = [("ceiling $R^\\star$", lambda a: stat(ceil, "oracle", data=d, alpha=a), "#d9d9d9", None),
-              ("veto alone", lambda a: stat(cfr, "tpr_attack", data=d, alpha=a, model="veto only") if d in set(cfr.data) else (0, 0), GREY, None),
+              ("veto alone", lambda a: stat(cfr, "tpr_attack", data=d, alpha=a, model="veto only") if d in set(cfr.data) else stat(r3b, "certified", data=d, alpha=a, beta=0.0), GREY, None),
               ("cascade, certified", lambda a: stat(jt, "certified", data=d, alpha=a, model="all + veto (joint)"), ACCENT, None)]
     for i, (label, fn, color, _) in enumerate(series):
         vals = [fn(a) for a in ALPHAS]
@@ -118,7 +124,7 @@ fig.legend(h, l, loc="upper center", ncol=3, fontsize=7, bbox_to_anchor=(0.5, 1.
 fig.tight_layout(w_pad=0.8, rect=(0, 0, 1, 0.93))
 fig.savefig(OUT / "e7.pdf", bbox_inches="tight"); plt.close(fig)
 
-# ---- E6: certified recall when the attacker can fake |F| of the hard-to-fake signals (5% cap)
+# ---- E6: certified recall when the attacker can fake |F| of the costly-to-fake signals (5% cap)
 e6 = pd.read_csv("results_e6.csv")
 fig, axes = plt.subplots(1, 4, figsize=(7.2, 2.0), sharey=False)
 for ax, d in zip(axes, NAME):

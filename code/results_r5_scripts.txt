@@ -1,0 +1,18 @@
+
+phishing: 30000 pages matched to the index
+  dead                   2879    9.6%
+  no evidence            9915   33.0%
+  script-only            1675    5.6%
+  static credential     15528   51.8%
+  too large, skipped        3    0.0%
+  script-only among pages with credential evidence: 9.7% (n=17203)
+  'no evidence' pages that load external scripts: 67.3%
+
+legitimate: 50000 pages matched to the index
+  dead                   3989    8.0%
+  no evidence           39471   78.9%
+  script-only            1056    2.1%
+  static credential      5479   11.0%
+  too large, skipped        5    0.0%
+  script-only among pages with credential evidence: 16.2% (n=6535)
+  'no evidence' pages that load external scripts: 93.9%

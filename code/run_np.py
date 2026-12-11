@@ -21,6 +21,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import StratifiedGroupKFold
 
 import final_experiment as fe
+import hsplit
 from data import feature_value_sets, load_raw, split_data
 from final_hannousse import DATA, VETOES, attack
 from gwo import binary_gwo_feature_select
@@ -67,12 +68,13 @@ def run_uci(seed):
 def run_hannousse(seed):
     d = pd.read_csv(DATA)
     y = (d.status == "phishing").astype(int).values
-    domain = d.url.map(lambda u: ".".join((urlsplit(u).hostname or u).split(".")[-2:]))
+    domain = hsplit.domain_of(d.url)
     groups = pd.factorize(domain)[0]
     tail = (y == 0) & ~(domain.map(domain[y == 0].value_counts()).fillna(0).values >= 2)
     frame = d.drop(columns=["url", "status", "web_traffic"])
     names, X = list(frame.columns), frame.values.astype(float)
-    folds = [te for _, te in StratifiedGroupKFold(20, shuffle=True, random_state=seed).split(X, y, groups)]
+    X = hsplit.coarsen(names, X)
+    folds = hsplit.folds(X, y, groups, seed)
     te, va, tr = np.concatenate(folds[:3]), np.concatenate(folds[3:6]), np.concatenate(folds[6:])
     assert not set(groups[tr]) & set(groups[te]) and not set(groups[tr]) & set(groups[va])
     Xbal, ybal = SMOTE(random_state=seed).fit_resample(X[tr], y[tr])

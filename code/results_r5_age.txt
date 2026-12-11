@@ -1,0 +1,72 @@
+hosts looked up 1106 of 1106; pages 1200 of 1200
+wayback failures: {0: 0.018, 1: 0.013}
+crt failures: {0: 0.282, 1: 0.267}
+
+== as of 2020-05-01
+PSL subdomain            both     < 30d  phish  94.4  legit   5.2  gap  89.2 [83.9, 93.9]  n=321/116
+PSL subdomain            both     < 90d  phish  96.0  legit   5.2  gap  90.8 [85.9, 95.2]  n=321/116
+PSL subdomain            both     <365d  phish  97.5  legit   6.9  gap  90.6 [85.3, 95.1]  n=321/116
+PSL subdomain            wayback  < 30d  phish  92.2  legit   4.7  gap  87.5 [81.8, 92.3]  n=446/150
+PSL subdomain            wayback  < 90d  phish  93.7  legit   4.7  gap  89.1 [83.7, 93.5]  n=446/150
+PSL subdomain            wayback  <365d  phish  96.6  legit   6.7  gap  90.0 [85.4, 94.2]  n=446/150
+PSL subdomain            crt      < 30d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=324/117
+PSL subdomain            crt      < 90d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=324/117
+PSL subdomain            crt      <365d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=324/117
+PSL subdomain            domain_age <90d  phish   0.0  legit   0.0  gap   0.0 [0.0, 0.0]  n=430/147
+blogspot.com             both     < 30d  phish  94.3  legit   2.1  gap  92.2 [87.2, 96.6]  n=176/96
+blogspot.com             both     < 90d  phish  96.6  legit   2.1  gap  94.5 [90.1, 98.3]  n=176/96
+blogspot.com             both     <365d  phish  98.3  legit   4.2  gap  94.1 [89.3, 98.3]  n=176/96
+blogspot.com             wayback  < 30d  phish  91.7  legit   1.6  gap  90.1 [83.4, 95.6]  n=254/126
+blogspot.com             wayback  < 90d  phish  94.1  legit   1.6  gap  92.5 [85.6, 97.6]  n=254/126
+blogspot.com             wayback  <365d  phish  98.0  legit   3.2  gap  94.9 [91.1, 98.1]  n=254/126
+blogspot.com             crt      < 30d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=178/97
+blogspot.com             crt      < 90d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=178/97
+blogspot.com             crt      <365d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=178/97
+blogspot.com             domain_age <90d  phish   0.0  legit   0.0  gap   0.0 [0.0, 0.0]  n=256/127
+not hosted (secondary)   both     < 30d  phish  45.5  legit   1.0  gap  44.5 [35.2, 53.6]  n=224/202
+not hosted (secondary)   both     < 90d  phish  46.4  legit   1.0  gap  45.4 [36.5, 54.6]  n=224/202
+not hosted (secondary)   both     <365d  phish  49.6  legit   1.5  gap  48.1 [39.0, 57.5]  n=224/202
+not hosted (secondary)   wayback  < 30d  phish  42.0  legit   1.4  gap  40.6 [33.1, 48.3]  n=293/293
+not hosted (secondary)   wayback  < 90d  phish  42.7  legit   1.4  gap  41.3 [33.7, 48.7]  n=293/293
+not hosted (secondary)   wayback  <365d  phish  45.4  legit   1.7  gap  43.7 [36.0, 51.3]  n=293/293
+not hosted (secondary)   crt      < 30d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=225/207
+not hosted (secondary)   crt      < 90d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=225/207
+not hosted (secondary)   crt      <365d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=225/207
+not hosted (secondary)   domain_age <90d  phish   2.4  legit   0.4  gap   2.0 [0.0, 4.2]  n=249/255
+
+== as of 2019-11-01
+PSL subdomain            both     < 30d  phish  97.5  legit   5.2  gap  92.3 [87.6, 96.7]  n=321/116
+PSL subdomain            both     < 90d  phish  97.5  legit   5.2  gap  92.3 [87.6, 96.5]  n=321/116
+PSL subdomain            both     <365d  phish  97.5  legit   6.9  gap  90.6 [85.3, 95.1]  n=321/116
+PSL subdomain            wayback  < 30d  phish  96.6  legit   4.7  gap  92.0 [87.8, 95.6]  n=446/150
+PSL subdomain            wayback  < 90d  phish  96.6  legit   4.7  gap  92.0 [87.7, 95.5]  n=446/150
+PSL subdomain            wayback  <365d  phish  96.6  legit   6.7  gap  90.0 [85.4, 94.2]  n=446/150
+PSL subdomain            crt      < 30d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=324/117
+PSL subdomain            crt      < 90d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=324/117
+PSL subdomain            crt      <365d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=324/117
+blogspot.com             both     < 30d  phish  98.3  legit   2.1  gap  96.2 [92.1, 99.0]  n=176/96
+blogspot.com             both     < 90d  phish  98.3  legit   2.1  gap  96.2 [92.5, 99.0]  n=176/96
+blogspot.com             both     <365d  phish  98.3  legit   4.2  gap  94.1 [89.4, 98.3]  n=176/96
+blogspot.com             wayback  < 30d  phish  98.0  legit   1.6  gap  96.4 [93.3, 98.8]  n=254/126
+blogspot.com             wayback  < 90d  phish  98.0  legit   1.6  gap  96.4 [93.6, 98.8]  n=254/126
+blogspot.com             wayback  <365d  phish  98.0  legit   3.2  gap  94.9 [91.2, 98.0]  n=254/126
+blogspot.com             crt      < 30d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=178/97
+blogspot.com             crt      < 90d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=178/97
+blogspot.com             crt      <365d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=178/97
+not hosted (secondary)   both     < 30d  phish  48.2  legit   1.0  gap  47.2 [38.4, 56.4]  n=224/202
+not hosted (secondary)   both     < 90d  phish  49.1  legit   1.0  gap  48.1 [39.5, 56.7]  n=224/202
+not hosted (secondary)   both     <365d  phish  50.0  legit   1.5  gap  48.5 [39.4, 56.9]  n=224/202
+not hosted (secondary)   wayback  < 30d  phish  44.0  legit   1.4  gap  42.7 [35.3, 50.5]  n=293/293
+not hosted (secondary)   wayback  < 90d  phish  45.1  legit   1.4  gap  43.7 [36.0, 51.2]  n=293/293
+not hosted (secondary)   wayback  <365d  phish  45.7  legit   2.0  gap  43.7 [36.0, 50.9]  n=293/293
+not hosted (secondary)   crt      < 30d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=225/207
+not hosted (secondary)   crt      < 90d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=225/207
+not hosted (secondary)   crt      <365d  phish 100.0  legit 100.0  gap   0.0 [0.0, 0.0]  n=225/207
+
+pages by kind and class
+y              0    1
+kind                 
+ip             0    4
+own domain   300  287
+shared path    0    9
+subdomain    151  449

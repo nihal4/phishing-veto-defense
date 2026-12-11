@@ -17,7 +17,8 @@ import pandas as pd
 
 from data import load_raw
 from final_hannousse import DATA, VETOES
-from run_np import ALPHAS, HARD, RUNS
+import hsplit
+from run_np import ALPHAS, DELTA, HARD, RUNS, np_threshold
 
 SEEDS = range(20)
 BINS = int(sys.argv[1]) if len(sys.argv) > 1 else 7  # quantile bins per hard feature on Hannousse (7 = the paper's grid)
@@ -60,6 +61,7 @@ def main():
     y_h = (d.status == "phishing").astype(int).values
     frame = d.drop(columns=["url", "status", "web_traffic"])
     names_h, A_h = list(frame.columns), frame.values.astype(float)
+    A_h = hsplit.coarsen(names_h, A_h)
     keep = ~X.assign(_y=y_uci).duplicated().values
     out = []
     for seed in SEEDS:
@@ -75,16 +77,24 @@ def main():
                 y, A = y_h, A_h
                 cols = [names_h.index(f) for f in VETOES[name.split("-", 1)[1]]]
             tr = np.setdiff1d(rows, np.r_[va, te])
-            if not name.startswith("uci"):
-                grids = [np.unique(np.quantile(A[tr, j], np.linspace(0, 1, BINS), method="nearest")) for j in cols]
+            if not name.startswith("uci"):  # whole years make the signals discrete: use every observed value, as on UCI
+                grids = [np.unique(A[:, j]) if hsplit.YEARS else np.unique(np.quantile(A[tr, j], np.linspace(0, 1, BINS), method="nearest"))
+                         for j in cols]
             cells = cell_ids(A[:, cols], grids)
+            coarse = cells if name.startswith("uci") else cell_ids(
+                A[:, cols], [np.unique(np.quantile(A[tr, j], np.linspace(0, 1, 7), method="nearest")) for j in cols])
+            n1 = np.bincount(cells[tr][y[tr] == 1], minlength=cells.max() + 1)
+            score = ((n1 + 0.5) / (np.bincount(cells[tr], minlength=cells.max() + 1) + 1))[cells]
+            score = score + np.random.RandomState(seed).uniform(0, 1e-9, len(y))
             for alpha in ALPHAS:
                 r, fpr, n_cells = lookup(cells, y, tr, va, te, alpha)
-                out.append(dict(data=name, alpha=alpha, seed=seed, recall=r, fpr=fpr, cells=n_cells, oracle=oracle(cells, y, te, alpha)))
+                out.append(dict(data=name, alpha=alpha, seed=seed, recall=r, fpr=fpr, cells=n_cells, oracle=oracle(cells, y, te, alpha),
+                                oracle7=oracle(coarse, y, te, alpha),
+                                np_recall=(score[te[y[te] == 1]] > np_threshold(score[va[y[va] == 0]], alpha, DELTA)).mean()))
         print("seed", seed, flush=True)
     df = pd.DataFrame(out)
     df.to_csv("results_ceiling.csv" if BINS == 7 else f"results_ceiling_b{BINS}.csv", index=False)
-    print(df.groupby(["data", "alpha"])[["recall", "oracle", "fpr"]].mean().round(3))
+    print(df.groupby(["data", "alpha"])[["recall", "np_recall", "oracle7", "oracle", "fpr"]].mean().round(3))
 
 
 if __name__ == "__main__":

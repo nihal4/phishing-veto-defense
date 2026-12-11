@@ -1,0 +1,75 @@
+                                                               clean        fpr tpr_attack acc_attack  seeds
+data               base alpha model                                                                         
+hannousse-age+rank all  0.01  retrained                     81.5±6.7    0.6±0.4    0.0±0.0   49.9±0.5     20
+                              retrained + veto (joint)      66.3±8.4    0.4±0.4  15.0±10.4   57.5±4.9     20
+                              retrained, clean matched      71.3±6.7  57.0±13.7  25.4±20.6   34.3±9.4     20
+                              retrained, page copies only   81.5±6.7    0.6±0.4    0.0±0.0   49.9±0.5     20
+                              veto only                     57.8±5.1    0.4±0.4  15.6±10.9   57.8±5.1     20
+                        0.02  retrained                     89.4±5.0    1.6±1.2    0.0±0.0   49.4±0.7     20
+                              retrained + veto (joint)      79.5±7.9    1.2±0.7  29.7±10.9   64.4±5.1     20
+                              retrained, clean matched      80.7±5.9  37.9±12.1   5.5±11.0   33.9±6.8     20
+                              retrained, page copies only   89.4±5.0    1.6±1.2    0.0±0.0   49.4±0.7     20
+                              veto only                     65.8±6.0    1.1±0.6  32.4±12.7   65.8±6.0     20
+                        0.05  retrained                     93.9±2.2    4.3±1.7    0.0±0.0   48.1±0.9     20
+                              retrained + veto (joint)      91.0±3.9    4.3±1.5   55.6±7.0   75.7±3.2     20
+                              retrained, clean matched      91.5±3.4   14.7±7.8    0.2±0.7   42.9±3.7     20
+                              retrained, page copies only   93.9±2.2    4.3±1.7    0.0±0.0   48.1±0.9     20
+                              veto only                     77.8±3.1    3.7±0.9   59.2±6.7   77.8±3.1     20
+uci                all  0.01  retrained                     86.0±2.3    0.6±0.6    0.0±0.0   55.4±0.3     20
+                              retrained + veto (joint)     72.1±12.5    0.6±0.3    5.6±1.2   57.8±0.5     20
+                              retrained, clean matched     82.4±10.2  30.7±19.1   9.3±10.5   42.7±6.3     19
+                              retrained, page copies only   86.0±2.3    0.6±0.6    0.0±0.0   55.4±0.3     20
+                              veto only                     58.1±0.5    0.5±0.4    6.0±1.4   58.1±0.5     20
+                        0.02  retrained                     89.3±1.4    1.5±0.9    0.0±0.0   54.9±0.5     20
+                              retrained + veto (joint)      85.7±3.0    1.3±0.6    7.6±2.1   58.4±0.8     20
+                              retrained, clean matched      89.4±5.6  17.9±11.4    2.8±4.5   46.9±4.5      9
+                              retrained, page copies only   89.3±1.4    1.5±0.9    0.0±0.0   54.9±0.5     20
+                              veto only                     59.4±0.8    1.3±0.4   10.0±2.1   59.4±0.8     20
+                        0.05  retrained                     93.1±0.9    4.2±1.2    0.0±0.0   53.4±0.7     20
+                              retrained + veto (joint)      89.1±1.2    4.2±1.1   18.2±3.6   61.4±1.2     20
+                              retrained, page copies only   93.1±0.9    4.2±1.2    0.0±0.0   53.4±0.7     20
+                              veto only                     63.8±1.0    4.1±0.8   23.4±2.7   63.8±1.0     20
+ucidedup           all  0.01  retrained                     54.8±8.9    0.2±0.3    0.0±0.0   48.3±0.1     20
+                              retrained + veto (joint)      49.5±1.3    0.3±0.5    2.4±2.9   49.5±1.3     20
+                              retrained, clean matched      51.7±0.0   99.8±0.0   89.4±8.4   46.2±4.3     20
+                              retrained, page copies only   54.8±8.9    0.2±0.3    0.0±0.0   48.3±0.1     20
+                              veto only                     49.5±1.4    0.3±0.5    2.4±3.0   49.5±1.4     20
+                        0.02  retrained                    81.2±10.8    1.0±0.7    0.0±0.0   47.9±0.3     20
+                              retrained + veto (joint)      52.8±7.3    0.9±0.8    6.5±3.4   51.3±1.5     20
+                              retrained, clean matched      86.1±3.9   25.4±8.7    1.1±2.6   36.7±3.4     20
+                              retrained, page copies only  81.2±10.8    1.0±0.7    0.0±0.0   47.9±0.3     20
+                              veto only                     51.3±1.9    0.8±0.7    6.5±4.1   51.3±1.9     20
+                        0.05  retrained                     92.0±1.2    3.4±1.2    0.0±0.0   46.8±0.6     20
+                              retrained + veto (joint)     66.5±14.1    3.3±1.4   15.0±3.0   54.6±1.1     20
+                              retrained, clean matched      90.6±2.0   14.7±4.6    0.1±0.2   41.3±2.2     19
+                              retrained, page copies only   92.0±1.2    3.4±1.2    0.0±0.0   46.8±0.6     20
+                              veto only                     55.2±1.7    3.5±1.4   16.4±4.0   55.2±1.7     20
+
+retrained minus comparator, attacked TPR (pp); p for H0: difference >= 2pp
+hannousse-age+rank   all  0.01  vs cascade (primary)      -3.9±3.6  p=0.0013
+hannousse-age+rank   all  0.01  vs cascade joint          -7.4±3.1  p=0.0000
+hannousse-age+rank   all  0.01  vs veto only            -15.6±10.9  p=0.0015
+hannousse-age+rank   all  0.02  vs cascade (primary)     -12.0±9.9  p=0.0039
+hannousse-age+rank   all  0.02  vs cascade joint        -20.8±10.7  p=0.0001
+hannousse-age+rank   all  0.02  vs veto only            -32.4±12.7  p=0.0000
+hannousse-age+rank   all  0.05  vs cascade (primary)    -37.4±11.8  p=0.0000
+hannousse-age+rank   all  0.05  vs cascade joint         -46.4±9.1  p=0.0000
+hannousse-age+rank   all  0.05  vs veto only             -59.2±6.7  p=0.0000
+uci                  all  0.01  vs cascade (primary)      -1.9±1.4  p=0.0000
+uci                  all  0.01  vs cascade joint          -3.3±2.2  p=0.0000
+uci                  all  0.01  vs veto only              -6.0±1.4  p=0.0000
+uci                  all  0.02  vs cascade (primary)      -5.5±1.5  p=0.0000
+uci                  all  0.02  vs cascade joint          -6.0±1.8  p=0.0000
+uci                  all  0.02  vs veto only             -10.0±2.1  p=0.0000
+uci                  all  0.05  vs cascade (primary)     -11.1±2.6  p=0.0000
+uci                  all  0.05  vs cascade joint         -11.7±3.4  p=0.0000
+uci                  all  0.05  vs veto only             -23.4±2.7  p=0.0000
+ucidedup             all  0.01  vs cascade (primary)       0.0±0.0  p=0.0000
+ucidedup             all  0.01  vs cascade joint          -1.1±1.0  p=0.0000
+ucidedup             all  0.01  vs veto only              -2.4±3.0  p=0.0032
+ucidedup             all  0.02  vs cascade (primary)      -2.1±2.6  p=0.0022
+ucidedup             all  0.02  vs cascade joint          -3.4±1.9  p=0.0000
+ucidedup             all  0.02  vs veto only              -6.5±4.1  p=0.0002
+ucidedup             all  0.05  vs cascade (primary)      -8.1±3.6  p=0.0000
+ucidedup             all  0.05  vs cascade joint          -9.7±2.7  p=0.0000
+ucidedup             all  0.05  vs veto only             -16.4±4.0  p=0.0000

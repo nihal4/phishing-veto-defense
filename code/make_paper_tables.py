@@ -9,16 +9,25 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import json
+import os
+import re
 from scipy.stats import t as student_t
 
 OUT = Path(__file__).resolve().parent.parent / "paper" / "tables"
 OUT.mkdir(exist_ok=True)
 RATIO = 0.15 / 0.70  # n_test / n_train
-np_ = pd.read_csv("results_np.csv")
-jt = pd.read_csv("results_joint.csv")
-cfr = pd.read_csv("results_cfr.csv")
+CODE = Path(__file__).resolve().parent
+# HEADLINE: leak-free rerun (whole-year age, EXPERIMENTS.md R9). SECONDARY: day-level Round 4 analyses. No fallback.
+H = Path(os.environ.get("HEADLINE", CODE / "v3")).resolve()
+S = Path(os.environ.get("SECONDARY", CODE / "v2")).resolve()
+os.chdir(S)
+CASC, CASC_GWO = "all + veto (joint)", "gwo + veto (joint)"  # primary rule: joint calibration
+np_ = pd.read_csv(H / "results_np.csv")
+jt = pd.read_csv(H / "results_joint.csv")
+cfr = pd.read_csv(H / "results_cfr.csv")
 xai = pd.read_csv("results_xai.csv")
-ceil = pd.read_csv("results_ceiling.csv")
+ceil = pd.read_csv(H / "results_ceiling.csv")
 NAME = {"uci": "UCI", "ucidedup": "UCI dedup", "hannousse-age+rank": "Hannousse (age, rank)",
         "hannousse-age+rank+index": "Hannousse (age, rank, index)"}
 NUMS = {}
@@ -63,13 +72,13 @@ def macro(name, value):
 
 
 # ---------------------------------------------------------------- main table, 5% cap, per-component budget split
-MODELS = [("paper default 0.5", "GWO-RF as published"), ("gwo", "GWO-RF, NP threshold"), ("all", "All features, NP threshold"),
-          ("gwo + veto", "GWO-RF + veto"), ("all + veto", "All features + veto")]
+MODELS = [("paper default 0.5", "GWO-RF, default threshold"), ("gwo", "GWO-RF, NP threshold"), ("all", "All features, NP threshold"),
+          (CASC_GWO, "GWO-RF + veto"), (CASC, "All features + veto")]
 rows = ["\\begin{tabular}{llccccc}", "\\toprule",
         "Data & Model & Clean & FPR & Acc.\\ under attack & Attacked recall & Certified recall \\\\", "\\midrule"]
 for di, d in enumerate(["uci", "ucidedup", "hannousse-age+rank"]):
     for mi, (m, label) in enumerate(MODELS):
-        s = per_seed(np_, data=d, protocol="all", alpha=0.05, model=m)
+        s = per_seed(jt, data=d, alpha=0.05, model=m) if "veto" in m else per_seed(np_, data=d, protocol="all", alpha=0.05, model=m)
         cert = cell(s.certified) if "veto" in m else "--"
         rows.append(f"{NAME[d] if mi == 0 else ''} & {label} & {cell(s.clean)} & {cell(s.fpr)} & {cell(s.acc_attack)} & "
                     f"{cell(s.tpr_attack)} & {cert} \\\\")
@@ -89,24 +98,44 @@ for di, d in enumerate(NAME):
             cert = cell(s.certified) if "veto" in m else "--"
             rows.append(f"{NAME[d] if ai == 0 and mi == 0 else ''} & {f'{int(a * 100)}\\%' if mi == 0 else ''} & {label} & "
                         f"{cell(s.clean)} & {cell(s.acc_attack)} & {cert} \\\\")
+        v = per_seed(cfr, data=d, alpha=a, model="veto only")
+        if not len(v):  # the index variant: the veto alone is the beta=0 end of the budget sweep
+            v = per_seed(pd.read_csv(H / "results_r3_beta.csv"), data=d, alpha=a, beta=0.0).rename(columns={"certified": "tpr_attack"})
+        rows.append(f" &  & Veto alone & {cell(v.clean)} & {cell(v.acc_attack)} & {cell(v.tpr_attack)} \\\\")
     if di < 3:
         rows.append("\\midrule")
 rows += ["\\bottomrule", "\\end{tabular}"]
 write("lowcap.tex", rows)
+for d_, w_ in (("ucidedup", "Dedup"), ("hannousse-age+rank", "Hann")):
+    s_, c_ = per_seed(np_, data=d_, protocol="all", alpha=0.05, model="all"), per_seed(jt, data=d_, alpha=0.05, model=CASC)
+    macro(f"splitCost{w_}", f"{ci(s_.clean.values - c_.clean.values)[0]:.1f}")
+    if w_ == "Hann":
+        macro("singleHannClean", f"{ci(s_.clean.values)[0]:.1f}")
+        macro("cascHannClean", f"{ci(c_.clean.values)[0]:.1f}")
+        sp_ = per_seed(np_, data=d_, protocol="all", alpha=0.05, model="all + veto")  # split rule, sensitivity
+        macro("splitRuleCostHann", f"{ci(s_.clean.values - sp_.clean.values)[0]:.1f}")
+for d_, w_ in (("uci", "Uci"), ("hannousse-age+rank", "Hann")):
+    v_ = per_seed(cfr, data=d_, alpha=0.05, model="veto only")
+    j_ = per_seed(jt, data=d_, alpha=0.05, model="all + veto (joint)")
+    macro(f"vetoClean{w_}", f"{ci(v_.clean)[0]:.1f}")
+    macro(f"vetoAtt{w_}", f"{ci(v_.acc_attack)[0]:.1f}")
+    macro(f"jointCascClean{w_}", f"{ci(j_.clean)[0]:.1f}")
+    macro(f"jointCascAtt{w_}", f"{ci(j_.acc_attack)[0]:.1f}")
 
 # ---------------------------------------------------------------- H4: retraining vs the cascade
+mim_ = pd.read_csv(H.parent / (H.name + "m") / "results_cfr.csv")
 rows = ["\\begin{tabular}{llcccc}", "\\toprule",
-        "Data & Cap & Retrained & Cascade & Difference (pp) & $p$ \\\\", "\\midrule"]
+        "Data & Cap & Retrained & Mimicry forest & Cascade & Cascade $-$ retrained (pp) \\\\", "\\midrule"]
 for di, d in enumerate(["uci", "ucidedup", "hannousse-age+rank"]):
     for ai, a in enumerate([0.01, 0.02, 0.05]):
         r = per_seed(cfr, data=d, alpha=a, model="retrained")
-        c = per_seed(np_, data=d, protocol="all", alpha=a, model="all + veto")
+        c = per_seed(jt, data=d, alpha=a, model=CASC)
         diff = r.tpr_attack.values - c.tpr_attack.values
         m, h = ci(diff)
         p = p_one_sided(diff, 2.0, "less")
         ptxt = "$<0.001$" if p < 0.001 else f"{p:.3f}"
-        rows.append(f"{NAME[d] if ai == 0 else ''} & {int(a * 100)}\\% & {cell(r.tpr_attack)} & {cell(c.tpr_attack)} & "
-                    f"${m:.1f}\\pm{h:.1f}$ & {ptxt} \\\\")
+        rows.append(f"{NAME[d] if ai == 0 else ''} & {int(a * 100)}\\% & {cell(r.tpr_attack)} & {cell(per_seed(mim_, data=d, alpha=a, model='retrained', base='all').tpr_attack)} & {cell(c.tpr_attack)} & "
+                    f"${m:.1f}\\pm{h:.1f}$ \\\\")
         if (d, a) == ("hannousse-age+rank", 0.05):
             macro("hFourDiff", f"{abs(m):.1f}"); macro("hFourP", ptxt); H4P = p
     if di < 2:
@@ -116,7 +145,7 @@ write("h4.tex", rows)
 
 # ---------------------------------------------------------------- explanation audit
 rows = ["\\begin{tabular}{llcccccc}", "\\toprule",
-        "Data & Model & Hard share & Explained (legit bg) & Explained (train bg) & Actual & Comp.\\ top / random & Suff.\\ top / random \\\\",
+        "Data & Model & Costly share & Explained (legit bg) & Explained (train bg) & Actual & Comp.\\ top / random & Suff.\\ top / random \\\\",
         "\\midrule"]
 LAB = {"all": "All features", "gwo": "GWO-RF", "retrained": "Retrained", "veto": "Veto"}
 
@@ -137,65 +166,91 @@ rows += ["\\bottomrule", "\\end{tabular}"]
 write("xai.tex", rows)
 
 # ---------------------------------------------------------------- ceiling (with the range over the binning on Hannousse)
-bins_ = {b: pd.read_csv(f) for b, f in ((5, "results_ceiling_b5.csv"), (10, "results_ceiling_b10.csv"))}
 rows = ["\\begin{tabular}{llccccc}", "\\toprule",
-        "Data & Cap & Ceiling $R^\\star$ & Range, 5--10 bins & Lookup (held out) & Veto alone & Cascade certified \\\\", "\\midrule"]
+        "Data & Cap & $R^\\star$ (all values) & $R^\\star$ (7 bins) & Lookup & Veto alone & Cascade certified \\\\", "\\midrule"]
 for di, d in enumerate(NAME):
     for ai, a in enumerate([0.01, 0.02, 0.05]):
         o = per_seed(ceil, data=d, alpha=a)
         v = per_seed(cfr, data=d, alpha=a, model="veto only")
         c = per_seed(jt, data=d, alpha=a, model="all + veto (joint)")
-        if d.startswith("hannousse"):
-            vals = [ci(per_seed(bins_[b], data=d, alpha=a).oracle)[0] for b in (5, 10)] + [ci(o.oracle)[0]]
-            rng_txt = f"{min(vals):.0f}--{max(vals):.0f}"
-        else:
-            rng_txt = "--"  # discrete features: no binning
-        rows.append(f"{NAME[d] if ai == 0 else ''} & {int(a * 100)}\\% & {cell(o.oracle)} & {rng_txt} & {cell(o.recall)} & "
-                    f"{cell(v.tpr_attack) if len(v) else '--'} & {cell(c.certified)} \\\\")
+        rows.append(f"{NAME[d] if ai == 0 else ''} & {int(a * 100)}\\% & {cell(o.oracle)} & "
+                    f"{cell(o.oracle7) if d.startswith('hannousse') else '--'} & {cell(o.np_recall)} & "
+                    f"{cell(v.tpr_attack) if len(v) else cell(per_seed(pd.read_csv(H / 'results_r3_beta.csv'), data=d, alpha=a, beta=0.0).certified)} & {cell(c.certified)} \\\\")
     if di < 3:
         rows.append("\\midrule")
 rows += ["\\bottomrule", "\\end{tabular}"]
 write("ceiling.tex", rows)
 
-# ---------------------------------------------------------------- hypotheses and Holm
-d1 = per_seed(np_, data="uci", protocol="all", alpha=0.05, model="paper default 0.5")
-q1 = d1.clean.values - d1.acc_attack.values
-cas = per_seed(np_, data="hannousse-age+rank", protocol="all", alpha=0.05, model="all + veto")
-sin = per_seed(np_, data="hannousse-age+rank", protocol="all", alpha=0.05, model="gwo")
-q2 = cas.tpr_attack.values - sin.tpr_attack.values
-x3 = per_seed(xai, data="hannousse-age+rank", model="gwo", background="train")
-q3 = x3.explained.values - x3.actual.values
-r4 = per_seed(cfr, data="hannousse-age+rank", alpha=0.05, model="retrained").tpr_attack.values
-q4 = r4 - cas.tpr_attack.values
-P = {"H1": p_one_sided(q1, 10.0, "greater"), "H2": p_one_sided(q2, 5.0, "greater"),
-     "H3": p_one_sided(q3, 10.0, "greater"), "H4": p_one_sided(q4, 2.0, "less")}
-order = sorted(P, key=P.get)
-adj, run_max = {}, 0.0
-for i, h in enumerate(order):
-    run_max = max(run_max, min(1.0, P[h] * (len(P) - i)))
-    adj[h] = run_max
-rows = ["\\begin{tabular}{llccc}", "\\toprule", "Hypothesis & Quantity (per seed) & Estimate (pp) & $p$ & Holm $p$ \\\\", "\\midrule"]
-SPEC = {"H1": ("UCI, accuracy lost to the attack (published model)", q1), "H2": ("Hannousse, cascade minus GWO-RF attacked recall", q2),
-        "H3": ("Hannousse, explained minus actual survival (train bg)$^\\dagger$", q3), "H4": ("Hannousse, retrained minus cascade attacked recall", q4)}
-for h in ["H1", "H2", "H3", "H4"]:
-    m, hw = ci(SPEC[h][1])
-    f = lambda p: "$<0.001$" if p < 0.001 else f"{p:.3f}"
-    rows.append(f"{h} & {SPEC[h][0]} & ${m:.1f}\\pm{hw:.1f}$ & {f(P[h])} & {f(adj[h])} \\\\")
+# ---------------------------------------------------------------- Round 3: budget share and hosting platforms
+r3 = pd.read_csv(H / "results_r3_beta.csv")
+rows = ["\\begin{tabular}{llcccccc}", "\\toprule",
+        " & & \\multicolumn{3}{c}{Clean accuracy} & \\multicolumn{3}{c}{Certified recall} \\\\",
+        "Data & Cap & $\\beta=0$ & $\\beta=\\frac12$ & $\\beta=1$ & $\\beta=0$ & $\\beta=\\frac12$ & $\\beta=1$ \\\\", "\\midrule"]
+for di, d in enumerate(NAME):
+    for ai, a in enumerate([0.01, 0.02, 0.05]):
+        s_ = [per_seed(r3, data=d, alpha=a, beta=b) for b in (0.0, 0.5, 1.0)]
+        mark = "$^\\ast$" if s_[1].switched_off.any() else ""
+        rows.append(f"{NAME[d] if ai == 0 else ''} & {int(a * 100)}\\%{mark} & " + " & ".join(cell(x.clean) for x in s_)
+                    + " & " + " & ".join(cell(x.certified) for x in s_) + " \\\\")
+    if di < 3:
+        rows.append("\\midrule")
 rows += ["\\bottomrule", "\\end{tabular}"]
-write("hypotheses.tex", rows)
+write("beta.tex", rows)
+hp = json.load(open(H / "results_r3_macros.json"))
+for k_, v_ in hp.items():
+    macro(k_, v_)
+
+# ---------------------------------------------------------------- planned tests, as registered and leak-free; then descriptive rows
+HN = "hannousse-age+rank"
+LABELS = [("C1", "Cascade minus single model, attacked recall, 5\\%", 5.0), ("C2", "Cascade minus mimicry forest, attacked recall, 5\\%", 2.0),
+          ("C3", "Cascade minus retrained forest, attacked recall, 5\\%", 2.0), ("C4", "Cascade minus single model, accuracy under attack, 2\\%", 0.0)]
+
+
+def family(folder):
+    j_, c_ = pd.read_csv(folder / "results_joint.csv"), pd.read_csv(folder / "results_cfr.csv")
+    m_ = pd.read_csv(folder.parent / (folder.name + "m") / "results_cfr.csv")
+    g = lambda df, a_, model, **kw: per_seed(df, data=HN, alpha=a_, model=model, **kw)
+    cas, c2 = g(j_, 0.05, CASC), g(j_, 0.02, CASC)
+    q = [cas.tpr_attack.values - g(j_, 0.05, "all").tpr_attack.values,
+         cas.tpr_attack.values - g(m_, 0.05, "retrained", base="all").tpr_attack.values,
+         cas.tpr_attack.values - g(c_, 0.05, "retrained", base="all").tpr_attack.values,
+         c2.acc_attack.values - g(j_, 0.02, "all").acc_attack.values]
+    p = [p_one_sided(x, m, "greater") for x, (_, _, m) in zip(q, LABELS)]
+    adj, run_max = [None] * 4, 0.0
+    for i, h in enumerate(np.argsort(p)):
+        run_max = max(run_max, min(1.0, p[h] * (4 - i)))
+        adj[h] = run_max
+    return q, p, adj
+
+
+f = lambda p: "$<0.001$" if p < 0.001 else f"{p:.3f}"
+reg, free = family(S), family(H)
+gwo = pd.read_csv(S / "results_r6_gwo.csv")
+g1 = per_seed(gwo, data="uci", rule="default 0.5")
+q1 = g1.clean.values - g1.acc_attack.values
+macro("allTestsPass", "yes" if max(reg[2] + free[2]) < 0.05 else "no")
+for line in (S / "results_r6.txt").read_text().splitlines():  # domain bootstrap, day-level age
+    m_ = re.match(r"(C\d): mean [\d.-]+, pooled 95% \[([\d.-]+), ([\d.-]+)\], seeds with lower bound above \d+: (\d+/\d+)", line)
+    if m_:
+        w_ = {"C1": "One", "C2": "Two", "C3": "Three", "C4": "Four"}[m_.group(1)]
+        macro(f"boot{w_}", f"{(float(m_.group(3)) - float(m_.group(2))) / 2:.1f}"); macro(f"bootSeeds{w_}", m_.group(4))
+assert max(reg[2]) < 0.05, "a registered test failed: the text must say so"
+macro("hOneLoss", f"{ci(q1)[0]:.1f}")
+macro("pmnote", "$\\pm$ is a 95\\% Nadeau--Bengio half-width.")
 
 # ---------------------------------------------------------------- numbers quoted in the text
 def mv(df, col, **sel):
     return ci(per_seed(df, **sel)[col])[0]
+d1 = per_seed(np_, data="uci", protocol="all", alpha=0.05, model="paper default 0.5")
 macro("uciDefaultClean", f"{mv(np_, 'clean', data='uci', protocol='all', alpha=0.05, model='paper default 0.5'):.1f}")
 macro("uciDefaultAtt", f"{mv(np_, 'acc_attack', data='uci', protocol='all', alpha=0.05, model='paper default 0.5'):.1f}")
-macro("uciDefaultDrop", f"{ci(q1)[0]:.1f}")
+macro("uciDefaultDrop", f"{ci(d1.clean.values - d1.acc_attack.values)[0]:.1f}")
 for key, d in (("Hann", "hannousse-age+rank"), ("Uci", "uci"), ("Dedup", "ucidedup")):
     macro(f"single{key}Att", f"{mv(np_, 'acc_attack', data=d, protocol='all', alpha=0.05, model='gwo'):.1f}")
-    macro(f"casc{key}Att", f"{mv(np_, 'acc_attack', data=d, protocol='all', alpha=0.05, model='all + veto'):.1f}")
-    macro(f"casc{key}Cert", f"{mv(np_, 'certified', data=d, protocol='all', alpha=0.05, model='all + veto'):.1f}")
-    macro(f"gain{key}", f"{mv(np_, 'acc_attack', data=d, protocol='all', alpha=0.05, model='all + veto') - mv(np_, 'acc_attack', data=d, protocol='all', alpha=0.05, model='gwo'):.1f}")
-macro("hTwoDiff", f"{ci(q2)[0]:.1f}")
+    macro(f"casc{key}Att", f"{mv(jt, 'acc_attack', data=d, alpha=0.05, model=CASC):.1f}")
+    macro(f"casc{key}Cert", f"{mv(jt, 'certified', data=d, alpha=0.05, model=CASC):.1f}")
+    macro(f"gain{key}", f"{mv(jt, 'acc_attack', data=d, alpha=0.05, model=CASC) - mv(np_, 'acc_attack', data=d, protocol='all', alpha=0.05, model='all'):.1f}")
+macro("hTwoDiff", f"{ci(free[0][0])[0]:.1f}")
 for a in (1, 2, 5):
     for key, d in (("Hann", "hannousse-age+rank"), ("HannIdx", "hannousse-age+rank+index"), ("Uci", "uci")):
         s_all = mv(jt, "acc_attack", data=d, alpha=a / 100, model="all")
@@ -225,14 +280,12 @@ macro("vetoAloneHannFive", f"{mv(cfr, 'tpr_attack', data='hannousse-age+rank', a
 macro("vetoAloneUciFive", f"{mv(cfr, 'tpr_attack', data='uci', alpha=0.05, model='veto only'):.1f}")
 macro("ceilHannFive", f"{mv(ceil, 'oracle', data='hannousse-age+rank', alpha=0.05):.1f}")
 macro("ceilUciFive", f"{mv(ceil, 'oracle', data='uci', alpha=0.05):.1f}")
+macro("ceilHannFiveCoarse", f"{mv(ceil, 'oracle7', data='hannousse-age+rank', alpha=0.05):.1f}")
+macro("lookHannFive", f"{mv(ceil, 'np_recall', data='hannousse-age+rank', alpha=0.05):.1f}")
 macro("ceilHannOne", f"{mv(ceil, 'oracle', data='hannousse-age+rank', alpha=0.01):.1f}")
 macro("certHannFive", f"{mv(jt, 'certified', data='hannousse-age+rank', alpha=0.05, model='all + veto (joint)'):.1f}")
 macro("certHannOne", f"{mv(jt, 'certified', data='hannousse-age+rank', alpha=0.01, model='all + veto (joint)'):.1f}")
 macro("certUciFive", f"{mv(jt, 'certified', data='uci', alpha=0.05, model='all + veto (joint)'):.1f}")
-for k in P:
-    w = {"H1": "One", "H2": "Two", "H3": "Three", "H4": "Four"}[k]  # macro names cannot hold digits
-    macro(f"pHyp{w}", "$<0.001$" if P[k] < 0.001 else f"{P[k]:.3f}")
-    macro(f"pHolmHyp{w}", "$<0.001$" if adj[k] < 0.001 else f"{adj[k]:.3f}")
 # explanation audit: Hannousse GWO-RF, both backgrounds
 for bg in ("legit", "train"):
     s = per_seed(xai, data="hannousse-age+rank", model="gwo", background=bg)
@@ -266,7 +319,7 @@ for di, d in enumerate(DS3):
     for mi, m in enumerate(["published GWO-RF", "all features, NP 5%"]):
         c = lambda var, k: cell(per_seed(e1, data=d, model=m, variant=var, k=k).drop_random)
         ad = cell(per_seed(e1, data=d, model=m, variant="any", k=1).drop_adaptive)
-        rows.append(f"{NAME[d] if mi == 0 else ''} & {m.replace('NP 5%', 'NP 5\\%')} & {c('any', 1)} & {c('any', 3)} & {c('any', 5)} & "
+        rows.append(f"{NAME[d] if mi == 0 else ''} & {m.replace('NP 5%', 'NP 5\\%').replace('published GWO-RF', 'GWO-RF, threshold 0.5')} & {c('any', 1)} & {c('any', 3)} & {c('any', 5)} & "
                     f"{c('forced', 1)} & {ad} \\\\")
     if di < 2:
         rows.append("\\midrule")
@@ -322,7 +375,7 @@ macro("eNineWorstHi", f"{worst[1][0] + worst[1][1]:.1f}")
 e6["gap_sub"] = e6.tamper_upper_sub - e6.tamper_lower_sub
 macro("eSixGapMax", f"{e6.gap_sub.max() * 100:.1f}")
 rows = ["\\begin{tabular}{llcccccc}", "\\toprule",
-        " & & \\multicolumn{3}{c}{5\\% cap} & \\multicolumn{3}{c}{2\\% cap, joint} \\\\",
+        " & & \\multicolumn{3}{c}{5\\% cap, split rule} & \\multicolumn{3}{c}{2\\% cap, single threshold} \\\\",
         "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}",
         "Data & $|F|$ & No fake & Tamper & Retrain & No fake & Tamper & Retrain \\\\", "\\midrule"]
 for di, d in enumerate(R_NAMES):
@@ -361,7 +414,6 @@ for tag, d in (("Uci", "uci"), ("Dedup", "ucidedup"), ("Hann", "hannousse-age+ra
         macro(f"eSixCells{tag}", f"{len(sel)}")
 
 # ---- violations next to the re-split null (parsed from results_joint.txt)
-import re
 vio = []
 cur_d = cur_a = None
 for line in Path("results_joint.txt").read_text().splitlines()[2:]:
@@ -401,28 +453,181 @@ worstv = vio.sort_values("p").iloc[0]
 macro("violWorstK", f"{worstv.k}"); macro("violWorstNull", f"{worstv.null * 100:.1f}"); macro("violWorstExp", f"{worstv.null * 20:.1f}")
 macro("violExpChance", f"{len(vio) * 0.05:.0f}")
 
-# ---- ceiling: range over the binning
-rng_ = {}
-for b, f in ((5, "results_ceiling_b5.csv"), (7, "results_ceiling.csv"), (10, "results_ceiling_b10.csv")):
-    for d, a in ((d_, a_) for d_ in ("hannousse-age+rank", "hannousse-age+rank+index") for a_ in (0.01, 0.02, 0.05)):
-        rng_[(b, d, a)] = ci(per_seed(pd.read_csv(f), data=d, alpha=a).oracle)[0]
-for tag, d in (("Hann", "hannousse-age+rank"), ("HannIdx", "hannousse-age+rank+index")):
-    for a, w in ((0.01, "One"), (0.02, "Two"), (0.05, "Five")):
-        v_ = [rng_[(b, d, a)] for b in (5, 7, 10)]
-        macro(f"ceil{tag}{w}Lo", f"{min(v_):.1f}"); macro(f"ceil{tag}{w}Hi", f"{max(v_):.1f}")
 
 # ---- GWO kept the hard signals (Hannousse age+rank, 5%, per-component split)
-cols_h = list(pd.read_csv("../data_external/hannousse/dataset_B_05_2020.csv", nrows=1).drop(columns=["url", "status", "web_traffic"]).columns)
+cols_h = list(pd.read_csv(CODE.parent / "data_external/hannousse/dataset_B_05_2020.csv", nrows=1).drop(columns=["url", "status", "web_traffic"]).columns)
 ia, ir = cols_h.index("domain_age"), cols_h.index("page_rank")
-kept = {s_: bool(np.load(f"runs/hannousse-age+rank_{s_}.npz")["gwo_mask"][[ia, ir]].all()) for s_ in range(20)}
+kept = {s_: bool(np.load(H / f"runs/hannousse-age+rank_{s_}.npz")["gwo_mask"][[ia, ir]].all()) for s_ in range(20)}
 macro("gwoKeptSeeds", f"{sum(kept.values())}")
 for name_, sel in (("Kept", True), ("Not", False)):
     sd = [s_ for s_, f_ in kept.items() if f_ == sel]
     g_ = np_[(np_.data == "hannousse-age+rank") & (np_.protocol == "all") & (np_.alpha == 0.05) & (np_.seed.isin(sd))]
-    sg, cg = g_[g_.model == "gwo"], g_[g_.model == "gwo + veto"]
+    sg, cg = g_[g_.model == "gwo"], jt[(jt.data == "hannousse-age+rank") & (jt.alpha == 0.05) & (jt.seed.isin(sd)) & (jt.model == CASC_GWO)]
     macro(f"gwo{name_}Single", f"{sg.tpr_attack.mean() * 100:.1f}")
     macro(f"gwo{name_}Gain", f"{(cg.acc_attack.values - sg.acc_attack.values).mean() * 100:.1f}")
 
+# ---------------------------------------------------------------- supplementary tables (day-level age, from SECONDARY)
+NM = {"uci": "UCI", "ucidedup": "UCI dedup", "hannousse-age+rank": "Hannousse (age, rank)",
+      "hannousse-age+rank+index": "Hannousse (age, rank, index)"}
+
+
+def table(name, spec, head, body):
+    write(name, [f"\\begin{{tabular}}{{{spec}}}", "\\toprule", head + " \\\\", "\\midrule", *body, "\\bottomrule", "\\end{tabular}"])
+
+
+pct = lambda x: f"{100 * x:.1f}"
+# false positives by stratum (Hannousse age+rank, 5%)
+st = pd.read_csv(S / "results_r6_strata.csv").query("data == 'hannousse-age+rank' and alpha == 0.05")
+keys = [("rank", "0"), ("rank", "1-3"), ("rank", ">=4"), ("age", "<1y"), ("age", "1-5y"), ("age", ">=5y"), ("age", "unknown"),
+        ("tld", "com/net/org"), ("tld", "country"), ("tld", "other")]
+lab = {">=4": "$\\ge 4$", "<1y": "under 1 year", "1-5y": "1--5 years", ">=5y": "5 years or more"}
+body = []
+for k, v in keys:
+    r = {m: st[(st.model == m) & (st.stratum == k) & (st.value == v)].iloc[0] for m in ("cascade", "veto alone")}
+    body.append(f"{ {'rank': 'Page rank', 'age': 'Domain age', 'tld': 'Ending'}[k]} {lab.get(v, v)} & {int(r['cascade'].n)} & "
+                + " & ".join(f"{r[m].fpr:.1f} [{r[m].lo:.1f}, {r[m].hi:.1f}]" for m in ("cascade", "veto alone")) + " \\\\")
+table("strata.tex", "lrcc", "Legitimate test pages & Pages & Cascade FPR (\\%) & Veto alone FPR (\\%)", body)
+g_ = lambda m, k, v: st[(st.model == m) & (st.stratum == k) & (st.value == v)].fpr.iloc[0]
+macro("strataRankZero", f"{g_('cascade', 'rank', '0'):.1f}"); macro("strataRankHigh", f"{g_('cascade', 'rank', '>=4'):.1f}")
+macro("strataYoung", f"{g_('cascade', 'age', '<1y'):.1f}"); macro("strataRankZeroVeto", f"{g_('veto alone', 'rank', '0'):.1f}")
+# missing lookups
+mi = pd.read_csv(S / "results_r6_missing.csv")
+mg = mi.groupby(["data", "alpha", "policy", "p"])[["certified", "fpr"]].mean()
+body = []
+for d_ in ("uci", "hannousse-age+rank", "hannousse-age+rank+index"):
+    for pol in ("fail-open", "impute unknown"):
+        if (d_, 0.05, pol) in mg.index.droplevel("p"):
+            body.append(f"{NM[d_]} & {pol} & " + " & ".join(f"{pct(mg.loc[(d_, 0.05, pol, q)].certified)} / {pct(mg.loc[(d_, 0.05, pol, q)].fpr)}"
+                                                          for q in (0.1, 0.2, 0.3)) + " \\\\")
+table("missing.tex", "llccc", "Data & Policy & 10\\% missing & 20\\% & 30\\%", body)
+for q, w in ((0.1, "Ten"), (0.3, "Thirty")):
+    macro(f"missOpen{w}", pct(mg.loc[("hannousse-age+rank", 0.05, "fail-open", q)].certified))
+    macro(f"missImputeFpr{w}", pct(mg.loc[("hannousse-age+rank", 0.05, "impute unknown", q)].fpr))
+# leave-one-out vetoes
+lo = pd.read_csv(S / "results_loo.csv").query("alpha == 0.05")
+body = []
+for d_ in NM:
+    g = lo[lo.data == d_].groupby("model")[["certified", "one_faked", "clean"]].mean()
+    body.append(f"{NM[d_]} & {pct(g.loc['single veto'].one_faked)} & {pct(g.loc['leave-one-out'].one_faked)} & "
+                f"{pct(g.loc['known signal dropped'].one_faked)} & {pct(g.loc['single veto'].certified)} / {pct(g.loc['leave-one-out'].certified)} & "
+                f"{pct(g.loc['single veto'].clean)} / {pct(g.loc['leave-one-out'].clean)} \\\\")
+    if d_ == "hannousse-age+rank+index":
+        macro("looIdx", pct(g.loc["leave-one-out"].one_faked)); macro("looIdxKnown", pct(g.loc["known signal dropped"].one_faked))
+table("loo.tex", "lccccc", "Data & One veto & Leave-one-out & Signal known & Nothing faked (one / LOO) & Clean (one / LOO)", body)
+# learners: random forest, XGBoost, monotone XGBoost
+xg = pd.read_csv(S / "results_xgb.csv")
+xm = xg.groupby(["data", "alpha", "kind", "model"])[["clean", "attacked", "certified"]].mean()
+body = []
+for d_ in NM:
+    for a_ in (0.01, 0.05):
+        for model in ("random forest", "xgboost", "monotone xgboost"):
+            one, cas_ = xm.loc[(d_, a_, "single", model)], xm.loc[(d_, a_, "cascade", model)]
+            body.append(f"{NM[d_]} & {int(a_ * 100)}\\% & {model} & {pct(one.clean)} & {pct(one.attacked)} & {pct(cas_.clean)} & {pct(cas_.attacked)} \\\\")
+table("learners.tex", "lllcccc", "Data & Cap & Base model & Single: clean & attacked & Cascade: clean & attacked", body)
+# host-only baseline
+ho = pd.read_csv(S / "results_r6_hostonly.csv").groupby(["data", "alpha"])[["clean", "fpr", "attacked"]].mean()
+body = [f"{NM[d_]} & {int(a_ * 100)}\\% & {pct(r.clean)} & {pct(r.fpr)} & {pct(r.attacked)} \\\\" for (d_, a_), r in ho.iterrows()]
+table("hostonly.tex", "llccc", "Data & Cap & Clean accuracy & FPR & Attacked recall", body)
+# cost of raising the signals
+co = pd.read_csv(S / "results_cost.csv").query("alpha == 0.05").groupby(["years", "rank"]).certified.mean()
+body = [f"{y_:g} & " + " & ".join(pct(co.loc[(y_, r_)]) for r_ in (0, 1, 2, 3)) + " \\\\" for y_ in (0, 0.5, 1, 2, 5, 10)]
+table("cost.tex", "ccccc", "Years of domain age added & rank $+0$ & $+1$ & $+2$ & $+3$", body)
+macro("costNone", pct(co.loc[(0, 0)])); macro("costHalfYear", pct(co.loc[(0.5, 0)])); macro("costFiveYears", pct(co.loc[(5, 0)]))
+macro("costRankOne", pct(co.loc[(0, 1)]))
+# ordinary sites (veto alone, whole budget and its split share), day and year age
+r7 = pd.read_csv(H / "results_r7.csv")
+sel = lambda model, r_, grp: r7[(r7.model == model) & (r7.rounding == r_) & (r7.alpha == 0.05) & (r7.group == grp)
+                                & (r7.age == ("run" if model == "cascade" else "years"))]
+ROUND = ("isotonic", "neighbour draw")
+body = []
+for grp in ("blogspot", "other sites", "other, rank 0", "other, rank 1-3", "other, rank >=4", "other, age unknown"):
+    n = int(sel("cascade", "isotonic", grp).n.iloc[0])
+    vals = [sel(m_, r_, grp).flagged.mean() for m_ in ("cascade", "veto alone") for r_ in ROUND]
+    body.append(f"{grp.replace('>=', '$\\ge$ ')} & {n} & " + " & ".join(pct(v) for v in vals) + " \\\\")
+body.append("\\midrule\ndataset legitimate test pages & -- & " + " & ".join(
+    pct(sel(m_, r_, "other sites").hannousse_legit.mean()) for m_ in ("cascade", "veto alone") for r_ in ROUND) + " \\\\")
+table("ordinary.tex", "lrcccc", " & & \\multicolumn{2}{c}{Cascade (veto side)} & \\multicolumn{2}{c}{Veto alone} \\\\\nSites & $n$ & "
+      "isotonic & neighbour & isotonic & neighbour", body)
+both_ = [sel("cascade", r_, "other sites").flagged.mean() for r_ in ROUND]
+macro("ordLo", pct(min(both_))); macro("ordHi", pct(max(both_)))
+macro("ordDataset", pct(sel("cascade", "isotonic", "other sites").hannousse_legit.mean()))
+macro("ordRankZero", pct(sel("cascade", "isotonic", "other, rank 0").flagged.mean()))
+av = [sel("veto alone", r_, "other sites").flagged.mean() for r_ in ROUND]
+macro("ordVetoLo", pct(min(av))); macro("ordVetoHi", pct(max(av)))
+macro("ordVetoDataset", pct(sel("veto alone", "isotonic", "other sites").hannousse_legit.mean()))
+macro("ordVetoRankZero", pct(sel("veto alone", "isotonic", "other, rank 0").flagged.mean()))
+
+# minimum calibration size beside what the data gave
+nc = pd.read_csv(H / "results_joint.csv").groupby("data").n_cal.min()
+body = [f"{int(a_ * 100)}\\% & {int(np.ceil(np.log(0.05) / np.log(1 - a_)))} & {int(np.ceil(np.log(0.025) / np.log(1 - a_ / 2)))} \\\\"
+        for a_ in (0.01, 0.02, 0.05)]
+table("mincal.tex", "ccc", "Cap & Joint rule & Split rule", body)
+for d_, w_ in (("uci", "Uci"), ("ucidedup", "Dedup"), ("hannousse-age+rank", "Hann")):
+    macro(f"nCal{w_}", f"{int(nc[d_])}")
+
+# ---------------------------------------------------------------- numbers that used to be typed by hand
+cas5 = lambda d_, m_: per_seed(jt, data=d_, alpha=0.05, model=m_)
+macro("cascRowGap", f"{max(abs(ci(cas5(d_, CASC).tpr_attack)[0] - ci(cas5(d_, CASC_GWO).tpr_attack)[0]) for d_ in ('uci', 'ucidedup', HN)):.1f}")
+fprs = [ci(cas5(d_, m_).fpr)[0] for d_ in ("uci", "ucidedup", HN) for m_ in (CASC, CASC_GWO)]
+macro("cascFprLo", f"{min(fprs):.1f}"); macro("cascFprHi", f"{max(fprs):.1f}")
+cm = per_seed(cfr, data=HN, alpha=0.05, model="retrained, clean matched")
+macro("matchTpr", f"{ci(cm.tpr_attack)[0]:.1f}"); macro("matchFpr", f"{ci(cm.fpr)[0]:.1f}")
+xg_ = per_seed(xai, data=HN, model="gwo", background="legit")
+macro("xaiCompTop", f"{ci(xg_.comprehensiveness_top)[0]:.0f}"); macro("xaiCompRandom", f"{ci(xg_.comprehensiveness_random)[0]:.0f}")
+xv_ = per_seed(xai, data=HN, model="veto", background="legit")
+macro("xaiVetoExplained", f"{ci(xv_.explained)[0]:.1f}"); macro("xaiVetoActual", f"{ci(xv_.actual)[0]:.1f}")
+g1_ = per_seed(gwo, data="uci", rule="default 0.5")
+macro("hOneAttacked", f"{ci(g1_.attacked)[0]:.1f}"); assert ci(g1_.attacked)[0] < 1, "the text says under 1%"
+sp_ = per_seed(np_, data=HN, protocol="all", alpha=0.05, model="all + veto")
+macro("splitCertHann", f"{ci(sp_.certified)[0]:.1f}")
+for d_ in ("uci", "ucidedup", HN):
+    for m_ in (CASC, CASC_GWO):
+        r_ = per_seed(jt, data=d_, alpha=0.05, model=m_)
+        assert np.allclose(r_.tpr_attack, r_.certified), ("attacked differs from certified", d_, m_)
+va_ = ci(per_seed(cfr, data=HN, alpha=0.05, model="veto only").tpr_attack)[0]
+if H.name == "v3":  # the day-level data fail this because of the date leak
+    assert float(NUMS["hostFlag"]) < va_, "hosted pages are flagged more often than average: rewrite the hosting paragraph"
+if (H / "runs").exists() and H.name == "v3":
+    assert va_ <= ci(per_seed(ceil, data=HN, alpha=0.05).oracle)[0], "veto alone exceeds the ceiling: explain in the text"
+macro("hOneClean", f"{ci(per_seed(gwo, data='uci', rule='default 0.5').clean)[0]:.1f}")
+# the text states a gain at the 1% cap: fail loudly if the headline data no longer support it
+one_ = per_seed(jt, data=HN, alpha=0.01, model=CASC).acc_attack.values - per_seed(jt, data=HN, alpha=0.01, model="all").acc_attack.values
+if H.name == "v3":
+    assert ci(one_)[0] - ci(one_)[1] <= 0, "the 1% gain is now established: the text says it is not"
+macro("gainOneHalf", f"{ci(one_)[1]:.1f}")
+# web-archive host age (R5-B, wayback only) and ordinary sites (R7)
+r5 = (CODE / "results_r5_age.txt").read_text().split("== as of 2019-11-01")[0]
+m_ = re.search(r"PSL subdomain +wayback +< 90d +phish +([\d.]+) +legit +([\d.]+)", r5)
+macro("hostArchPhish", m_.group(1)); macro("hostArchLegit", m_.group(2))
+r7t = (S / "results_r7.txt").read_text()
+macro("ordArchBlog", re.search(r"blogspot: <30d [\d.]+, <90d ([\d.]+)", r7t).group(1))
+
+# ---------------------------------------------------------------- statistics of the main comparisons (against zero, Holm)
+mimh = pd.read_csv(H.parent / (H.name + "m") / "results_cfr.csv")
+jv = lambda a_, m_, col: per_seed(jt, data=HN, alpha=a_, model=m_)[col].values
+cmp_ = [("Attacked recall, single model, 5\\%", jv(0.05, CASC, "tpr_attack") - jv(0.05, "all", "tpr_attack")),
+        ("Attacked recall, mimicry forest, 5\\%", jv(0.05, CASC, "tpr_attack") - per_seed(mimh, data=HN, alpha=0.05, model="retrained", base="all").tpr_attack.values),
+        ("Attacked recall, retrained forest, 5\\%", jv(0.05, CASC, "tpr_attack") - per_seed(cfr, data=HN, alpha=0.05, model="retrained", base="all").tpr_attack.values)]
+cmp_ += [(f"Accuracy under attack, single model, {a_}\\%", jv(a_ / 100, CASC, "acc_attack") - jv(a_ / 100, "all", "acc_attack")) for a_ in (5, 2, 1)]
+pv = [p_one_sided(q, 0.0, "greater") for _, q in cmp_]
+adj_, run_max = [None] * len(pv), 0.0
+for i, h in enumerate(np.argsort(pv)):
+    run_max = max(run_max, min(1.0, pv[h] * (len(pv) - i)))
+    adj_[h] = run_max
+assert max(adj_[:-1]) < 0.05, "a main comparison is not significant: change the text"  # last = gain at the 1% cap
+assert H.name != "v3" or adj_[-1] >= 0.05, "the 1% comparison is now significant: change the text"
+macro("gainOneP", f"{adj_[-1]:.3f}")
+body = []
+for (label, q), p_ in zip(cmp_, adj_):
+    m, hw = ci(q)
+    body.append(f"{label} & ${m:.1f}\\pm{hw:.1f}$ & {'$<0.001$' if p_ < 0.001 else f'{p_:.3f}'} \\\\")
+write("stats.tex", ["\\begin{tabular}{lcc}", "\\toprule", "Cascade minus comparator & Difference (pp) & Holm $p$ \\\\", "\\midrule", *body,
+                    "\\bottomrule", "\\end{tabular}"])
+
+jd = pd.read_csv(S / "results_joint.csv")  # day-level age, for the coding comparison
+macro("certHannDay", f"{ci(per_seed(jd, data=HN, alpha=0.05, model=CASC).certified)[0]:.1f}")
+hoo = pd.read_csv(S / "results_r6_hostonly.csv")
+macro("hostOnlyIdx", f"{ci(per_seed(hoo, data='hannousse-age+rank+index', alpha=0.05).attacked)[0]:.1f}")
+
 (OUT / "numbers.tex").write_text("\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in NUMS.items()) + "\n")
-print(pd.Series(P).round(5).to_dict(), {k: round(v, 5) for k, v in adj.items()})
 print(len(NUMS), "numbers;", sorted(p.name for p in OUT.iterdir()))

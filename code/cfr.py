@@ -5,6 +5,7 @@ EXPERIMENTS.md: reachable-set augmentation (mutable columns copied from legitima
     python3 cfr.py run SEED [SEED ...]     saves runs/cfr_<data>_<seed>.npz  (needs run_np.py's runs/)
     python3 cfr.py report                  results_cfr.{csv,txt}
 """
+import os
 import sys
 import time
 from pathlib import Path
@@ -20,7 +21,8 @@ from np_threshold import jitter, np_threshold
 from run_np import ALPHAS, DELTA, forest, mean_ci
 
 # the registered recipe (v1). v2 / v3 (see EXPERIMENTS.md): COPIES 10 / 30, HELD 0 / 0.1, more rounds, tuned forest
-MIN_ROUNDS, MAX_ROUNDS, PATIENCE, PER_ROUND, COPIES, HELD, RUNS = 5, 5, 2, 1000, 0, 0.0, Path("runs")
+MIN_ROUNDS, MAX_ROUNDS, PATIENCE, PER_ROUND, HELD, RUNS = 5, 5, 2, 1000, 0.0, Path("runs")
+COPIES = int(os.environ.get("CFR_COPIES", 0))  # >0: the mimicry-augmented forest (EXPERIMENTS.md, Round 4)
 USE = {"uci", "ucidedup", "hannousse-age+rank"}
 
 

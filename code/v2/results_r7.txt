@@ -1,0 +1,138 @@
+                                                          flagged  hannousse_legit    n
+model      rounding       age   alpha group                                            
+cascade    isotonic       run   0.010 blogspot                0.0              0.2  300
+                                      other sites             2.0              0.2  300
+                                      other, age unknown      0.0              0.2  117
+                                      other, rank 0          11.2              0.2   47
+                                      other, rank 1-3         0.4              0.2  162
+                                      other, rank >=4         0.0              0.2   91
+                                0.020 blogspot                0.0              0.6  300
+                                      other sites             3.3              0.6  300
+                                      other, age unknown      0.0              0.6  117
+                                      other, rank 0          16.1              0.6   47
+                                      other, rank 1-3         1.5              0.6  162
+                                      other, rank >=4         0.0              0.6   91
+                                0.050 blogspot                0.0              1.9  300
+                                      other sites            14.0              1.9  300
+                                      other, age unknown     17.9              1.9  117
+                                      other, rank 0          71.1              1.9   47
+                                      other, rank 1-3         5.2              1.9  162
+                                      other, rank >=4         0.3              1.9   91
+           neighbour draw run   0.010 blogspot                0.0              0.2  300
+                                      other sites             1.8              0.2  300
+                                      other, age unknown      0.0              0.2  117
+                                      other, rank 0          10.5              0.2   56
+                                      other, rank 1-3         0.2              0.2  147
+                                      other, rank >=4         0.0              0.2   97
+                                0.020 blogspot                0.0              0.6  300
+                                      other sites             3.6              0.6  300
+                                      other, age unknown      0.0              0.6  117
+                                      other, rank 0          17.3              0.6   56
+                                      other, rank 1-3         1.4              0.6  147
+                                      other, rank >=4         0.0              0.6   97
+                                0.050 blogspot                0.0              1.9  300
+                                      other sites            15.3              1.9  300
+                                      other, age unknown     18.4              1.9  117
+                                      other, rank 0          73.0              1.9   56
+                                      other, rank 1-3         6.0              1.9  147
+                                      other, rank >=4         0.2              1.9   97
+veto alone isotonic       days  0.010 blogspot                0.0              0.4  300
+                                      other sites             2.8              0.4  300
+                                      other, age unknown      0.0              0.4  117
+                                      other, rank 0          14.0              0.4   47
+                                      other, rank 1-3         1.1              0.4  162
+                                      other, rank >=4         0.0              0.4   91
+                                0.020 blogspot                0.0              1.2  300
+                                      other sites             7.3              1.2  300
+                                      other, age unknown      5.0              1.2  117
+                                      other, rank 0          33.6              1.2   47
+                                      other, rank 1-3         3.6              1.2  162
+                                      other, rank >=4         0.2              1.2   91
+                                0.025 blogspot                0.0              1.5  300
+                                      other sites            10.0              1.5  300
+                                      other, age unknown     10.0              1.5  117
+                                      other, rank 0          48.0              1.5   47
+                                      other, rank 1-3         4.6              1.5  162
+                                      other, rank >=4         0.2              1.5   91
+                                0.050 blogspot                0.0              3.7  300
+                                      other sites            24.6              3.7  300
+                                      other, age unknown     24.1              3.7  117
+                                      other, rank 0          98.9              3.7   47
+                                      other, rank 1-3        16.4              3.7  162
+                                      other, rank >=4         0.7              3.7   91
+                          years 0.010 blogspot                0.0              0.4  300
+                                      other sites             1.9              0.4  300
+                                      other, age unknown      0.4              0.4  117
+                                      other, rank 0          10.9              0.4   47
+                                      other, rank 1-3         0.2              0.4  162
+                                      other, rank >=4         0.4              0.4   91
+                                0.020 blogspot                0.0              1.3  300
+                                      other sites            10.4              1.3  300
+                                      other, age unknown     12.4              1.3  117
+                                      other, rank 0          62.0              1.3   47
+                                      other, rank 1-3         0.7              1.3  162
+                                      other, rank >=4         0.8              1.3   91
+                                0.025 blogspot                0.0              1.7  300
+                                      other sites            13.5              1.7  300
+                                      other, age unknown     17.8              1.7  117
+                                      other, rank 0          78.3              1.7   47
+                                      other, rank 1-3         1.8              1.7  162
+                                      other, rank >=4         0.8              1.7   91
+                                0.050 blogspot                0.0              4.3  300
+                                      other sites            21.2              4.3  300
+                                      other, age unknown     21.4              4.3  117
+                                      other, rank 0          99.6              4.3   47
+                                      other, rank 1-3        10.0              4.3  162
+                                      other, rank >=4         0.9              4.3   91
+           neighbour draw days  0.010 blogspot                0.0              0.4  300
+                                      other sites             2.9              0.4  300
+                                      other, age unknown      0.0              0.4  117
+                                      other, rank 0          14.5              0.4   56
+                                      other, rank 1-3         1.1              0.4  147
+                                      other, rank >=4         0.0              0.4   97
+                                0.020 blogspot                0.0              1.2  300
+                                      other sites             8.0              1.2  300
+                                      other, age unknown      5.6              1.2  117
+                                      other, rank 0          35.4              1.2   56
+                                      other, rank 1-3         3.8              1.2  147
+                                      other, rank >=4         0.1              1.2   97
+                                0.025 blogspot                0.0              1.5  300
+                                      other sites            11.3              1.5  300
+                                      other, age unknown     11.5              1.5  117
+                                      other, rank 0          52.2              1.5   56
+                                      other, rank 1-3         4.9              1.5  147
+                                      other, rank >=4         0.1              1.5   97
+                                0.050 blogspot                0.0              3.7  300
+                                      other sites            25.8              3.7  300
+                                      other, age unknown     24.9              3.7  117
+                                      other, rank 0          99.1              3.7   56
+                                      other, rank 1-3        17.6              3.7  147
+                                      other, rank >=4         0.6              3.7   97
+                          years 0.010 blogspot                0.0              0.4  300
+                                      other sites             2.4              0.4  300
+                                      other, age unknown      0.5              0.4  117
+                                      other, rank 0          13.4              0.4   56
+                                      other, rank 1-3         0.2              0.4  147
+                                      other, rank >=4         0.2              0.4   97
+                                0.020 blogspot                0.0              1.3  300
+                                      other sites            11.4              1.3  300
+                                      other, age unknown     14.1              1.3  117
+                                      other, rank 0          63.8              1.3   56
+                                      other, rank 1-3         1.2              1.3  147
+                                      other, rank >=4         0.5              1.3   97
+                                0.025 blogspot                0.0              1.7  300
+                                      other sites            14.6              1.7  300
+                                      other, age unknown     19.4              1.7  117
+                                      other, rank 0          79.2              1.7   56
+                                      other, rank 1-3         2.2              1.7  147
+                                      other, rank >=4         0.5              1.7   97
+                                0.050 blogspot                0.0              4.3  300
+                                      other sites            23.0              4.3  300
+                                      other, age unknown     22.5              4.3  117
+                                      other, rank 0          99.5              4.3   56
+                                      other, rank 1-3        11.8              4.3  147
+                                      other, rank >=4         0.7              4.3   97
+
+archive first seen under N days before the as-of date, or never (%)
+blogspot: <30d 5.0, <90d 5.0, <365d 9.7 (n=300)
+own: <30d 8.7, <90d 9.0, <365d 18.3 (n=300)

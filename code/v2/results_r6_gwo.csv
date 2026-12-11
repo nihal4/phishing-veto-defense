@@ -1,0 +1,81 @@
+data,rule,seed,n_features,clean,acc_attack,attacked,features
+uci,default 0.5,0,9,0.9475587703435805,0.5340566606389391,0.0,shortining_service prefix_suffix having_sub_domain sslfinal_state url_of_anchor links_in_tags dnsrecord web_traffic links_pointing_to_page
+uci,NP 5%,0,9,0.9475587703435805,0.5340566606389391,0.0,shortining_service prefix_suffix having_sub_domain sslfinal_state url_of_anchor links_in_tags dnsrecord web_traffic links_pointing_to_page
+ucidedup,default 0.5,0,8,0.9305239179954442,0.44419134396355353,0.0,prefix_suffix sslfinal_state domain_registration_length url_of_anchor links_in_tags sfh on_mouseover links_pointing_to_page
+ucidedup,NP 5%,0,8,0.929384965831435,0.4646924829157175,0.0,prefix_suffix sslfinal_state domain_registration_length url_of_anchor links_in_tags sfh on_mouseover links_pointing_to_page
+uci,default 0.5,1,6,0.9258589511754068,0.5147679324894515,0.0,url_length prefix_suffix sslfinal_state url_of_anchor links_in_tags web_traffic
+uci,NP 5%,1,6,0.9282700421940928,0.5298372513562387,0.0,url_length prefix_suffix sslfinal_state url_of_anchor links_in_tags web_traffic
+ucidedup,default 0.5,1,8,0.9179954441913439,0.43507972665148065,0.0,url_length prefix_suffix sslfinal_state url_of_anchor sfh redirect web_traffic google_index
+ucidedup,NP 5%,1,8,0.8963553530751709,0.45785876993166286,0.0,url_length prefix_suffix sslfinal_state url_of_anchor sfh redirect web_traffic google_index
+uci,default 0.5,2,8,0.9367088607594937,0.5322483423749247,0.0,having_ip_address prefix_suffix having_sub_domain sslfinal_state request_url url_of_anchor redirect web_traffic
+uci,NP 5%,2,8,0.9361060880048222,0.5274261603375527,0.0,having_ip_address prefix_suffix having_sub_domain sslfinal_state request_url url_of_anchor redirect web_traffic
+ucidedup,default 0.5,2,5,0.9179954441913439,0.4510250569476082,0.0,prefix_suffix sslfinal_state url_of_anchor links_in_tags redirect
+ucidedup,NP 5%,2,5,0.9202733485193622,0.46583143507972663,0.0,prefix_suffix sslfinal_state url_of_anchor links_in_tags redirect
+uci,default 0.5,3,7,0.9324894514767933,0.5226039783001808,0.0,having_at_symbol prefix_suffix having_sub_domain sslfinal_state url_of_anchor web_traffic links_pointing_to_page
+uci,NP 5%,3,7,0.9264617239300783,0.5370705244122965,0.0,having_at_symbol prefix_suffix having_sub_domain sslfinal_state url_of_anchor web_traffic links_pointing_to_page
+ucidedup,default 0.5,3,4,0.9225512528473804,0.44760820045558086,0.0,prefix_suffix sslfinal_state url_of_anchor links_in_tags
+ucidedup,NP 5%,3,4,0.9145785876993167,0.46583143507972663,0.0,prefix_suffix sslfinal_state url_of_anchor links_in_tags
+uci,default 0.5,4,6,0.9240506329113924,0.5364677516576251,0.021768707482993196,having_sub_domain sslfinal_state request_url url_of_anchor links_in_tags web_traffic
+uci,NP 5%,4,6,0.9246534056660639,0.5394816154309825,0.021768707482993196,having_sub_domain sslfinal_state request_url url_of_anchor links_in_tags web_traffic
+ucidedup,default 0.5,4,11,0.9191343963553531,0.4419134396355353,0.0,prefix_suffix sslfinal_state request_url url_of_anchor links_in_tags sfh submitting_to_email age_of_domain dnsrecord web_traffic links_pointing_to_page
+ucidedup,NP 5%,4,11,0.908883826879271,0.4646924829157175,0.0,prefix_suffix sslfinal_state request_url url_of_anchor links_in_tags sfh submitting_to_email age_of_domain dnsrecord web_traffic links_pointing_to_page
+uci,default 0.5,5,6,0.9397227245328511,0.5189873417721519,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor sfh web_traffic
+uci,NP 5%,5,6,0.9330922242314648,0.5340566606389391,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor sfh web_traffic
+ucidedup,default 0.5,5,3,0.9179954441913439,0.44874715261959,0.0,prefix_suffix sslfinal_state url_of_anchor
+ucidedup,NP 5%,5,3,0.876993166287016,0.47380410022779046,0.0,prefix_suffix sslfinal_state url_of_anchor
+uci,default 0.5,6,3,0.9125979505726342,0.515370705244123,0.0,prefix_suffix sslfinal_state url_of_anchor
+uci,NP 5%,6,3,0.892706449668475,0.5352622061482821,0.0,prefix_suffix sslfinal_state url_of_anchor
+ucidedup,default 0.5,6,8,0.9236902050113895,0.44533029612756264,0.0,having_ip_address prefix_suffix sslfinal_state url_of_anchor links_in_tags popupwindow dnsrecord links_pointing_to_page
+ucidedup,NP 5%,6,8,0.9259681093394078,0.45558086560364464,0.0,having_ip_address prefix_suffix sslfinal_state url_of_anchor links_in_tags popupwindow dnsrecord links_pointing_to_page
+uci,default 0.5,7,4,0.9276672694394213,0.5274261603375527,0.0,prefix_suffix sslfinal_state url_of_anchor google_index
+uci,NP 5%,7,4,0.9168173598553345,0.5316455696202531,0.0,prefix_suffix sslfinal_state url_of_anchor google_index
+ucidedup,default 0.5,7,6,0.9202733485193622,0.45671981776765375,0.0,double_slash_redirecting prefix_suffix sslfinal_state https_token url_of_anchor links_in_tags
+ucidedup,NP 5%,7,6,0.9111617312072893,0.4783599088838269,0.0,double_slash_redirecting prefix_suffix sslfinal_state https_token url_of_anchor links_in_tags
+uci,default 0.5,8,5,0.9294755877034359,0.515370705244123,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor web_traffic
+uci,NP 5%,8,5,0.919831223628692,0.5304400241109102,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor web_traffic
+ucidedup,default 0.5,8,8,0.9179954441913439,0.44874715261959,0.0,url_length prefix_suffix having_sub_domain sslfinal_state url_of_anchor on_mouseover dnsrecord links_pointing_to_page
+ucidedup,NP 5%,8,8,0.9066059225512528,0.45785876993166286,0.0,url_length prefix_suffix having_sub_domain sslfinal_state url_of_anchor on_mouseover dnsrecord links_pointing_to_page
+uci,default 0.5,9,3,0.9138034960819771,0.5641952983725136,0.09387755102040816,sslfinal_state domain_registration_length url_of_anchor
+uci,NP 5%,9,3,0.895117540687161,0.5828812537673297,0.09387755102040816,sslfinal_state domain_registration_length url_of_anchor
+ucidedup,default 0.5,9,4,0.9168564920273349,0.4521640091116173,0.0,prefix_suffix sslfinal_state url_of_anchor links_pointing_to_page
+ucidedup,NP 5%,9,4,0.8883826879271071,0.4715261958997722,0.0,prefix_suffix sslfinal_state url_of_anchor links_pointing_to_page
+uci,default 0.5,10,9,0.9427365883062085,0.5292344786015672,0.0,prefix_suffix having_sub_domain sslfinal_state request_url url_of_anchor iframe web_traffic google_index links_pointing_to_page
+uci,NP 5%,10,9,0.9349005424954792,0.5370705244122965,0.0,prefix_suffix having_sub_domain sslfinal_state request_url url_of_anchor iframe web_traffic google_index links_pointing_to_page
+ucidedup,default 0.5,10,9,0.9236902050113895,0.4544419134396355,0.0,url_length shortining_service prefix_suffix sslfinal_state request_url url_of_anchor links_in_tags on_mouseover google_index
+ucidedup,NP 5%,10,9,0.9236902050113895,0.47266514806378135,0.0,url_length shortining_service prefix_suffix sslfinal_state request_url url_of_anchor links_in_tags on_mouseover google_index
+uci,default 0.5,11,5,0.9367088607594937,0.5171790235081374,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor web_traffic
+uci,NP 5%,11,5,0.9264617239300783,0.5358649789029536,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor web_traffic
+ucidedup,default 0.5,11,9,0.9236902050113895,0.4419134396355353,0.0,url_length prefix_suffix having_sub_domain sslfinal_state url_of_anchor links_in_tags sfh submitting_to_email web_traffic
+ucidedup,NP 5%,11,9,0.8838268792710706,0.47380410022779046,0.0,url_length prefix_suffix having_sub_domain sslfinal_state url_of_anchor links_in_tags sfh submitting_to_email web_traffic
+uci,default 0.5,12,6,0.9258589511754068,0.5286317058468957,0.0,prefix_suffix sslfinal_state domain_registration_length url_of_anchor links_in_tags links_pointing_to_page
+uci,NP 5%,12,6,0.9288728149487643,0.538878842676311,0.0,prefix_suffix sslfinal_state domain_registration_length url_of_anchor links_in_tags links_pointing_to_page
+ucidedup,default 0.5,12,7,0.929384965831435,0.44760820045558086,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor links_in_tags sfh on_mouseover
+ucidedup,NP 5%,12,7,0.9236902050113895,0.47494305239179957,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor links_in_tags sfh on_mouseover
+uci,default 0.5,13,6,0.9282700421940928,0.5195901145268234,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor dnsrecord web_traffic
+uci,NP 5%,13,6,0.9168173598553345,0.5346594333936107,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor dnsrecord web_traffic
+ucidedup,default 0.5,13,9,0.928246013667426,0.44646924829157175,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor links_in_tags sfh popupwindow web_traffic links_pointing_to_page
+ucidedup,NP 5%,13,9,0.9225512528473804,0.46924829157175396,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor links_in_tags sfh popupwindow web_traffic links_pointing_to_page
+uci,default 0.5,14,8,0.9294755877034359,0.5539481615430982,0.06666666666666667,url_length having_sub_domain sslfinal_state url_of_anchor rightclick dnsrecord web_traffic links_pointing_to_page
+uci,NP 5%,14,8,0.9276672694394213,0.5575647980711271,0.06666666666666667,url_length having_sub_domain sslfinal_state url_of_anchor rightclick dnsrecord web_traffic links_pointing_to_page
+ucidedup,default 0.5,14,3,0.8997722095671982,0.44533029612756264,0.0,prefix_suffix sslfinal_state url_of_anchor
+ucidedup,NP 5%,14,3,0.8485193621867881,0.4715261958997722,0.0,prefix_suffix sslfinal_state url_of_anchor
+uci,default 0.5,15,6,0.9355033152501507,0.5256178420735382,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor sfh web_traffic
+uci,NP 5%,15,6,0.9282700421940928,0.5340566606389391,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor sfh web_traffic
+ucidedup,default 0.5,15,5,0.929384965831435,0.45899772209567197,0.0,prefix_suffix sslfinal_state url_of_anchor web_traffic statistical_report
+ucidedup,NP 5%,15,5,0.8986332574031891,0.47038724373576307,0.0,prefix_suffix sslfinal_state url_of_anchor web_traffic statistical_report
+uci,default 0.5,16,9,0.9306811332127788,0.512959614225437,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor links_in_tags sfh rightclick web_traffic links_pointing_to_page
+uci,NP 5%,16,9,0.9373116335141651,0.5316455696202531,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor links_in_tags sfh rightclick web_traffic links_pointing_to_page
+ucidedup,default 0.5,16,6,0.929384965831435,0.4510250569476082,0.0,prefix_suffix sslfinal_state url_of_anchor links_in_tags sfh web_traffic
+ucidedup,NP 5%,16,6,0.8963553530751709,0.4760820045558087,0.0,prefix_suffix sslfinal_state url_of_anchor links_in_tags sfh web_traffic
+uci,default 0.5,17,3,0.9216395418927065,0.5195901145268234,0.0,prefix_suffix sslfinal_state url_of_anchor
+uci,NP 5%,17,3,0.8993369499698614,0.541289933694997,0.0,prefix_suffix sslfinal_state url_of_anchor
+ucidedup,default 0.5,17,11,0.9350797266514806,0.4533029612756264,0.0,url_length prefix_suffix having_sub_domain sslfinal_state request_url url_of_anchor submitting_to_email dnsrecord web_traffic google_index links_pointing_to_page
+ucidedup,NP 5%,17,11,0.928246013667426,0.4601366742596811,0.0,url_length prefix_suffix having_sub_domain sslfinal_state request_url url_of_anchor submitting_to_email dnsrecord web_traffic google_index links_pointing_to_page
+uci,default 0.5,18,10,0.944544906570223,0.5244122965641953,0.0,prefix_suffix having_sub_domain sslfinal_state domain_registration_length request_url url_of_anchor links_in_tags submitting_to_email web_traffic links_pointing_to_page
+uci,NP 5%,18,10,0.9427365883062085,0.5346594333936107,0.0,prefix_suffix having_sub_domain sslfinal_state domain_registration_length request_url url_of_anchor links_in_tags submitting_to_email web_traffic links_pointing_to_page
+ucidedup,default 0.5,18,6,0.9316628701594533,0.4635535307517084,0.0,prefix_suffix sslfinal_state domain_registration_length url_of_anchor links_in_tags web_traffic
+ucidedup,NP 5%,18,6,0.9066059225512528,0.47038724373576307,0.0,prefix_suffix sslfinal_state domain_registration_length url_of_anchor links_in_tags web_traffic
+uci,default 0.5,19,8,0.9391199517781796,0.5232067510548524,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor links_in_tags popupwindow web_traffic google_index
+uci,NP 5%,19,8,0.9451476793248945,0.5376732971669681,0.0,prefix_suffix having_sub_domain sslfinal_state url_of_anchor links_in_tags popupwindow web_traffic google_index
+ucidedup,default 0.5,19,7,0.9168564920273349,0.4601366742596811,0.0,url_length prefix_suffix having_sub_domain sslfinal_state domain_registration_length url_of_anchor links_in_tags
+ucidedup,NP 5%,19,7,0.9145785876993167,0.47266514806378135,0.0,url_length prefix_suffix having_sub_domain sslfinal_state domain_registration_length url_of_anchor links_in_tags

@@ -1,0 +1,17 @@
+                              recall_attack  recall_copy
+model     source       alpha                            
+retrained augmentation 0.01             0.0          0.0
+                       0.02             0.0          0.0
+                       0.05             0.0          0.0
+          test         0.01             0.0          0.0
+                       0.02             0.0          0.0
+                       0.05             0.0          0.0
+          training     0.01             0.0          0.0
+                       0.02             0.0          0.0
+                       0.05             0.0          0.0
+single    test         0.01             0.0          0.0
+                       0.02             0.0          0.0
+                       0.05             0.0          0.0
+          training     0.01             0.0          0.0
+                       0.02             0.0          0.0
+                       0.05             0.0          0.0
