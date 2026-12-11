@@ -19,5 +19,5 @@ Behind the paper's tables and figures (`code/make_paper_tables.py`, `code/make_p
 - `code/v2`, `code/v2m`: analyses that code domain age in days (`HSPLIT=v2`).
 - `code/results_*`: earlier analyses and the lookups quoted in the text.
 
-Raw per-page scores (`runs/*.npz`) and logs are not in the repository. The ordinary-site and web-archive lookups
+Per-page scores and split indices of the headline run are in `code/v3/runs`; logs and the other raw scores are not shipped. The ordinary-site and web-archive lookups
 (`r5_*.py`, `r7_*.py`) need an Open PageRank key and cached responses, which are not shipped.

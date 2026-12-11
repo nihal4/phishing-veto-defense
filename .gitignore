@@ -23,6 +23,8 @@ code/v3m/*
 !code/v2m/results_*
 !code/v3/results_*
 !code/v3m/results_*
+!code/v3/runs/
+!code/v3/runs/*.npz
 __pycache__/
 *.pyc
 *.joblib
