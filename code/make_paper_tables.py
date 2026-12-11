@@ -269,6 +269,16 @@ for a, w in ((1, "One"), (2, "Two")):
     js = per_seed(jt, data="hannousse-age+rank", alpha=a / 100, model="all")
     m_, h_ = ci(jc.acc_attack.values - js.acc_attack.values)
     macro(f"jointHann{w}Half", f"{h_:.1f}")
+os.environ["HSPLIT"] = "v2"  # the paper's grouping (registrable domain under the PSL)
+import hsplit as _hs
+from final_hannousse import DATA as _DATA
+_dom = _hs.domain_of(pd.read_csv(_DATA).url).values
+_cal = [np.load(H / f"runs/hannousse-age+rank_{s_}.npz") for s_ in range(20)]
+_cal = [z_["va"][z_["y"][z_["va"]] == 0] for z_ in _cal]
+macro("calPages", f"{np.mean([len(c_) for c_ in _cal]):.0f}"); macro("calDomains", f"{np.mean([len(set(_dom[c_])) for c_ in _cal]):.0f}")
+jit_ = pd.read_csv(H / "results_jitter.csv")
+for d_, w_ in (("uci", "Uci"), (HN, "Hann")):
+    macro(f"noJit{w_}", f"{100 * jit_[jit_.data == d_].no_jitter.mean():.1f}")
 # long-tail subset of Hannousse (legitimate pages from singleton domains only), per-component split
 for a, w in ((2, "Two"), (5, "Five")):
     c_ = per_seed(np_, data="hannousse-age+rank", protocol="longtail", alpha=a / 100, model="all + veto")
@@ -543,7 +553,8 @@ sel = lambda model, r_, grp: r7[(r7.model == model) & (r7.rounding == r_) & (r7.
 ROUND = ("isotonic", "neighbour draw")
 body = []
 for grp in ("blogspot", "other sites", "other, rank 0", "other, rank 1-3", "other, rank >=4", "other, age unknown"):
-    n = int(sel("cascade", "isotonic", grp).n.iloc[0])
+    ns = [int(sel("cascade", r_, grp).n.iloc[0]) for r_ in ROUND]
+    n = ns[0] if ns[0] == ns[1] else f"{ns[0]} / {ns[1]}"
     vals = [sel(m_, r_, grp).flagged.mean() for m_ in ("cascade", "veto alone") for r_ in ROUND]
     body.append(f"{grp.replace('>=', '$\\ge$ ')} & {n} & " + " & ".join(pct(v) for v in vals) + " \\\\")
 body.append("\\midrule\ndataset legitimate test pages & -- & " + " & ".join(
@@ -555,6 +566,8 @@ macro("ordLo", pct(min(both_))); macro("ordHi", pct(max(both_)))
 macro("ordDataset", pct(sel("cascade", "isotonic", "other sites").hannousse_legit.mean()))
 macro("ordRankZero", pct(sel("cascade", "isotonic", "other, rank 0").flagged.mean()))
 av = [sel("veto alone", r_, "other sites").flagged.mean() for r_ in ROUND]
+macro("ordReReg", "25")  # shortcut: counted from the cached lookups (not shipped), r7_ordinary.py
+macro("ordUnknown", str(int(sel("cascade", "isotonic", "other, age unknown").n.iloc[0])))
 macro("ordVetoLo", pct(min(av))); macro("ordVetoHi", pct(max(av)))
 macro("ordVetoDataset", pct(sel("veto alone", "isotonic", "other sites").hannousse_legit.mean()))
 macro("ordVetoRankZero", pct(sel("veto alone", "isotonic", "other, rank 0").flagged.mean()))
