@@ -29,3 +29,4 @@ __pycache__/
 *.pyc
 *.joblib
 IJIS_submission*.zip
+IJIS_submission/
