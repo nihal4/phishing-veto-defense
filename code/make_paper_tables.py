@@ -492,11 +492,12 @@ pct = lambda x: f"{100 * x:.1f}"
 st = pd.read_csv(S / "results_r6_strata.csv").query("data == 'hannousse-age+rank' and alpha == 0.05")
 keys = [("rank", "0"), ("rank", "1-3"), ("rank", ">=4"), ("age", "<1y"), ("age", "1-5y"), ("age", ">=5y"), ("age", "unknown"),
         ("tld", "com/net/org"), ("tld", "country"), ("tld", "other")]
-lab = {">=4": "$\\ge 4$", "<1y": "under 1 year", "1-5y": "1--5 years", ">=5y": "5 years or more"}
+lab = {">=4": "$\\ge 4$", "<1y": "under 1 year", "1-5y": "1--5 years", ">=5y": "5 years or more",
+       "com/net/org": ".com/.net/.org", "country": "country-code", "other": "other"}
 body = []
 for k, v in keys:
     r = {m: st[(st.model == m) & (st.stratum == k) & (st.value == v)].iloc[0] for m in ("cascade", "veto alone")}
-    body.append(f"{ {'rank': 'Page rank', 'age': 'Domain age', 'tld': 'Ending'}[k]} {lab.get(v, v)} & {int(r['cascade'].n)} & "
+    body.append(f"{ {'rank': 'Page rank', 'age': 'Domain age', 'tld': 'TLD'}[k]} {lab.get(v, v)} & {int(r['cascade'].n)} & "
                 + " & ".join(f"{r[m].fpr:.1f} [{r[m].lo:.1f}, {r[m].hi:.1f}]" for m in ("cascade", "veto alone")) + " \\\\")
 table("strata.tex", "lrcc", "Legitimate test pages & Pages & Cascade FPR (\\%) & Veto alone FPR (\\%)", body)
 g_ = lambda m, k, v: st[(st.model == m) & (st.stratum == k) & (st.value == v)].fpr.iloc[0]
