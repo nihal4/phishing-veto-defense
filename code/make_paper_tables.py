@@ -88,20 +88,20 @@ rows += ["\\bottomrule", "\\end{tabular}"]
 write("main.tex", rows)
 
 # ---------------------------------------------------------------- low caps, joint calibration
-rows = ["\\begin{tabular}{llllccc}", "\\toprule", "Data & Cap & Model & Clean & Acc.\\ under attack & Certified recall \\\\".replace("llllccc", ""),
+rows = ["\\begin{tabular}{llllccc}", "\\toprule", "Data & Cap & Model & Clean & FPR & Acc.\\ under attack & Certified recall \\\\".replace("llllccc", ""),
         "\\midrule"]
-rows[0] = "\\begin{tabular}{lllccc}"
+rows[0] = "\\begin{tabular}{lllcccc}"
 for di, d in enumerate(NAME):
     for ai, a in enumerate([0.01, 0.02, 0.05]):
         for mi, (m, label) in enumerate([("all", "All features"), ("all + veto (joint)", "All features + veto")]):
             s = per_seed(jt, data=d, alpha=a, model=m)
             cert = cell(s.certified) if "veto" in m else "--"
             rows.append(f"{NAME[d] if ai == 0 and mi == 0 else ''} & {f'{int(a * 100)}\\%' if mi == 0 else ''} & {label} & "
-                        f"{cell(s.clean)} & {cell(s.acc_attack)} & {cert} \\\\")
+                        f"{cell(s.clean)} & {cell(s.fpr)} & {cell(s.acc_attack)} & {cert} \\\\")
         v = per_seed(cfr, data=d, alpha=a, model="veto only")
         if not len(v):  # the index variant: the veto alone is the beta=0 end of the budget sweep
             v = per_seed(pd.read_csv(H / "results_r3_beta.csv"), data=d, alpha=a, beta=0.0).rename(columns={"certified": "tpr_attack"})
-        rows.append(f" &  & Veto alone & {cell(v.clean)} & {cell(v.acc_attack)} & {cell(v.tpr_attack)} \\\\")
+        rows.append(f" &  & Veto alone & {cell(v.clean)} & {cell(v.fpr)} & {cell(v.acc_attack)} & {cell(v.tpr_attack)} \\\\")
     if di < 3:
         rows.append("\\midrule")
 rows += ["\\bottomrule", "\\end{tabular}"]
