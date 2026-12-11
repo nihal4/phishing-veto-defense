@@ -28,3 +28,4 @@ code/v3m/*
 __pycache__/
 *.pyc
 *.joblib
+IJIS_submission*.zip
