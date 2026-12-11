@@ -1,6 +1,6 @@
 # Robust phishing webpage detection under adaptive evasion
 
-Code for "Robust Phishing Webpage Detection under Adaptive Evasion: A Veto on Costly-to-Fake Features"
+Code for "A Veto on Costly-to-Fake Features for Phishing Webpage Detection under Adaptive Evasion: Guarantees and Limits"
 (S. M. Nihal Ahmed, Afrim Hossen Khan, Sabikun Nahar Sinthia; Daffodil International University).
 
 ```
