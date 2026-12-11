@@ -553,7 +553,7 @@ sel = lambda model, r_, grp: r7[(r7.model == model) & (r7.rounding == r_) & (r7.
 ROUND = ("isotonic", "neighbour draw")
 body = []
 for grp in ("blogspot", "other sites", "other, rank 0", "other, rank 1-3", "other, rank >=4", "other, age unknown"):
-    ns = [int(sel("cascade", r_, grp).n.iloc[0]) for r_ in ROUND]
+    ns = [int(round(sel("cascade", r_, grp).n.mean())) for r_ in ROUND]  # neighbour draws change group sizes per seed: mean n
     n = ns[0] if ns[0] == ns[1] else f"{ns[0]} / {ns[1]}"
     vals = [sel(m_, r_, grp).flagged.mean() for m_ in ("cascade", "veto alone") for r_ in ROUND]
     body.append(f"{grp.replace('>=', '$\\ge$ ')} & {n} & " + " & ".join(pct(v) for v in vals) + " \\\\")
@@ -571,6 +571,20 @@ macro("ordUnknown", str(int(sel("cascade", "isotonic", "other, age unknown").n.i
 macro("ordVetoLo", pct(min(av))); macro("ordVetoHi", pct(max(av)))
 macro("ordVetoDataset", pct(sel("veto alone", "isotonic", "other sites").hannousse_legit.mean()))
 macro("ordVetoRankZero", pct(sel("veto alone", "isotonic", "other, rank 0").flagged.mean()))
+# all pages vs long-tail subset, split rule, all three caps (Table tab:longtail)
+_f = lambda v: "%.1f $\\pm$%.1f" % ci(v)
+body = []
+for prot, lab in (("all", "all"), ("longtail", "long-tail")):
+    for a in (0.01, 0.02, 0.05):
+        c_ = per_seed(np_, data="hannousse-age+rank", protocol=prot, alpha=a, model="all + veto")
+        s_ = per_seed(np_, data="hannousse-age+rank", protocol=prot, alpha=a, model="all")
+        assert (c_.seed.values == s_.seed.values).all()
+        body.append(f"{lab if a == 0.01 else ''} & {int(a * 100)}\\% & {_f(s_.clean)} & {_f(c_.clean)} & "
+                    f"{_f(c_.clean.values - s_.clean.values)} & {_f(c_.fpr)} & {_f(c_.acc_attack.values - s_.acc_attack.values)} & {_f(c_.certified)} \\\\")
+    if prot == "all":
+        body.append("\\midrule")
+table("longtail.tex", "llcccccc", "Pages & Cap & Clean, single & Clean, cascade & Clean change (pp) & FPR, cascade & "
+      "Gain under attack (pp) & Certified recall", body)
 
 # minimum calibration size beside what the data gave
 nc = pd.read_csv(H / "results_joint.csv").groupby("data").n_cal.min()
