@@ -42,6 +42,7 @@ def ci(x):
 
 def cell(x):
     m, h = ci(x)
+    m = m if round(m, 1) != 0 else 0.0  # no "-0.0"
     return f"{m:.1f}\\,{{\\scriptsize$\\pm${h:.1f}}}"
 
 
@@ -135,7 +136,7 @@ for di, d in enumerate(["uci", "ucidedup", "hannousse-age+rank"]):
         p = p_one_sided(diff, 2.0, "less")
         ptxt = "$<0.001$" if p < 0.001 else f"{p:.3f}"
         rows.append(f"{NAME[d] if ai == 0 else ''} & {int(a * 100)}\\% & {cell(r.tpr_attack)} & {cell(per_seed(mim_, data=d, alpha=a, model='retrained', base='all').tpr_attack)} & {cell(c.tpr_attack)} & "
-                    f"${m:.1f}\\pm{h:.1f}$ \\\\")
+                    f"${0.0 - m:.1f}\\pm{h:.1f}$ \\\\")
         if (d, a) == ("hannousse-age+rank", 0.05):
             macro("hFourDiff", f"{abs(m):.1f}"); macro("hFourP", ptxt); H4P = p
     if di < 2:
@@ -243,10 +244,11 @@ def mv(df, col, **sel):
     return ci(per_seed(df, **sel)[col])[0]
 d1 = per_seed(np_, data="uci", protocol="all", alpha=0.05, model="paper default 0.5")
 macro("uciDefaultClean", f"{mv(np_, 'clean', data='uci', protocol='all', alpha=0.05, model='paper default 0.5'):.1f}")
+macro("fixedLoss", f"{mv(np_, 'clean', data='uci', protocol='all', alpha=0.05, model='paper default 0.5') - mv(np_, 'acc_attack', data='uci', protocol='all', alpha=0.05, model='paper default 0.5'):.1f}")
 macro("uciDefaultAtt", f"{mv(np_, 'acc_attack', data='uci', protocol='all', alpha=0.05, model='paper default 0.5'):.1f}")
 macro("uciDefaultDrop", f"{ci(d1.clean.values - d1.acc_attack.values)[0]:.1f}")
 for key, d in (("Hann", "hannousse-age+rank"), ("Uci", "uci"), ("Dedup", "ucidedup")):
-    macro(f"single{key}Att", f"{mv(np_, 'acc_attack', data=d, protocol='all', alpha=0.05, model='gwo'):.1f}")
+    macro(f"single{key}Att", f"{mv(np_, 'acc_attack', data=d, protocol='all', alpha=0.05, model='all'):.1f}")
     macro(f"casc{key}Att", f"{mv(jt, 'acc_attack', data=d, alpha=0.05, model=CASC):.1f}")
     macro(f"casc{key}Cert", f"{mv(jt, 'certified', data=d, alpha=0.05, model=CASC):.1f}")
     macro(f"gain{key}", f"{mv(jt, 'acc_attack', data=d, alpha=0.05, model=CASC) - mv(np_, 'acc_attack', data=d, protocol='all', alpha=0.05, model='all'):.1f}")

@@ -70,8 +70,6 @@ for ax, d in zip(axes, NAME):
               ("cascade, certified", lambda a: stat(jt, "certified", data=d, alpha=a, model="all + veto (joint)"), ACCENT, None)]
     for i, (label, fn, color, _) in enumerate(series):
         vals = [fn(a) for a in ALPHAS]
-        if label == "veto alone" and d not in set(cfr.data):
-            continue
         ax.bar(x + (i - 1) * 0.27, [v[0] for v in vals], 0.25, yerr=clip(vals), color=color, error_kw={"lw": 0.7, "capsize": 1.5},
                label=label)
     ax.set_title(NAME[d], fontsize=7.5)
