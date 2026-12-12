@@ -30,3 +30,5 @@ __pycache__/
 *.joblib
 IJIS_submission*.zip
 IJIS_submission/
+JCVHT_submission*.zip
+JCVHT_submission/
